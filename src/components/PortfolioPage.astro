@@ -218,7 +218,7 @@ const stackGroups = [
         title={t("Productos construidos para resolver problemas concretos.", "Products built to solve concrete problems.")}
       />
 
-      <article class="featured-project" data-reveal>
+      <article class="featured-project featured-project--nomads" data-reveal>
         <header class="featured-project__header">
           <div class="featured-project__meta">
             <span>{t("Proyecto destacado", "Featured project")}</span>
@@ -232,7 +232,7 @@ const stackGroups = [
 
         <div class="featured-project__intro">
           <div>
-            <p class="featured-project__type">{t("Plataforma web y móvil para descubrir, crear y compartir viajes en grupo", "Web and mobile platform to discover, create and share group trips")}</p>
+            <p class="featured-project__type">{t("Viajes en grupo · Web y móvil", "Group trips · Web and mobile")}</p>
             <h3>Nomads / ViajerosHub</h3>
           </div>
           <p class="featured-project__lead">
@@ -279,7 +279,7 @@ const stackGroups = [
         <div class="featured-project__scope">
           <div>
             <span>{t("Aviso de demo", "Demo notice")}</span>
-            <p>{t("Entorno de pruebas compartido del proyecto; no es una demo aislada ni un servicio de producción. No es un servicio comercial.", "A shared project test environment; it is not an isolated demo or a production service. It is not a commercial service.")}</p>
+            <p>{t("Entorno de pruebas compartido del proyecto; no es una demo aislada ni un servicio de producción.", "A shared project test environment; it is not an isolated demo or a production service.")}</p>
           </div>
         </div>
 
@@ -728,3 +728,15 @@ const stackGroups = [
     </div>
   </footer>
 </BaseLayout>
+
+<style>
+  :global(.featured-project--nomads .featured-project__scope) {
+    grid-template-columns: 1fr;
+  }
+
+  :global(.featured-project--nomads .featured-project__scope > div) {
+    border-right: 0;
+    padding-right: 0;
+    padding-left: 0;
+  }
+</style>
