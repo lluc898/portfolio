@@ -528,6 +528,19 @@ const stackGroups = [
             <span>{t("Calidad verificable", "Verifiable quality")}</span>
             <p>{t("CI público, servicios externos simulados y una suite automatizada que cubre API, dominio, bot, scheduler y manejo de errores.", "Public CI, mocked external services, and an automated suite covering the API, domain, bot, scheduler, and error handling.")}</p>
           </div>
+          <div class="futmondo-status">
+            <span>{t("Estado actual", "Current status")}</span>
+            <p>
+              {t(
+                "Bot de Telegram para Futmondo es un proyecto comunitario no oficial. Futmondo no publica estos endpoints como una API pública estable, por lo que futuros cambios en su servicio podrían requerir mantenimiento.",
+                "The Futmondo Telegram bot is an unofficial community project. Futmondo does not publish these endpoints as a stable public API, so future changes to its service may require maintenance.",
+              )}
+              {" "}
+              <a href="https://github.com/lluc898/futmondojobs#readme" target="_blank" rel="noopener noreferrer">
+                {t("Leer el aviso en el README", "Read the README notice")}
+              </a>
+            </p>
+          </div>
         </div>
 
         <footer class="featured-project__footer">
@@ -738,5 +751,15 @@ const stackGroups = [
     border-right: 0;
     padding-right: 0;
     padding-left: 0;
+  }
+
+  :global(.featured-project--secondary .futmondo-status) {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--border);
+  }
+
+  :global(.featured-project--secondary .futmondo-status a) {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
   }
 </style>
