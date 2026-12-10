@@ -232,13 +232,13 @@ const stackGroups = [
 
         <div class="featured-project__intro">
           <div>
-            <p class="featured-project__type">{t("Plataforma de viajes · Web y móvil", "Travel platform · Web and mobile")}</p>
+            <p class="featured-project__type">{t("Plataforma web y móvil para descubrir, crear y compartir viajes en grupo", "Web and mobile platform to discover, create and share group trips")}</p>
             <h3>Nomads / ViajerosHub</h3>
           </div>
           <p class="featured-project__lead">
             {t(
-              <span>Nomads, también llamado ViajerosHub, es una plataforma de viajes compartidos. <a href="https://github.com/lluc898/nomads#qué-es-viajeroshub" target="_blank" rel="noopener noreferrer">Qué es ViajerosHub · README</a>.</span>,
-              <span>Nomads, also known as ViajerosHub, is a shared travel platform. <a href="https://github.com/lluc898/nomads#qué-es-viajeroshub" target="_blank" rel="noopener noreferrer">What is ViajerosHub · README</a>.</span>,
+              <span>ViajerosHub es una plataforma web y móvil para descubrir, crear y compartir viajes en grupo: permite encontrar compañeros para una ruta y organizar fechas, presupuesto, plazas y enlaces de reserva en un mismo viaje. Los viajes pueden ser públicos o privados; en los privados, otras personas pueden solicitar unirse. ViajerosHub no vende billetes ni procesa pagos. <a href="https://github.com/lluc898/nomads#qué-es-viajeroshub" target="_blank" rel="noopener noreferrer">Qué es ViajerosHub · README</a>.</span>,
+              <span>ViajerosHub is a web and mobile platform to discover, create and share group trips: it helps people find companions for a route and organize dates, budget, places and booking links in one trip. Trips can be public or private; for private trips, others can request to join. ViajerosHub does not sell tickets or process payments. <a href="https://github.com/lluc898/nomads#qué-es-viajeroshub" target="_blank" rel="noopener noreferrer">What is ViajerosHub · README</a>.</span>,
             )}
           </p>
         </div>
@@ -259,8 +259,8 @@ const stackGroups = [
             <h4>{t("Validación en los límites de la API", "Validation at the API boundary")}</h4>
             <p>
               {t(
-                <span>Los contratos Zod y la lógica compartida viven en <code>packages/shared</code>; las respuestas de la API se validan con esos esquemas y se cubren con pruebas de contrato. <a href="https://github.com/lluc898/nomads/pull/106" target="_blank" rel="noopener noreferrer">PR #106 · esquemas y pruebas de contrato</a>.</span>,
-                <span>Zod contracts and shared logic live in <code>packages/shared</code>; API responses are validated with those schemas and covered by contract tests. <a href="https://github.com/lluc898/nomads/pull/106" target="_blank" rel="noopener noreferrer">PR #106 · schemas and contract tests</a>.</span>,
+                <span>Los contratos Zod y la lógica compartida viven en <code>packages/shared</code>; varias respuestas de la API se validan con esquemas compartidos y se cubren con pruebas de contrato. <a href="https://github.com/lluc898/nomads/pull/106" target="_blank" rel="noopener noreferrer">PR #106 · esquemas y pruebas de contrato</a>.</span>,
+                <span>Zod contracts and shared logic live in <code>packages/shared</code>; several API responses are validated with shared schemas and covered by contract tests. <a href="https://github.com/lluc898/nomads/pull/106" target="_blank" rel="noopener noreferrer">PR #106 · schemas and contract tests</a>.</span>,
               )}
             </p>
           </div>
@@ -278,16 +278,8 @@ const stackGroups = [
 
         <div class="featured-project__scope">
           <div>
-            <span>{t("Stack", "Stack")}</span>
-            <p>
-              <a href="https://github.com/lluc898/nomads#arquitectura" target="_blank" rel="noopener noreferrer">
-                Next.js · React · TypeScript · Expo/React Native · PostgreSQL · Drizzle · Zod · Vitest · Playwright · Turborepo
-              </a>
-            </p>
-          </div>
-          <div>
             <span>{t("Aviso de demo", "Demo notice")}</span>
-            <p>{t("Es un entorno de pruebas; los datos pueden reiniciarse y no es un servicio comercial.", "This is a test environment; data may be reset and it is not a commercial service.")}</p>
+            <p>{t("Entorno de pruebas compartido del proyecto; no es una demo aislada ni un servicio de producción. No es un servicio comercial.", "A shared project test environment; it is not an isolated demo or a production service. It is not a commercial service.")}</p>
           </div>
         </div>
 
@@ -306,7 +298,7 @@ const stackGroups = [
           </ul>
           <div class="featured-project__actions">
             <a class="button button--primary" href="https://viajes.llucbosch.com" target="_blank" rel="noopener noreferrer">
-              {t("Ver demo", "View demo")}
+              {t("Ver demo de pruebas", "View test demo")}
               <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 12 12 6M7 6h5v5"></path></svg>
             </a>
             <a class="button button--secondary" href="https://github.com/lluc898/nomads" target="_blank" rel="noopener noreferrer">
@@ -321,7 +313,7 @@ const stackGroups = [
         <header class="featured-project__header">
           <div class="featured-project__meta">
             <span>{t("Proyecto destacado", "Featured project")}</span>
-            <span>01 / Neon Led Spain</span>
+            <span>02 / Neon Led Spain</span>
           </div>
           <span class="featured-project__status">
             <span aria-hidden="true"></span>
@@ -434,7 +426,7 @@ const stackGroups = [
         <header class="featured-project__header">
           <div class="featured-project__meta">
             <span>{t("Proyecto personal", "Personal project")}</span>
-            <span>02 / Futmondo Telegram Bot</span>
+            <span>03 / Futmondo Telegram Bot</span>
           </div>
           <span class="featured-project__status">
             <span aria-hidden="true"></span>
