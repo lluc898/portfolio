@@ -8,6 +8,7 @@ import neonCustomizer from "../assets/projects/neon-customizer.png";
 import futmondoMarket from "../assets/projects/futmondo-market.webp";
 import futmondoBid from "../assets/projects/futmondo-bid.webp";
 import futmondoBudget from "../assets/projects/futmondo-budget.webp";
+import nomadsHome from "../assets/projects/nomads-home.webp";
 import profilePortrait from "../assets/profile/lluc-bosch-ramis.webp";
 
 interface Props {
@@ -241,6 +242,20 @@ const stackGroups = [
               <span>ViajerosHub is a web and mobile platform to discover, create and share group trips: it helps people find companions for a route and organize dates, budget, places and booking links in one trip. Trips can be public or private; for private trips, others can request to join. ViajerosHub does not sell tickets or process payments. <a href="https://github.com/lluc898/nomads#qué-es-viajeroshub" target="_blank" rel="noopener noreferrer">What is ViajerosHub · README</a>.</span>,
             )}
           </p>
+        </div>
+
+        <div class="featured-project__gallery" data-reveal>
+          <figure>
+            <Image
+              src={nomadsHome}
+              alt={t("Portada de Nomads (ViajerosHub) con el buscador de viajes", "Nomads (ViajerosHub) homepage with travel search")}
+              widths={[560, 840, 1120]}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              format="webp"
+              quality={80}
+              loading="lazy"
+            />
+          </figure>
         </div>
 
         <div class="featured-project__details">
