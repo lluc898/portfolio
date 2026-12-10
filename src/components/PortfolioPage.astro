@@ -529,14 +529,14 @@ const stackGroups = [
             <p>{t("CI público, servicios externos simulados y una suite automatizada que cubre API, dominio, bot, scheduler y manejo de errores.", "Public CI, mocked external services, and an automated suite covering the API, domain, bot, scheduler, and error handling.")}</p>
           </div>
           <div class="futmondo-status">
-            <span>{t("Estado actual", "Current status")}</span>
+            <span>{t("Limitación conocida", "Known limitation")}</span>
             <p>
               {t(
-                "Bot de Telegram para Futmondo es un proyecto comunitario no oficial. Futmondo no publica estos endpoints como una API pública estable, por lo que futuros cambios en su servicio podrían requerir mantenimiento.",
-                "The Futmondo Telegram bot is an unofficial community project. Futmondo does not publish these endpoints as a stable public API, so future changes to its service may require maintenance.",
+                "Proyecto comunitario no oficial: depende de endpoints de Futmondo que no se publican como API pública estable, por lo que cambios en su servicio podrían requerir mantenimiento.",
+                "Unofficial community project: it relies on Futmondo endpoints that are not published as a stable public API, so changes to their service may require maintenance.",
               )}
               {" "}
-              <a href="https://github.com/lluc898/futmondojobs#readme" target="_blank" rel="noopener noreferrer">
+              <a href="https://github.com/lluc898/futmondojobs/blob/main/README.md#L17-L22" target="_blank" rel="noopener noreferrer">
                 {t("Leer el aviso en el README", "Read the README notice")}
               </a>
             </p>
@@ -753,13 +753,20 @@ const stackGroups = [
     padding-left: 0;
   }
 
-  :global(.featured-project--secondary .futmondo-status) {
+  :global(.featured-project--secondary .featured-project__scope > .futmondo-status) {
     grid-column: 1 / -1;
-    border-top: 1px solid var(--border);
+    padding-left: 0;
+    padding-right: 0;
   }
 
   :global(.featured-project--secondary .futmondo-status a) {
     text-decoration: underline;
     text-underline-offset: 0.18em;
+  }
+
+  @media (min-width: 48rem) {
+    :global(.featured-project--secondary .featured-project__scope > div:nth-child(2)) {
+      padding-left: 2rem;
+    }
   }
 </style>
