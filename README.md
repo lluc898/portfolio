@@ -81,6 +81,7 @@ La sección de proyectos incluye también un caso profesional anonimizado sobre 
 ## Desarrollo local
 
 Necesitas Node.js `>=24.8.0` y npm `>=9.6.5`.
+La versión de Node.js del proyecto es 24 y está indicada en `.node-version`.
 
 ```bash
 git clone https://github.com/lluc898/portfolio.git
