@@ -82,6 +82,14 @@ No veo un problema crítico que obligue a abandonar el portfolio: la experiencia
 - Mantener el aviso de Neon sobre pagos y automatización de emails pendientes: es un límite concreto y hoy ya se declara. No tratar la demo como tienda con pagos funcionales. [Portfolio](https://github.com/lluc898/portfolio/blob/main/src/components/PortfolioPage.astro#L301-L309) · [Neon README](https://github.com/lluc898/neonweb/blob/main/README.md)
 - Añadir evidencia del proceso con agentes/skills solo al nivel que el repo público de Nomads y sus PRs respalden. La documentación y PRs muestran cambios iterativos, CI y revisiones; no permiten inferir por sí solos productividad individual ni resultados laborales. [Nomads issue #42](https://github.com/lluc898/nomads/issues/42) · [PR #55](https://github.com/lluc898/nomads/pull/55) · [CI](https://github.com/lluc898/nomads/blob/main/.github/workflows/ci.yml)
 
+### Mejoras de prioridad baja
+
+- **(3)** Pedir y añadir métricas verificables a proyectos/experiencia solo cuando Lluc las facilite. [Portfolio](https://llucbosch.com/) · [Necesito del usuario](#necesito-del-usuario)
+- **(6)** Mantener claro que Neon no procesa todavía pagos online y no presentar la compra como end-to-end. [Neon README](https://github.com/lluc898/neonweb/blob/main/README.md)
+- **(7)** Conservar capturas anonimizadas del bot y enlazar repo/CI para que el recruiter pueda evaluar un bot privado sin acceder al servicio. [README Futmondo](https://github.com/lluc898/futmondojobs/blob/main/README.md)
+- **(9)** Añadir disponibilidad/modalidad objetivo solo si Lluc quiere publicarlas. [Portfolio](https://llucbosch.com/)
+- **(10)** Validar visualmente móvil/teclado/contraste en QA antes de una futura modificación de interfaz; aquí solo comprobé el código responsive. [CSS](https://github.com/lluc898/portfolio/blob/main/src/styles/global.css#L1439-L1648)
+
 ## INFORMACIÓN QUE FALTA
 
 ### Alta prioridad
@@ -106,6 +114,9 @@ No veo un problema crítico que obligue a abandonar el portfolio: la experiencia
 - Perfil/pinned repos de GitHub, contenido del PDF del CV, checkout con pago, panel autenticado de Neon, bot privado de Futmondo y flujos autenticados/app móvil de Nomads.
 - Accesibilidad con lector de pantalla y mediciones de contraste.
 - Lighthouse ejecutado por `portfolio-check` solo verifica el build local; no revisé Core Web Vitals o SEO en buscadores de producción.
+- SEO de producción y metadatos sociales, incluidos Open Graph, Twitter Cards y hreflang.
+- Coherencia editorial entre las versiones ES/EN más allá de que ambas estén implementadas en el código.
+- Encaje del portfolio con ofertas concretas mediante el recruiter test; no comparé el perfil con vacantes objetivo.
 - Impacto de mercado, usuarios activos, ventas, volúmenes o contribución individual que no estén documentados en las fuentes.
 
 ## INFORMACIÓN QUE SOBRA
@@ -221,7 +232,7 @@ El README declara soporte `prefers-reduced-motion`; se mantiene como afirmación
 
 ### Mobile
 
-La versión móvil está contemplada mediante breakpoints y layouts apilados. Los E2E del `portfolio-check.sh` cubrieron el menú móvil y los recorridos principales en desktop/móvil; no hice inspección visual/screenshot manual del layout en anchuras móvil/tablet ni afirmo que no haya defectos visuales. [E2E](https://github.com/lluc898/portfolio/tree/main/tests/e2e) [CSS](https://github.com/lluc898/portfolio/blob/main/src/styles/global.css#L1439-L1646) · [E2E existentes](https://github.com/lluc898/portfolio/tree/main/tests/e2e)
+La versión móvil está contemplada mediante breakpoints y layouts apilados. Los E2E del `portfolio-check.sh` cubrieron el menú móvil y los recorridos principales en desktop/móvil; no hice inspección visual/screenshot manual del layout en anchuras móvil/tablet ni afirmo que no haya defectos visuales. [E2E](https://github.com/lluc898/portfolio/tree/main/tests/e2e) · [CSS](https://github.com/lluc898/portfolio/blob/main/src/styles/global.css#L1439-L1646)
 
 ## CREDIBILIDAD
 
