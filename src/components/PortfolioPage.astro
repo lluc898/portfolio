@@ -244,17 +244,28 @@ const stackGroups = [
           </p>
         </div>
 
-        <div class="featured-project__gallery" data-reveal>
+        <div class="featured-project__gallery featured-project__gallery--single" data-reveal>
           <figure>
-            <Image
-              src={nomadsHome}
-              alt={t("Portada de Nomads (ViajerosHub) con el buscador de viajes", "Nomads (ViajerosHub) homepage with travel search")}
-              widths={[560, 840, 1120]}
-              sizes="(min-width: 768px) 50vw, 100vw"
-              format="webp"
-              quality={80}
-              loading="lazy"
-            />
+            <a
+              href="https://github.com/lluc898/nomads#capturas"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t("Ver capturas de Nomads en GitHub", "View Nomads screenshots on GitHub")}
+            >
+              <Image
+                src={nomadsHome}
+                alt={t("Portada de Nomads (ViajerosHub) con el buscador de viajes", "Nomads (ViajerosHub) homepage with travel search")}
+                widths={[560, 840, 1120, 1440]}
+                sizes="(min-width: 80rem) 78rem, 100vw"
+                format="webp"
+                quality={80}
+                loading="lazy"
+              />
+            </a>
+            <figcaption>
+              <span>{t("01 / Portada", "01 / Homepage")}</span>
+              <p>{t("Buscador de viajes por origen, destino y fechas", "Trip search by origin, destination, and dates")}</p>
+            </figcaption>
           </figure>
         </div>
 

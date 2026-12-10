@@ -1476,6 +1476,10 @@ button:focus-visible {
     gap: 1.25rem;
   }
 
+  .featured-project__gallery--single {
+    grid-template-columns: 1fr;
+  }
+
   .professional-case__intro {
     grid-template-columns: minmax(0, 1fr) minmax(20rem, 1fr);
   }
