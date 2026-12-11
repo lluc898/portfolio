@@ -27,16 +27,16 @@ const {
 const isEnglish = locale === "en";
 const title = providedTitle ?? "Lluc Bosch Ramis — Software Engineer";
 const description = providedDescription ?? (isEnglish
-  ? "Portfolio of Lluc Bosch Ramis, a Software Engineer specialising in hospitality technology and professional AI-assisted development workflows."
-  : "Portfolio de Lluc Bosch Ramis, Software Engineer especializado en tecnología hotelera y flujos profesionales de desarrollo asistido por IA.");
+  ? "Portfolio of Lluc Bosch Ramis, a Software Engineer specialising in hospitality technology and software development with teams of AI agents."
+  : "Portfolio de Lluc Bosch Ramis, Software Engineer especializado en tecnología hotelera y en desarrollo de software con equipos de agentes de IA.");
 
 const canonicalUrl = new URL(canonicalPath, Astro.site);
 const spanishUrl = new URL("/", Astro.site);
 const englishUrl = new URL("/en", Astro.site);
 const socialImage = new URL("/og-image.png", Astro.site);
 const socialImageAlt = isEnglish
-  ? "Lluc Bosch Ramis, Software Engineer specialising in hospitality technology and web development"
-  : "Lluc Bosch Ramis, Software Engineer especializado en tecnología hotelera y desarrollo web";
+  ? "Lluc Bosch Ramis, Software Engineer: hospitality tech, web products and AI agent teams"
+  : "Lluc Bosch Ramis, Software Engineer: tecnología hotelera, producto web y equipos de agentes de IA";
 
 const profileSchema = {
   "@context": "https://schema.org",
@@ -77,6 +77,9 @@ const profileSchema = {
       isEnglish ? "Booking engines" : "Motores de reserva",
       isEnglish ? "Hotel channel integrations" : "Integraciones con canales hoteleros",
       isEnglish ? "AI-assisted software development" : "Desarrollo de software asistido por IA",
+      isEnglish ? "AI agent orchestration" : "Orquestación de agentes de IA",
+      "Claude Code",
+      "Codex",
     ],
     knowsLanguage: ["es", "ca", "en"],
   },

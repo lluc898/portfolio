@@ -88,3 +88,8 @@
   .js .integration__steps:not([data-state="done"]) li:not(.is-on)::after { transform: scaleX(0); }
   .js .integration__steps li.is-on { border-color: var(--border-strong); }
 }
+
+@media (max-width: 47.99rem) {
+  .professional-experience__layout, .professional-experience__details { gap: var(--space-4); }
+  .career, .integration { gap: var(--space-3); }
+}

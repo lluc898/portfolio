@@ -32,8 +32,8 @@ body {
 }
 
 ::selection {
-  background: var(--accent);
-  color: #ffffff;
+  background: var(--signal);
+  color: var(--on-signal);
 }
 
 a,
@@ -51,10 +51,6 @@ button {
   margin-inline: auto;
 }
 
-.accent {
-  color: var(--accent);
-}
-
 .skip-link {
   position: fixed;
   z-index: 100;
@@ -63,8 +59,8 @@ button {
   padding: 0.6rem 0.85rem;
   transform: translateY(-150%);
   border-radius: 0.35rem;
-  background: var(--text);
-  color: var(--background);
+  background: var(--ink);
+  color: var(--bg);
   font-weight: 700;
   transition: transform 160ms ease;
 }
@@ -102,25 +98,6 @@ button {
 
 @media (min-width: 48rem) {
   .shell { width: min(100% - 4rem, 78rem); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-
-  .js [data-reveal] {
-    transform: none;
-    opacity: 1;
-  }
 }
 
 /* Foundation utilities for the redesigned sections introduced in staged blocks. */
@@ -722,4 +699,15 @@ button {
   .redesign-mobile-menu li a,
   .redesign-nav__link,
   .redesign-nav__link::after { transition: none; animation: none !important; }
+}
+
+
+@media (max-width: 47.99rem) {
+  .foundation-section { padding-block: var(--space-7); }
+
+  .ai-section, .professional-experience, .nomads-case { line-height: 1.5; }
+
+  .ai-section .card, .professional-experience .card, .nomads-case .card {
+    padding: var(--space-4);
+  }
 }

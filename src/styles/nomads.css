@@ -149,3 +149,8 @@
     to { transform: translateY(0); }
   }
 }
+
+@media (max-width: 47.99rem) {
+  .nomads-stage + .nomads-pair, .nomads-block, .nomads-callout { margin-top: var(--space-6); }
+  .nomads-arch__layers { gap: var(--space-4); }
+}

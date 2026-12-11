@@ -36,15 +36,6 @@
   --radius-xl: 24px;
   --gutter: 20px;
   --cols: 4;
-
-  /* Legacy aliases keep untouched sections on their existing visual system. */
-  --background: #f7f7f5;
-  --surface-soft: #f0f0ed;
-  --text: #111111;
-  --accent: #2f5cff;
-  --accent-hover: #1945dc;
-  --button-text: #ffffff;
-  --grid-line: rgb(17 17 17 / 5.5%);
 }
 
 .dark {
@@ -68,15 +59,6 @@
   --header: rgb(15 15 13 / 86%);
   --grid-dot: rgb(243 241 234 / 9%);
   --shadow-hover: 0 0 0 1px var(--border-strong);
-
-  /* Legacy aliases keep untouched sections on their existing visual system. */
-  --background: #0b0b0b;
-  --surface-soft: #171717;
-  --text: #f2f2f2;
-  --accent: #7895ff;
-  --accent-hover: #a1b3ff;
-  --button-text: #0b0b0b;
-  --grid-line: rgb(242 242 242 / 5.5%);
 }
 
 @theme inline {

@@ -31,3 +31,15 @@ test("publishes reciprocal language metadata and returns to Spanish", async ({ p
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
   await expect(page.getByRole("heading", { level: 2, name: "Equipos de agentes de IA, con ingeniería alrededor." })).toBeVisible();
 });
+
+test("keeps the ES and EN page structure in sync", async ({ page }) => {
+  const snapshot = () => page.evaluate(() => ({
+    counts: Object.fromEntries(["h2", "h3", "a[href]", "[data-step]", "img"].map((selector) => [selector, document.querySelectorAll(selector).length])),
+    sections: [...document.querySelectorAll("section[id]")].map(({ id }) => id),
+  }));
+
+  await page.goto("/");
+  const spanish = await snapshot();
+  await page.goto("/en");
+  expect(await snapshot()).toEqual(spanish);
+});

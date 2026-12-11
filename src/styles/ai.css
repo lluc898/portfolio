@@ -256,3 +256,10 @@
 @media (forced-colors: active) {
   .agent-flow__node, .evidence-timeline__node { border-color: CanvasText; background: Canvas; }
 }
+
+@media (max-width: 47.99rem) {
+  .ai-block { gap: var(--space-4); margin-top: var(--space-6); }
+  .ai-pair, .ai-capabilities { gap: var(--space-3); }
+  .agent-flow__content, .evidence-timeline li { padding-bottom: var(--space-4); }
+  .ai-closing { margin-top: var(--space-5); }
+}
