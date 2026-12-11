@@ -254,12 +254,12 @@ const es = {
         },
         review: {
           title: "Reviewer",
-          body: "La revisión entre agentes ocurre en la plataforma de orquestación; GitHub conserva el registro de la PR.",
+          body: "Revisa el código con una familia de modelos distinta a la del autor y pide cambios al Developer.",
           loop: "Cambios pedidos → Developer",
         },
         qa: {
           title: "QA",
-          body: "La QA entre agentes ocurre en la plataforma de orquestación; en GitHub quedan la PR y sus resultados de CI.",
+          body: "Valida con pruebas y capturas y encola los bugs que encuentra.",
           loop: "Bugs encontrados → Cola",
         },
         ci: {
@@ -274,7 +274,7 @@ const es = {
     },
     meta: {
       title: "Esta web también la mantengo con este equipo",
-      body: "La revisión y la QA se hacen entre agentes en la plataforma de orquestación. En GitHub queda la traza pública de cada cambio: issue, PR, CI obligatoria y merge.",
+      body: "Mantengo esta web y Nomads con el equipo de agentes que he descrito: cada cambio es una PR pública que puedes revisar.",
       links: {
         portfolioPrs: "PR del portfolio",
         nomadsPrs: "PR de Nomads",
@@ -291,13 +291,13 @@ const es = {
     },
     task: {
       title: "Una tarea real",
-      summary: "Los agentes revisan y hacen QA en la plataforma de orquestación; GitHub deja la traza pública: issue, PR, CI obligatoria y merge.",
+      summary: "Pido filtros en la búsqueda de Nomads: web/API (issue #25, PR #27), después móvil (issue #29, PR #31). Ambas PR se integran con CI en verde.",
       stat: "min de la issue {issue} al merge en la app móvil",
       steps: {
         webIssue: "Pido filtros por precio, integrantes, plazas y viajes expirados.",
         webPr: "Filtros en la web y la API, con pruebas.",
         webMerge: "La PR {pr} entra en main.",
-        mobileIssue: "Un agente encola los filtros (`origen:bot`).",
+        mobileIssue: "Un agente encola los mismos filtros para la app móvil.",
         mobilePr: "QA en dispositivo pendiente según la PR.",
         mobileMerge: "Web, API y app con filtros.",
       },
@@ -665,12 +665,12 @@ const en = {
         },
         review: {
           title: "Reviewer",
-          body: "Agent review happens in the orchestration platform; GitHub keeps the PR record.",
+          body: "Reviews the code with a different model family from the author and requests changes from the Developer.",
           loop: "Changes requested → Developer",
         },
         qa: {
           title: "QA",
-          body: "Agent QA happens in the orchestration platform; GitHub keeps the PR and its CI results.",
+          body: "Validates with tests and screenshots, and queues any bugs it finds.",
           loop: "Bugs found → Queue",
         },
         ci: {
@@ -685,7 +685,7 @@ const en = {
     },
     meta: {
       title: "I maintain this site with this team too",
-      body: "Agent review and QA happen in the orchestration platform. GitHub keeps the public trail for each change: issue, PR, required CI and merge.",
+      body: "I maintain this site and Nomads with the agent team described above: every change is a public PR you can check.",
       links: {
         portfolioPrs: "Portfolio PRs",
         nomadsPrs: "Nomads PRs",
@@ -702,13 +702,13 @@ const en = {
     },
     task: {
       title: "One real task",
-      summary: "Agents review and run QA on the orchestration platform; GitHub keeps the public trail: issue, PR, required CI and merge.",
+      summary: "I request Nomads search filters: web/API (issue #25, PR #27), then mobile (issue #29, PR #31). Both PRs merge with green CI.",
       stat: "min from issue {issue} to the mobile merge",
       steps: {
         webIssue: "I ask for filters by price, members, seats and expired trips.",
         webPr: "Filters in the web app and API, with tests.",
         webMerge: "PR {pr} lands in main.",
-        mobileIssue: "An agent queues the filters (`origen:bot`).",
+        mobileIssue: "An agent queues the same filters for the mobile app.",
         mobilePr: "Device QA is pending per the PR.",
         mobileMerge: "Web, API and app with filters.",
       },

@@ -36,7 +36,7 @@ La retícula de referencia pasa de cuatro columnas en móvil a ocho desde 48 rem
 
 ## Movimiento y acceso
 
-`src/styles/motion.css` centraliza duraciones, easing y movimiento reducido. La aparición de secciones usa un observador compartido. El flujo de agentes, la ejecución del portfolio, la arquitectura de Nomads y la integración profesional usan `sequence.ts` y permiten repetir la secuencia mediante un botón. El contenido completo está disponible sin JavaScript y con movimiento reducido.
+`src/styles/motion.css` centraliza duraciones, easing y movimiento reducido. La aparición de secciones usa un observador compartido y una red de seguridad: durante el scroll revela lo que ya pasó, agrupa la revisión por frame y omite elementos que ya están visibles; los saltos por hash y la tecla Fin muestran todo, igual que el timeout de 10 segundos. El flujo de agentes, la ejecución del portfolio, la arquitectura de Nomads y la integración profesional usan `sequence.ts` y permiten repetir la secuencia mediante un botón. El contenido completo está disponible sin JavaScript y con movimiento reducido.
 
 El tema usa una cortinilla y el cambio de idioma usa un fundido en navegadores compatibles. La preferencia de movimiento reducido desactiva estas transiciones, deja visibles los nodos y conectores y oculta sus controles de repetición. Los enlaces y botones tienen foco visible y los estados de secuencia están acompañados de texto. La copia del email anuncia su resultado en una región `aria-live`.
 

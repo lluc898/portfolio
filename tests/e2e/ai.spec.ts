@@ -31,6 +31,14 @@ test("links to both examples and the audit in ES and EN", async ({ page }) => {
       await expect(link).toHaveAttribute("rel", /noopener noreferrer/);
     }
 
+    const task = page.locator("#ia .ai-split--task");
+    const taskText = await task.innerText();
+    expect(taskText).not.toContain("`");
+    expect(taskText).toMatch(path === "/" ? /Un agente encola los mismos filtros para la app móvil/ : /An agent queues the same filters for the mobile app/);
+    const aiText = await page.locator("#ia").innerText();
+    const platformPhrase = path === "/" ? /plataforma de orquestación/g : /orchestration platform/g;
+    expect(aiText.match(platformPhrase)?.length ?? 0).toBeLessThanOrEqual(2);
+
     const dates = page.locator("#nomads-task time, #portfolio-run time");
     await expect(dates).toHaveCount(11);
     expect(await dates.evaluateAll((items) => items.every((item) => item.getAttribute("datetime")?.endsWith("Z")))).toBe(true);
