@@ -12,7 +12,7 @@ test("opens and closes the mobile menu after navigation", async ({ page }) => {
   await expect(menuButton).toHaveAttribute("aria-expanded", "true");
   await expect(mobileMenu).toBeVisible();
 
-  await mobileMenu.getByRole("link", { name: /Nomads/ }).click();
+  await mobileMenu.getByRole("link", { name: "ViajerosHub" }).click();
   await expect(menuButton).toHaveAttribute("aria-expanded", "false");
   await expect(mobileMenu).toBeHidden();
   await expect(page).toHaveURL(/#proyectos$/);

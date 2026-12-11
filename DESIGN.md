@@ -1,6 +1,6 @@
 # Diseño del portfolio de Lluc Bosch Ramis
 
-El portfolio presenta a Lluc como Software Engineer, muestra cómo configura equipos de agentes y aporta evidencia pública mediante tareas reales y el caso de estudio de Nomads. Los nodos, conectores y secuencias comparten el mismo lenguaje visual. Las decisiones y los criterios por sección se detallan en el [handoff del rediseño](design-plans/2026-12-rediseno-portfolio.md).
+El portfolio presenta a Lluc como Software Engineer, muestra cómo configura equipos de agentes y aporta evidencia pública mediante tareas reales y el caso de estudio de ViajerosHub (repositorio `nomads`). Los nodos, conectores y secuencias comparten el mismo lenguaje visual. Las decisiones y los criterios por sección se detallan en el [handoff del rediseño](design-plans/2026-12-rediseno-portfolio.md).
 
 ## Sistema visual
 
@@ -24,19 +24,19 @@ La retícula de puntos del hero se dibuja en un pseudoelemento detrás del conte
 
 ## Página y responsive
 
-El recorrido es **Hero → IA → Experiencia → Nomads → Contacto**. Las rutas `/` y `/en` comparten componentes, estructura y anclas. El selector mantiene el orden ES | EN y conserva el ancla activa al cambiar de idioma.
+El recorrido es **Hero → IA → Experiencia → ViajerosHub → Contacto**. Las rutas `/` y `/en` comparten componentes, estructura y anclas. El selector mantiene el orden ES | EN y conserva el ancla activa al cambiar de idioma.
 
 - **Hero.** Presenta Dingus y el stack profesional antes de la propuesta de IA. El nombre, el retrato, el lead y la descarga del CV deben quedar dentro del primer viewport de referencia.
 - **IA.** Expone qué configura Lluc, qué ejecuta el equipo y cómo se pueden comprobar las ejecuciones en GitHub. El flujo y las fichas pasan a una columna en móvil.
 - **Experiencia.** Agrupa perfil, Dingus, el caso profesional Booking → GIATA y el stack. Las anclas `#perfil`, `#caso-integraciones` y `#stack` siguen disponibles.
-- **Nomads.** El caso de estudio combina capturas públicas, capas de arquitectura, CI, auditorías y el aviso del entorno de pruebas.
+- **ViajerosHub.** El caso de estudio combina capturas públicas, capas de arquitectura, CI, auditorías y el aviso del entorno de pruebas.
 - **Contacto.** El panel invertido agrupa email, CV y perfiles públicos. La 404 presenta ambos idiomas y una salida a cada home.
 
 La retícula de referencia pasa de cuatro columnas en móvil a ocho desde 48 rem y doce desde 64 rem. La validación utiliza 390×844 y 1440×900 como viewports de referencia y comprueba el reflow a 320 px. En móvil se compactan el padding y los huecos sin ocultar contenido.
 
 ## Movimiento y acceso
 
-`src/styles/motion.css` centraliza duraciones, easing y movimiento reducido. La aparición de secciones usa un observador compartido y una red de seguridad: durante el scroll revela lo que ya pasó, agrupa la revisión por frame y omite elementos que ya están visibles; los saltos por hash y la tecla Fin muestran todo, igual que el timeout de 10 segundos. El flujo de agentes, la ejecución del portfolio, la arquitectura de Nomads y la integración profesional usan `sequence.ts` y permiten repetir la secuencia mediante un botón. El contenido completo está disponible sin JavaScript y con movimiento reducido.
+`src/styles/motion.css` centraliza duraciones, easing y movimiento reducido. La aparición de secciones usa un observador compartido y una red de seguridad: durante el scroll revela lo que ya pasó, agrupa la revisión por frame y omite elementos que ya están visibles; los saltos por hash y la tecla Fin muestran todo, igual que el timeout de 10 segundos. El flujo de agentes, la ejecución del portfolio, la arquitectura de ViajerosHub y la integración profesional usan `sequence.ts` y permiten repetir la secuencia mediante un botón. El contenido completo está disponible sin JavaScript y con movimiento reducido.
 
 El tema usa una cortinilla y el cambio de idioma usa un fundido en navegadores compatibles. La preferencia de movimiento reducido desactiva estas transiciones, deja visibles los nodos y conectores y oculta sus controles de repetición. Los enlaces y botones tienen foco visible y los estados de secuencia están acompañados de texto. La copia del email anuncia su resultado en una región `aria-live`.
 

@@ -4,6 +4,7 @@ test("switches from Spanish to the complete English version and keeps the sectio
   await page.goto("/#proyectos");
 
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await expect(page.locator("#caso-integraciones .experience-label").first()).toHaveText("Caso profesional (detalles internos omitidos) · Booking → GIATA");
   const englishLink = page.getByRole("link", { name: "View this page in English" });
   await expect(englishLink).toHaveAttribute("hreflang", "en");
   await expect(englishLink).toHaveAttribute("href", "/en#proyectos");
@@ -11,7 +12,8 @@ test("switches from Spanish to the complete English version and keeps the sectio
 
   await expect(page).toHaveURL(/\/en#proyectos$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("heading", { level: 2, name: "Nomads: a web and mobile product (personal project)" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "ViajerosHub · personal project" })).toBeVisible();
+  await expect(page.locator("#caso-integraciones .experience-label").first()).toHaveText("Professional case (internal details omitted) · Booking → GIATA");
   await expect(page.locator("#nomads").getByText(/A shared project test environment/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Enable dark mode" })).toBeVisible();
 });
