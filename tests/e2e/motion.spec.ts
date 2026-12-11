@@ -48,6 +48,20 @@ test("reveals experience as it enters the viewport", async ({ page }) => {
   await expect(heading).toHaveCSS("opacity", "1");
 });
 
+test("reveals earlier content after jumping to contact", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.keyboard.press("End");
+
+  await expect(page.locator("#projects-title")).toBeVisible();
+  const targets = [
+    page.locator("#nomads .section-head[data-reveal]"),
+    page.locator("#ia .ai-spec dl > div").first(),
+    page.locator("#nomads-task > li").first(),
+  ];
+  for (const target of targets) await expect(target).toHaveCSS("opacity", "1");
+});
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 

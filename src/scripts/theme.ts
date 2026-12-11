@@ -10,7 +10,11 @@ function updateThemeLabel(isDark: boolean) {
 
 function applyTheme(isDark: boolean) {
   root.classList.toggle("dark", isDark);
-  localStorage.setItem("theme", isDark ? "dark" : "light");
+  try {
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+  } catch {
+    // Theme changes still work when storage is unavailable.
+  }
   themeColor?.setAttribute("content", isDark ? "#0f0f0d" : "#f6f4ef");
   updateThemeLabel(isDark);
 }
@@ -36,7 +40,11 @@ toggle?.addEventListener("click", () => {
 
 const preference = window.matchMedia("(prefers-color-scheme: dark)");
 preference.addEventListener("change", (event) => {
-  if (!localStorage.getItem("theme")) applyTheme(event.matches);
+  try {
+    if (!localStorage.getItem("theme")) applyTheme(event.matches);
+  } catch {
+    applyTheme(event.matches);
+  }
 });
 
 export {};

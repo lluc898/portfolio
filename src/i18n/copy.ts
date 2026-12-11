@@ -116,7 +116,7 @@ const es = {
       confidentiality: "Se omiten nombres internos, arquitectura y datos operativos por confidencialidad.",
     },
     ownCode: "Además de configurar agentes, escribo código: en Dingus desarrollo y mantengo un motor de reservas con Django, Python, JavaScript, HTML/Jinja, Sass, CSS, MySQL y Apache, y un producto para la gestión de canales, hoteles e integraciones con React, Flask y MongoDB.",
-    codeSource: "Fuente: experiencia en Dingus del CV",
+    // Source for ownCode: CV experience section.
     stack: {
       data: "Datos",
       tools: "Infraestructura y herramientas",
@@ -234,7 +234,7 @@ const es = {
     },
     flow: {
       title: "Cómo trabaja el equipo que configuro",
-      body: "En Orca configuro un equipo por proyecto: Tech Lead, Developer, Reviewer y QA, con modelos de Claude y de Codex. El flujo es autónomo de principio a fin, con CI obligatoria, main protegida e integración solo por PR.",
+      body: "En Orca configuro equipos con Tech Lead, Developer, Reviewer y QA, usando modelos de Claude y Codex. La revisión y la QA se hacen entre agentes en la plataforma de orquestación; en GitHub queda la traza pública: issue, PR, CI obligatoria y merge.",
       qualityGate: "Puerta de calidad",
       rulesTitle: "Reglas del equipo",
       rules: ["Nunca secretos", "Nunca force push", "Fuentes citadas", "Solo se integra por PR"],
@@ -254,12 +254,12 @@ const es = {
         },
         review: {
           title: "Reviewer",
-          body: "Revisa el código con una familia de modelos distinta a la del autor.",
+          body: "La revisión entre agentes ocurre en la plataforma de orquestación; GitHub conserva el registro de la PR.",
           loop: "Cambios pedidos → Developer",
         },
         qa: {
           title: "QA",
-          body: "Valida con pruebas y capturas.",
+          body: "La QA entre agentes ocurre en la plataforma de orquestación; en GitHub quedan la PR y sus resultados de CI.",
           loop: "Bugs encontrados → Cola",
         },
         ci: {
@@ -274,7 +274,7 @@ const es = {
     },
     meta: {
       title: "Esta web también la mantengo con este equipo",
-      body: "Mantengo esta web y Nomads con el equipo de agentes que he descrito: cada cambio es una PR pública que puedes revisar.",
+      body: "La revisión y la QA se hacen entre agentes en la plataforma de orquestación. En GitHub queda la traza pública de cada cambio: issue, PR, CI obligatoria y merge.",
       links: {
         portfolioPrs: "PR del portfolio",
         nomadsPrs: "PR de Nomads",
@@ -290,15 +290,15 @@ const es = {
       },
     },
     task: {
-      title: "Una tarea real, de principio a fin",
-      summary: "Pido filtros en los resultados de búsqueda de Nomads. El equipo los implementa en la web y la API, un agente encola la misma función para la app móvil y las dos PR se integran con la CI en verde.",
+      title: "Una tarea real",
+      summary: "Los agentes revisan y hacen QA en la plataforma de orquestación; GitHub deja la traza pública: issue, PR, CI obligatoria y merge.",
       stat: "min de la issue {issue} al merge en la app móvil",
       steps: {
         webIssue: "Pido filtros por precio, integrantes, plazas y viajes expirados.",
         webPr: "Filtros en la web y la API, con pruebas.",
         webMerge: "La PR {pr} entra en main.",
-        mobileIssue: "Un agente encola los mismos filtros para la app móvil.",
-        mobilePr: "Filtros en la app móvil.",
+        mobileIssue: "Un agente encola los filtros (`origen:bot`).",
+        mobilePr: "QA en dispositivo pendiente según la PR.",
         mobileMerge: "Web, API y app con filtros.",
       },
     },
@@ -527,7 +527,7 @@ const en = {
       confidentiality: "Internal names, architecture, and operational data are omitted for confidentiality.",
     },
     ownCode: "Beyond configuring agents, I write code: at Dingus I build and maintain a booking engine with Django, Python, JavaScript, HTML/Jinja, Sass, CSS, MySQL and Apache, and a product for managing channels, hotels and integrations with React, Flask and MongoDB.",
-    codeSource: "Source: Dingus experience in the CV",
+    // Source for ownCode: CV experience section.
     stack: {
       data: "Data",
       tools: "Infrastructure and tools",
@@ -645,7 +645,7 @@ const en = {
     },
     flow: {
       title: "How the team I configure works",
-      body: "In Orca I configure a team for each project: Tech Lead, Developer, Reviewer and QA, using Claude and Codex models. The flow is autonomous end to end, with required CI, a protected main branch and changes landing only via PR.",
+      body: "In Orca I configure teams with Tech Lead, Developer, Reviewer and QA roles, using Claude and Codex models. Agents review and run QA within the orchestration platform; GitHub keeps the public trail: issue, PR, required CI and merge.",
       qualityGate: "Quality gate",
       rulesTitle: "Team rules",
       rules: ["Never secrets", "Never force-push", "Sources cited", "Changes land only via PR"],
@@ -665,12 +665,12 @@ const en = {
         },
         review: {
           title: "Reviewer",
-          body: "Reviews the code with a different model family from the author's.",
+          body: "Agent review happens in the orchestration platform; GitHub keeps the PR record.",
           loop: "Changes requested → Developer",
         },
         qa: {
           title: "QA",
-          body: "Validates with tests and screenshots.",
+          body: "Agent QA happens in the orchestration platform; GitHub keeps the PR and its CI results.",
           loop: "Bugs found → Queue",
         },
         ci: {
@@ -685,7 +685,7 @@ const en = {
     },
     meta: {
       title: "I maintain this site with this team too",
-      body: "I maintain this site and Nomads with the agent team described above: every change is a public PR you can check.",
+      body: "Agent review and QA happen in the orchestration platform. GitHub keeps the public trail for each change: issue, PR, required CI and merge.",
       links: {
         portfolioPrs: "Portfolio PRs",
         nomadsPrs: "Nomads PRs",
@@ -701,16 +701,16 @@ const en = {
       },
     },
     task: {
-      title: "One real task, end to end",
-      summary: "I ask for filters on the Nomads search results. The team implements them in the web app and the API, an agent queues the same feature for the mobile app, and both PRs are merged with green CI.",
+      title: "One real task",
+      summary: "Agents review and run QA on the orchestration platform; GitHub keeps the public trail: issue, PR, required CI and merge.",
       stat: "min from issue {issue} to the mobile merge",
       steps: {
         webIssue: "I ask for filters by price, members, seats and expired trips.",
         webPr: "Filters in the web app and API, with tests.",
         webMerge: "PR {pr} lands in main.",
-        mobileIssue: "An agent queues the same filters for the mobile app.",
-        mobilePr: "Filters in the mobile app.",
-        mobileMerge: "Web, API and app all have filters.",
+        mobileIssue: "An agent queues the filters (`origen:bot`).",
+        mobilePr: "Device QA is pending per the PR.",
+        mobileMerge: "Web, API and app with filters.",
       },
     },
     capabilities: {

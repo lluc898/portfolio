@@ -100,13 +100,6 @@ button {
   .shell { width: min(100% - 4rem, 78rem); }
 }
 
-/* Foundation utilities for the redesigned sections introduced in staged blocks. */
-.grid-12 {
-  display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  gap: var(--space-4);
-}
-
 .foundation-section {
   padding-block: var(--space-8);
   scroll-margin-top: 5rem;
@@ -118,8 +111,7 @@ button {
   max-width: 50rem;
 }
 
-.section-head h2,
-.foundation-display {
+.section-head h2 {
   margin: 0;
   color: var(--ink);
   font-family: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
@@ -233,7 +225,6 @@ button {
 
 @media (min-width: 48rem) {
   :root { --gutter: 32px; --cols: 8; }
-  .grid-12 { gap: var(--space-5); }
 }
 
 @media (min-width: 64rem) {

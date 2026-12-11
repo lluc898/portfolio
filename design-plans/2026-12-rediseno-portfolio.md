@@ -20,7 +20,7 @@ Veredicto sobre la interfaz actual: **Changes required before merge**. La web ac
 4. **OpenClaw**: solo se nombra. Sin detalles.
 5. **Modelos**: sin benchmarks, porcentajes, precios ni cifras de modelos.
 6. **ES y EN sincronizados**: cada texto existe en los dos idiomas en el mismo commit. La paridad la garantiza el tipo de `src/i18n/copy.ts` (§6.0).
-7. **Sin dependencias pesadas, sin trackers nuevos y sin cookies.** La única dependencia nueva autorizada es `@fontsource-variable/bricolage-grotesque` (fuente self-hosted, OFL-1.1). Vercel Web Analytics se mantiene tal como está (`check:analytics` lo exige) y no se añade nada más.
+7. **Sin dependencias pesadas, sin trackers nuevos y sin cookies.** La única dependencia nueva autorizada es `@fontsource-variable/bricolage-grotesque` (OFL-1.1). Vercel Web Analytics se mantiene tal como está (`check:analytics` lo exige) y no se añade nada más.
 8. **Umbrales intocables**: `scripts/check-lighthouse.mjs` (performance ≥ 95, accessibility = 100, best-practices = 100, SEO = 100, LCP ≤ 2500 ms, CLS ≤ 0.1), `check:a11y` (html-validate `recommended,a11y`), `check-seo.mjs` y `check-links.mjs`. No se baja ningún umbral ni se desactiva ningún test. La única modificación permitida en `check-links.mjs` es **sustituir** los enlaces obligatorios de Neon/Futmondo por los de Nomads/IA y **añadir** comprobaciones (§10.2). La lista de enlaces obligatorios no puede quedar más corta que ahora (12 entradas).
 
 ---
@@ -90,7 +90,7 @@ Que un recruiter entienda en 10 segundos **quién es Lluc** (Software Engineer e
 ### UI-006: recorrido demasiado largo en móvil
 - **Clasificación / prioridad:** recomendación de diseño · P2 · Web móvil.
 - **Evidencia:** altura del documento a 390 px: 17 352 px (captura 2026-12-11), con tres casos de proyecto y un stack duplicado con la experiencia.
-- **Corrección:** con la nueva arquitectura (§6) el objetivo es ≤ 12 000 px a 390 px en ES. Lo mide QA y queda en el apartado de evidencia de cierre.
+- **Corrección:** con la nueva arquitectura (§6) el objetivo aceptado es ≤ 17 000 px a 390 px en ES y EN; se mide tras recorrer toda la página y queda en la evidencia de cierre. Recortes adicionales se encolan para una issue posterior.
 
 ### UI-007: riesgo de contraste en la foto en modo oscuro
 - **Clasificación / prioridad:** riesgo de implementación · P2.
@@ -205,7 +205,7 @@ Reglas de color: el estado nunca se comunica solo con color. "Claude" lleva un c
 
 ### 4.2 Tipografía
 
-| Familia | Paquete (self-hosted) | Uso |
+| Familia | Paquete | Uso |
 | --- | --- | --- |
 | **Inter Variable** | `@fontsource-variable/inter` (ya instalado) | titulares, email grande del contacto, monograma, cuerpo, navegación y botones |
 | **JetBrains Mono Variable** | `@fontsource-variable/jetbrains-mono` (ya instalado) | etiquetas, fechas, ID de issue/PR, chips técnicos, metadatos |
@@ -229,14 +229,14 @@ Pila de respaldo: `"Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif
 | Cuerpo | Inter 400 | 1rem | 1.65 | 0 |
 | Pequeño | Inter 450 | 0.875rem | 1.5 | 0 |
 | Etiqueta mono | JetBrains Mono 500, MAYÚSCULAS | 0.75rem (mín. 12 px) | 1.4 | 0.08em |
-| Email del contacto | Inter 650 | `clamp(1.5rem, 0.9rem + 3.6vw, 4rem)`, `overflow-wrap:anywhere` | 1.05 | -0.02em |
+| Email del contacto | Inter 650 | `clamp(1.1875rem, 0.25rem + 4.8vw, 4rem)`, `overflow-wrap:anywhere` | 1.05 | -0.02em |
 
 Longitud de línea: máximo `68ch` en párrafos y `52ch` en el lead del hero.
 
 ### 4.3 Retícula, espaciado y forma
 
 - **Contenedor** `.shell`: `width: min(100% - 2 * var(--gutter), 76rem)`, centrado. `--gutter`: 20 px (< 48rem), 32 px (≥ 48rem), 40 px (≥ 80rem).
-- **Columnas**: 4 en móvil (gap 16 px), 8 desde 48rem (gap 24 px) y 12 desde 64rem (gap 24 px). Utilidad `.grid-12` con `grid-template-columns: repeat(var(--cols), minmax(0,1fr))`.
+- **Columnas**: 4 en móvil (gap 16 px), 8 desde 48rem (gap 24 px) y 12 desde 64rem (gap 24 px), aplicadas por las rejillas de cada componente.
 - **Breakpoints**: `48rem` (768), `64rem` (1024) y `80rem` (1280). Diseño móvil primero; los objetivos de validación son 390 y 1440.
 - **Escala de espaciado** (base 4 px): `--space-1` 4 · `--space-2` 8 · `--space-3` 12 · `--space-4` 16 · `--space-5` 24 · `--space-6` 32 · `--space-7` 48 · `--space-8` 64 · `--space-9` 96 · `--space-10` 128.
 - **Ritmo vertical de sección**: `padding-block: var(--space-8)` en móvil y `var(--space-10)` desde 64rem. Cabecera de sección → contenido: `--space-7` en móvil y `--space-8` en escritorio.
@@ -496,7 +496,7 @@ Columna de texto:
 | Clave | ES | EN |
 | --- | --- | --- |
 | `ai.flow.title` (h3) | Cómo trabaja el equipo que configuro | How the team I configure works |
-| `ai.flow.body` | En Orca, una plataforma autoalojada, cada proyecto tiene su propio equipo: Tech Lead, Developer, Reviewer y QA, con modelos de Claude y de Codex. El flujo es autónomo de principio a fin, con CI obligatoria, main protegida e integración solo por PR. | In Orca, a self-hosted platform, each project has its own team: Tech Lead, Developer, Reviewer and QA, using Claude and Codex models. The flow is autonomous end to end, with required CI, a protected main branch and changes landing only via PR. |
+| `ai.flow.body` | En Orca configuro equipos con Tech Lead, Developer, Reviewer y QA, usando modelos de Claude y Codex. La revisión y la QA se hacen entre agentes en la plataforma de orquestación; en GitHub queda la traza pública: issue, PR, CI obligatoria y merge. | In Orca I configure teams with Tech Lead, Developer, Reviewer and QA roles, using Claude and Codex models. Agents review and run QA within the orchestration platform; GitHub keeps the public trail: issue, PR, required CI and merge. |
 | `ai.flow.legend` | ● Claude · ■ Codex · ◆ Puerta de calidad | ● Claude · ■ Codex · ◆ Quality gate |
 | `ai.flow.rules.title` | Reglas del equipo | Team rules |
 | `ai.flow.rules` (chips `.chip--rule`) | Nunca secretos · Nunca force push · Fuentes citadas · Solo se integra por PR | Never secrets · Never force-push · Sources cited · Changes land only via PR |
@@ -509,8 +509,8 @@ Flujo (`<ol id="agent-flow" class="flow" data-sequence data-sequence-trigger="vi
 | 01 | Cola / Queue | entrada (círculo neutro) · chip "GitHub Issues" | Issues con prioridades: tareas, hallazgos de auditorías y bugs que encuentran los propios agentes. Las automatizaciones programadas comprueban antes si hay trabajo. | Prioritised issues: tasks, audit findings and bugs the agents find themselves. Scheduled automations check first whether there is work to do. |
 | 02 | Tech Lead | Claude | Planifica la tarea y coordina al equipo. | Plans the task and coordinates the team. |
 | 03 | Developer | Codex | Implementa en una rama aislada y abre la PR. | Implements on an isolated branch and opens the PR. |
-| 04 | Reviewer | Claude | Revisa el código con una familia de modelos distinta a la del autor. `↩ Cambios pedidos → Developer` | Reviews the code with a different model family from the author's. `↩ Changes requested → Developer` |
-| 05 | QA | Codex | Valida con pruebas y capturas. `↩ Bugs encontrados → Cola` | Validates with tests and screenshots. `↩ Bugs found → Queue` |
+| 04 | Reviewer | Claude | La revisión entre agentes ocurre en la plataforma de orquestación; GitHub conserva el registro de la PR. `↩ Cambios pedidos → Developer` | Agent review happens in the orchestration platform; GitHub keeps the PR record. `↩ Changes requested → Developer` |
+| 05 | QA | Codex | La QA entre agentes ocurre en la plataforma de orquestación; en GitHub quedan la PR y sus resultados de CI. `↩ Bugs encontrados → Cola` | Agent QA happens in the orchestration platform; GitHub keeps the PR and its CI results. `↩ Bugs found → Queue` |
 | 06 | CI obligatoria / Required CI | puerta (rombo) | main protegida: solo entra lo que pasa la CI en una PR. | Protected main: only what passes CI in a PR gets in. |
 | 07 | Merge y despliegue / Merge & deploy | salida (círculo `--ok`) · chip "✓" | Merge a main y despliegue automático. | Merge to main and automatic deployment. |
 
@@ -527,7 +527,7 @@ Layout ≥ 64rem: texto a 5 columnas y run card a 7. En móvil, apilados.
 | Clave | ES | EN |
 | --- | --- | --- |
 | `ai.meta.title` (h3) | Esta web también la mantengo con este equipo | I maintain this site with this team too |
-| `ai.meta.body` | Mantengo esta web y Nomads con el equipo de agentes que he descrito: cada cambio es una PR pública que puedes revisar. | I maintain this site and Nomads with the agent team described above: every change is a public PR you can check. |
+| `ai.meta.body` | La revisión y la QA se hacen entre agentes en la plataforma de orquestación. En GitHub queda la traza pública de cada cambio: issue, PR, CI obligatoria y merge. | Agent review and QA happen in the orchestration platform. GitHub keeps the public trail for each change: issue, PR, required CI and merge. |
 | `ai.meta.links` | PR del portfolio ↗ · PR de Nomads ↗ · Workflow de CI de este portfolio ↗ | Portfolio PRs ↗ · Nomads PRs ↗ · This portfolio's CI workflow ↗ |
 
 Enlaces: `https://github.com/lluc898/portfolio/pulls?q=is%3Apr+is%3Amerged`, `https://github.com/lluc898/nomads/pulls?q=is%3Apr+is%3Amerged` y `https://github.com/lluc898/portfolio/blob/main/.github/workflows/ci.yml` (este último ya es obligatorio en `check-links`).
@@ -552,8 +552,8 @@ Layout ≥ 64rem: columnas 1-5 con la tarjeta resumen (sticky) y columnas 6-12 c
 
 | Clave | ES | EN |
 | --- | --- | --- |
-| `ai.task.title` (h3) | Una tarea real, de principio a fin | One real task, end to end |
-| `ai.task.summary` | Pido filtros en los resultados de búsqueda de Nomads. El equipo los implementa en la web y la API, un agente encola la misma función para la app móvil y las dos PR se integran con la CI en verde. | I ask for filters on the Nomads search results. The team implements them in the web app and the API, an agent queues the same feature for the mobile app, and both PRs are merged with green CI. |
+| `ai.task.title` (h3) | Una tarea real | One real task |
+| `ai.task.summary` | Los agentes revisan y hacen QA en la plataforma de orquestación; GitHub deja la traza pública: issue, PR, CI obligatoria y merge. | Agents review and run QA on the orchestration platform; GitHub keeps the public trail: issue, PR, required CI and merge. |
 | `ai.task.stat` (calculado de `evidence.ts`; texto pequeño `--muted`, dato secundario) | {59} min de la issue #25 al merge en la app móvil | {59} min from issue #25 to the mobile merge |
 
 Timeline (`<ol class="timeline">`, entradas con `[data-reveal]` y espina A4):
@@ -563,9 +563,9 @@ Timeline (`<ol class="timeline">`, entradas con `[data-reveal]` y espina A4):
 | 10:59 | **Issue #25** · Pido filtros por precio, integrantes, plazas y viajes expirados. | **Issue #25** · I ask for filters by price, members, seats and expired trips. | `https://github.com/lluc898/nomads/issues/25` |
 | 11:07 | **PR #27** · Filtros en la web y la API, con pruebas. | **PR #27** · Filters in the web app and API, with tests. | `.../nomads/pull/27` |
 | 11:23 | **CI ✓ · Merge** · La PR #27 entra en main. | **CI ✓ · Merge** · PR #27 lands in main. | (sin enlace) |
-| 11:25 | **Issue #29** · Un agente encola los mismos filtros para la app móvil. | **Issue #29** · An agent queues the same filters for the mobile app. | `.../nomads/issues/29` |
-| 11:50 | **PR #31** · Filtros en la app móvil. | **PR #31** · Filters in the mobile app. | `.../nomads/pull/31` |
-| 11:59 | **CI ✓ · Merge** · Web, API y app con filtros. | **CI ✓ · Merge** · Web, API and app all have filters. | (sin enlace) |
+| 11:25 | **Issue #29** · Un agente encola los mismos filtros para la app móvil (`origen:bot`). | **Issue #29** · An agent queues the same filters for the mobile app (`origen:bot`). | `.../nomads/issues/29` |
+| 11:50 | **PR #31** · Filtros en la app móvil; QA en dispositivo pendiente según la PR. | **PR #31** · Filters in the mobile app; device QA pending per the PR. | `.../nomads/pull/31` |
+| 11:59 | **CI ✓ · Merge** · Web, API y app con filtros. | **CI ✓ · Merge** · Web, API and app with filters. | (sin enlace) |
 
 Fuente de las afirmaciones: cuerpo de la issue #25 (autor `lluc898`), etiquetas de #29 (`origen:bot`, "Qué: … la app Expo no los ofrece"), archivos de la PR #27 (incluye `apps/web/test/api/trip-filters.test.ts` y `packages/shared/src/trip-filters.test.ts`) y el check "ci" ✓ de las PR #27 y #31. No copies los cuerpos de las PR.
 
@@ -578,7 +578,7 @@ Grid de 6 `.card`: 3 columnas desde 64rem, 2 desde 48rem y 1 en móvil, con reve
 | 1 | USO DIARIO · Claude Code | Agentes y subagentes con responsabilidades definidas · Skills propias reutilizables · Loops y tareas recurrentes · Hooks y MCP · Worktrees aislados por tarea · Gestión de contexto y permisos | DAILY DRIVER · Claude Code | Agents and subagents with defined responsibilities · My own reusable skills · Loops and recurring tasks · Hooks and MCP · Isolated worktrees per task · Context and permission management |
 | 2 | EN PARALELO · Codex | Trabajo en paralelo a Claude · Niveles de razonamiento según la tarea · Cuándo usar cada uno: modelos más potentes para coordinar y revisar; modelos de código para implementar y hacer QA | IN PARALLEL · Codex | Runs alongside Claude · Reasoning levels matched to the task · When to use each: stronger models to coordinate and review; coding models to implement and run QA |
 | 3 | CRITERIO · Elegir modelo por tarea | Elijo según calidad, coste, velocidad y contexto, entre las familias Claude (Opus, Sonnet, Haiku, Fable) y GPT en Codex · El revisor es de una familia distinta a la del desarrollador | JUDGEMENT · Picking the model for the task | I choose by quality, cost, speed and context, across the Claude families (Opus, Sonnet, Haiku, Fable) and GPT in Codex · The reviewer comes from a different family than the developer |
-| 4 | SISTEMAS · Orquestación multiagente | Configuro y opero equipos de agentes sobre Orca y OpenClaw · En Orca: un equipo por proyecto, en una plataforma autoalojada · Cola de tareas en GitHub Issues con prioridades · Flujo plan → implementación → revisión → QA → merge → despliegue | SYSTEMS · Multi-agent orchestration | I configure and run agent teams on Orca and OpenClaw · In Orca: one team per project, on a self-hosted platform · Task queue in prioritised GitHub Issues · Plan → implement → review → QA → merge → deploy flow |
+| 4 | SISTEMAS · Orquestación multiagente | Configuro y opero equipos de agentes sobre Orca y OpenClaw · Orca es una plataforma de orquestación de agentes · Cola de tareas en GitHub Issues con prioridades · Flujo plan → implementación → revisión → QA → merge → despliegue | SYSTEMS · Multi-agent orchestration | I configure and run agent teams on Orca and OpenClaw · Orca is an agent orchestration platform · Task queue in prioritised GitHub Issues · Plan → implement → review → QA → merge → deploy flow |
 | 5 | CONTROL · Calidad y seguridad | CI obligatoria · main protegida e integración solo por PR · Revisión y QA como puertas antes del merge · Nunca secretos, nunca force push, fuentes citadas | CONTROL · Quality and safety | Required CI · Protected main, changes only via PR · Review and QA as gates before merge · Never secrets, never force-push, sources cited |
 | 6 | AUTOMATIZACIÓN · Trabajo que se encola solo | Automatizaciones programadas que comprueban antes si hay trabajo · Auditorías que generan y resuelven sus propias issues · Los agentes encolan los bugs que encuentran | AUTOMATION · Work that queues itself | Scheduled automations that check first whether there is work · Audits that create and resolve their own issues · Agents queue the bugs they find |
 
@@ -866,7 +866,7 @@ Este handoff es el **primer commit** de la rama (lo hace el Tech Lead). Después
 - **Aceptación:** `check:seo` en verde; test de paridad en verde; el README no enlaza `/#futmondo-bot`.
 - **Punto de control final**: capturas completas de todas las secciones (1440 y 390, ES/EN, claro/oscuro), vídeo de todas las animaciones y traza con `reducedMotion: 'reduce'`. Validación del diseñador contra este handoff y veredicto de `review-portfolio` con puntuación, que debe superar 77/100 (auditoría de 2026-12).
 
-Después: `portfolio-check.sh` completo, QA funcional, revisión del Reviewer, merge y prueba rápida en producción (brief §2, Fase 3).
+Después: la comprobación completa previa al merge, QA funcional, revisión del Reviewer, merge y prueba rápida en producción (brief §2, Fase 3).
 
 ---
 
@@ -938,7 +938,7 @@ Atención: en el HTML generado, `&` y `%` pueden salir escapados; comprueba el `
 | `npm run check:analytics` | correcto |
 | `npm run check:seo` | correcto |
 | `npm run check:links` | correcto, con la lista ampliada y las comprobaciones nuevas |
-| `portfolio-check.sh` (lo ejecuta el Tech Lead en la Fase 3; no forma parte de este repositorio) | todo en verde |
+| Comprobación completa previa al merge | todo en verde |
 
 ---
 
@@ -991,9 +991,12 @@ Para y documenta, sin inventar, si:
 
 1. **Decisiones concretas tuyas en Nomads** (arquitectura, alcance o reglas), si quieres que aparezcan. Hoy la web no te atribuye ninguna.
 2. **Detalle de OpenClaw**: hoy solo se menciona ("configuro y opero equipos de agentes sobre Orca y OpenClaw").
-3. **Hitt Group**: el CV dice "Dingus · Hitt Group" y la web solo "Dingus". ¿Quieres añadirlo más adelante?
-4. **Disponibilidad**, puestos objetivo o modalidad de trabajo, si quieres publicarlos.
-5. **PDF del CV**: no se pudo extraer su texto para confirmar si menciona Neon o Futmondo (la fuente `cv/lluc-bosch-ramis.html` no los menciona). El PDF no se modifica.
+3. **Revisiones y QA de agentes**: ¿hay un registro compartible de la plataforma que quieras enlazar? Las PR #8, Nomads #27 y #31 no tienen reviews registradas en GitHub; la PR #31 declara pendiente la prueba en dispositivo.
+4. **Dingus**: ¿acepta que se le nombre en relación con Booking → GIATA y Claude CLI?
+5. **Hitt Group**: el CV dice "Dingus · Hitt Group" y la web solo "Dingus". ¿Quieres añadirlo más adelante?
+6. **Puesto y condiciones**: ¿quieres publicar puesto objetivo, modalidad o disponibilidad?
+7. **Métricas**: ¿hay métricas reales y publicables que deban añadirse?
+8. **PDF del CV**: confirmar si menciona Neon o Futmondo. El PDF no se modifica.
 
 ---
 
@@ -1001,7 +1004,7 @@ Para y documenta, sin inventar, si:
 
 - Línea base de LCP del diseñador (3 ejecuciones): ES 2109 ms · EN 2103 ms. Límites del punto de control: ES 2214 ms · EN 2208 ms.
 - Punto de control 1, Parte A (3 ejecuciones, Node 24.24.0): ES LCP 2032 ms / CLS 0.013 / perf 98 · EN LCP 2033 ms / CLS 0.000 / perf 98. Accesibilidad, buenas prácticas y SEO obtuvieron 100 en las seis auditorías. `html-validate` pasó en las tres rutas generadas.
-- Parte A: `portfolio-check.sh` pasó las ocho comprobaciones. En Chromium a 390 px, en ES y EN, el contraste del CV del menú fue 16.78:1 en claro y 16.98:1 en oscuro. El CTA de IA obtuvo 5.96:1 en claro y 6.78:1 en oscuro.
+- Parte A: La comprobación completa previa al merge pasó las ocho comprobaciones. En Chromium a 390 px, en ES y EN, el contraste del CV del menú fue 16.78:1 en claro y 16.98:1 en oscuro. El CTA de IA obtuvo 5.96:1 en claro y 6.78:1 en oscuro.
 - Bloque 3, después de corregir el orden del bloque 2 (3 ejecuciones, Node 24.24.0): ES LCP 2105 ms / CLS 0.013 / perf 97 · EN LCP 2104 ms / CLS 0.000 / perf 97. Accesibilidad, buenas prácticas y SEO obtuvieron 100 en las seis auditorías. Pasaron las 29 pruebas E2E, `html-validate` y la comprobación de enlaces. La revisión de los tres HTML generados no encontró datos de infraestructura ni vocabulario prohibido.
 - Bloque 4 (3 ejecuciones, Node 24.24.0): ES LCP 2109 ms / CLS 0.013 / perf 97 · EN LCP 2107 ms / CLS 0.000 / perf 97. Accesibilidad, buenas prácticas y SEO obtuvieron 100 en las seis auditorías. Pasaron las 33 pruebas E2E, `html-validate` y la comprobación de enlaces.
 - Alcance del punto de control 2 acordado con el coordinador. Neon y Futmondo siguen en `#proyectos` hasta el bloque 7, con su cobertura y la lista vigente de enlaces obligatorios. La aceptación de proyecto único se comprueba tras su retirada.
@@ -1012,16 +1015,30 @@ Para y documenta, sin inventar, si:
 - Bloque 5, Experiencia (3 ejecuciones, Node 24.24.0). ES LCP 2109 ms / CLS 0.013 / perf 97 · EN LCP 2104 ms / CLS 0.000 / perf 97. La línea de código propio usa las dos primeras viñetas de Dingus en [la fuente del CV](../cv/lluc-bosch-ramis.html#L311). El caso Booking → GIATA conserva el texto, el orden del flujo y la nota de confidencialidad del portfolio de origen.
 - Bloque 6, Contacto, footer y 404 (3 ejecuciones, Node 24.24.0). ES LCP 2105 ms / CLS 0.013 / perf 97 · EN LCP 2105 ms / CLS 0.000 / perf 97. Los seis E2E nuevos validan destinos de contacto, atributo de descarga, portapapeles y 404 bilingüe en Chromium de escritorio y móvil. La extracción de los 1 808 glifos del PDF mediante sus mapas ToUnicode no encontró menciones de Neon Led Spain ni Futmondo Telegram Bot.
 - Bloque 7, Nomads como único proyecto (3 ejecuciones, Node 24.24.0). ES LCP 1955 ms / CLS 0.013 / perf 98 · EN LCP 1955 ms / CLS 0.000 / perf 98. La validación exige los 16 destinos de §10.2, comprueba los enlaces y el texto de las tres rutas e identifica los proyectos retirados. Pasaron los ocho E2E de proyectos e idioma.
-- Bloque 8 y resultado final (3 ejecuciones, Node 24.24.0). ES LCP 1955 ms / CLS 0.013 / perf 98 · EN LCP 1955 ms / CLS 0.000 / perf 98. Accesibilidad, buenas prácticas y SEO obtuvieron 100 en las seis auditorías. Pasaron 47 pruebas E2E, incluidas paridad ES/EN, foco al navegar con teclado, movimiento reducido y lectura sin JavaScript.
+- Bloque 8 antes de las correcciones de cierre (3 ejecuciones, Node 24.24.0). ES LCP 1955 ms / CLS 0.013 / perf 98 · EN LCP 1955 ms / CLS 0.000 / perf 98. Accesibilidad, buenas prácticas y SEO obtuvieron 100 en las seis auditorías. Pasaron 47 pruebas E2E, incluidas paridad ES/EN, foco al navegar con teclado, movimiento reducido y lectura sin JavaScript.
 - Tamaños finales. Los scripts de cada home suman aproximadamente 3,6 kB gzip, incluido el código inline y la analítica. El CSS inline suma 12,8 kB gzip y las dos fuentes latinas de primera carga suman 88,7 kB.
-- Altura final a 390 px en Chromium, en ambos temas. ES 16 704 px · EN 16 214 px. El ajuste de interlineado, padding y huecos del bloque 8 redujo la altura de ES de 18 479 a 16 704 px y conservó el contenido requerido. El objetivo de 12 000 px se mantiene como desviación abierta.
+- Altura medida en la versión anterior al cierre a 390 px en Chromium, en ambos temas: ES 16 704 px · EN 16 214 px. La corrección de copy y espaciado de la tarea real se vuelve a medir y se registra abajo con el objetivo revisado.
 - [x] Recuentos de `evidence.ts` verificados con `gh` el 2026-12-11. Las consultas de §6.0 devolvieron 59 PR integradas y 57 issues cerradas en Nomads, 32 de auditoría y 12 encoladas por agentes, y 5 PR integradas en el portfolio. El valor de `countedAt` coincide con la fecha de verificación. GitHub confirma una PR integrada distinta para cada una de las 32 issues de auditoría.
 - [x] Secciones §6.2–§6.8 implementadas. La descripción de Orca, el alcance de la autoría en Nomads y el recorte de tarjetas repetidas siguen las correcciones aceptadas en el punto de control 2.
 - Capturas finales en Chromium a 390 y 1440 px, ES y EN, claro y oscuro, con comparación visual del hero frente a `a824f4b`. El h1, retrato, lead y CV caben en el primer viewport. El ancho del documento coincidió con el viewport a 320, 390, 640, 768, 1024 y 1440 px. El vídeo recorre las cuatro secuencias y las transiciones de tema e idioma. Una segunda traza cubre movimiento reducido y colores forzados.
-- [ ] Comprobaciones de §10.3 ejecutadas, con resultados.
-- [ ] Capturas y vídeos de los 3 puntos de control enlazados en la PR.
-- [ ] Desviaciones de este handoff documentadas con evidencia.
-- [ ] Decisiones de §13.1 aplicadas; respuestas del usuario a §13.2 aplicadas o anotadas como pendientes en el informe final.
+- [x] Comprobaciones de §10.3 ejecutadas tras las correcciones de cierre: la comprobación completa previa al merge pasó; Node 24, instalación limpia, build, accesibilidad, E2E, Lighthouse, Analytics, SEO y enlaces sin bajar umbrales. El LCP final se vuelve a medir y se registra en la actualización de cierre.
+- [x] Capturas y vídeos de los 3 puntos de control enlazados o descritos en la PR. La matriz EN se generó desde `/en/` para 390 y 1440 px, claro y oscuro, con vista inicial, página completa y secciones; cada captura confirmó `lang="en"`. `design-plans/evidence/2026-12-11-close/` contiene capturas comparativas ES/EN de antes y después a 390 y 1440 px.
+- [x] Desviaciones documentadas con evidencia: UI-006 se acepta con el objetivo revisado a ≤ 17 000 px a 390 px; recortes adicionales quedan para una issue posterior. Las vistas no verificadas (Safari/Firefox, lector de pantalla real, zoom 200 % y forced-colors) siguen indicadas.
+- [x] Decisiones de §13.1 aplicadas. Las respuestas aún pendientes de §13.2 se enumeran en la PR para el usuario.
+
+### Correcciones de cierre (2026-12-11)
+
+- El handoff usa «la comprobación completa previa al merge»; no incluye el nombre de herramientas internas de comprobación.
+- `package-lock.json` coincide byte por byte con `origin/main`; `npm ci` no añadió ni cambió dependencias.
+- El reveal muestra elementos ya pasados, y al pulsar End o saltar a un ancla muestra todo; el temporizador de seguridad es de 10 segundos. El E2E comprueba con opacidad 1 el h2 de Nomads, la ficha de skill y el primer evento de la tarea tras saltar al final.
+- La descripción de IA separa revisión/QA de agentes en la plataforma de orquestación de la evidencia pública en GitHub. La tarea de Nomads aclara que la issue #29 fue encolada con `origen:bot` y que PR #31 deja pendiente QA en dispositivo. Se consultaron las PR #27 y #31.
+- Se retiró la nota visible de fuente junto al texto de código propio; el origen del texto queda como comentario de trazabilidad en el código.
+- Se ajustó el tamaño del email para una sola línea en los anchos comprobados; la flecha conserva su caja inline. Se eliminaron los estilos muertos `.grid-12` y `.foundation-display`; el acceso a localStorage ahora está protegido.
+- C-3 verificado en Chromium a 320, 360, 390 y 1440 px: el texto del email ocupa un rectángulo de línea y `document.documentElement.scrollWidth` coincide con el viewport.
+- Cierre Lighthouse, tres ejecuciones, Node 24.24.0: ES LCP mediano 1955 ms / CLS 0.013 / perf 98 · EN LCP mediano 1954 ms / CLS 0.000 / perf 98. Accesibilidad, buenas prácticas y SEO puntuaron 100 en ambas rutas; LCP bajo los límites de 2214/2208 ms.
+- La comprobación completa previa al merge pasó las ocho comprobaciones después de las correcciones; `npm ci` mantuvo limpio el lockfile. Las 49 pruebas E2E pasaron en Chromium móvil y escritorio.
+- Método de altura: `document.documentElement.scrollHeight` en Chromium a 390 px, tras recorrer toda la página y cargar fuentes; ES y EN se midieron con el mismo método. Resultado final: ES 16 989 px · EN 16 451 px. El objetivo actualizado de ≤ 17 000 px se cumple en ambas rutas.
+- Se redujeron el título y el copy duplicado de la tarjeta de tarea, y se compactó ligeramente su timeline móvil para respetar el objetivo revisado sin quitar contenido requerido.
 
 ---
 
@@ -1065,3 +1082,60 @@ Ejecuta la matriz de validación de la §11 y las comprobaciones de la §10.3. R
 10. **§13 resuelta** con los valores por defecto del Tech Lead (§13.1). Quedan como "Necesito del usuario (informe final, no bloquea)": decisiones concretas en Nomads, detalle de OpenClaw, Hitt Group, disponibilidad y el PDF del CV (§13.2).
 
 **Tests y comprobaciones actualizados por esta ronda**: `portfolio.spec.ts` (lead con Dingus, enlace "Ver experiencia" y orden de secciones), `ai.spec.ts` (enlaces #25/#27/#29/#31 y vocabulario prohibido) y `check-links.mjs` (`nomads/issues/25` y `nomads/pull/31` en lugar de #43 y #56).
+
+---
+
+## Punto de control final de diseño (2026-12-11, `senior-product-designer`)
+
+Revisado sobre `d5ed78d` (bloques 1-8). **Veredicto: Changes required before merge.** Son correcciones pequeñas, sin bloqueos de diseño. Producto: web.
+
+**Evidencia usada.** Capturas y vídeos de QA (CP3), más capturas propias del `dist/` de `d5ed78d` servido en local con Chromium/Playwright: ES y EN reales a 390 y 1440 px, claro y oscuro, secciones a 390 px y 404 a 390 px. **No verificado:** Safari/Firefox, lector de pantalla real, zoom al 200 % y `forced-colors` (solo hay una traza del Developer).
+
+### Validación por sección
+
+| Sección | Estado | Nota |
+| --- | --- | --- |
+| §0 Reglas duras | CONFORME en la web y el handoff | El HTML de `/`, `/en` y `/404` no contiene datos de infraestructura ni vocabulario prohibido. El nombre de la comprobación interna se eliminó de la documentación y la PR (C-1). |
+| §4 Sistema visual | CONFORME | Papel y tinta, una sola señal coral y teal solo para Codex y CI. Bricolage, Inter y mono. Retrato sobre blanco en ambos temas (UI-007 resuelto). |
+| §5 Movimiento | CONFORME | Vídeos de secuencias, captura con movimiento reducido y E2E `motion.spec.ts`. |
+| §6.1 Header y menú | CONFORME | Orden IA · Experiencia · Nomads · Contacto. ES/EN segmentado, tema, menú numerado con CV y email. Foco naranja visible. |
+| §6.2 Hero | CONFORME | El h1, el retrato, el lead (empieza por Dingus) y «Descargar CV» sólido caben en el primer viewport a 1440, 390 y 320 px, en ES y EN. Solo hay un `.btn--signal`. |
+| §6.3 IA | CONFORME | Bloques A-F y flujo de 7 nodos con Claude y Codex como texto. Las desviaciones aceptadas en CP2 (3 tarjetas de capacidades, cierre abreviado) están en §14. |
+| §6.4 Nomads | CONFORME | Proyecto único, h2 neutro, aviso de demo junto al CTA, 32 auditorías destacadas y totales en texto pequeño. |
+| §6.5 Experiencia | CONFORME | Sobre mí → Puesto → Caso → Código propio → Stack. Mantiene las anclas. |
+| §6.6 Contacto y footer | CONFORME tras C-3 | El email ocupa una línea a 360, 390 y 1440 px; a 320 px no hay scroll horizontal. El footer es conforme. |
+| §6.7 404 | CONFORME | Es bilingüe por diseño (UI-008): un h1 ES, bloque `lang="en"` y dos acciones. La observación de QA no es un defecto. |
+| §6.8 SEO/OG | CONFORME | El CI y los checks están en verde según el Developer; no se ha revalidado visualmente la OG. |
+| §7 Responsive y a11y | CONFORME con límites | No hay overflow horizontal a 320, 390 y 1440 px. El foco es visible. Quedan sin verificar el zoom al 200 % y el lector de pantalla. |
+| §10 Tests | CONFORME | 47 E2E y CI en verde (dato del Developer). |
+| §11 / §14 Evidencia | CONFORME tras C-4/C-5 | Se regeneró la matriz EN abriendo `/en/` y comprobando `lang="en"`; la comparación antes/después está enlazada desde la PR. La altura tiene un solo método y objetivo decidido. |
+| UI-006 Altura móvil | DESVIACIÓN (aceptable con decisión explícita) | Ver la valoración más abajo. |
+
+### Correcciones obligatorias antes de publicar
+
+- **C-1 (reviewer) · handoff.** Quitar el nombre del script interno de comprobación del Tech Lead en §9, §10.3 y §14, y en cualquier otra documentación o descripción de la PR. Sustituirlo por «la comprobación completa previa al merge».
+  **Criterio:** una búsqueda del nombre del script interno en el repositorio, salvo el informe de auditoría existente en `main`, no devuelve resultados.
+- **C-2 (reviewer) · `package-lock.json`.** Restaurarlo exactamente desde `origin/main`; no se añaden dependencias.
+  **Criterio:** `git diff origin/main -- package-lock.json` vacío. `npm ci` y build en verde.
+- **C-3 (P2, defecto verificado) · `src/styles/contact.css:25-33` (`.contact-panel__email`).** `clamp(1.5rem, 0.9rem + 3.6vw, 4rem)` da unos 28 px a 390 px, y el ancho útil del panel (unos 286 px) no basta. Hay que bajar el mínimo y la pendiente (orientación: `clamp(1.1875rem, 0.25rem + 4.8vw, 4rem)`) y meter la flecha `↗` en un `inline-block` para que solo ella pueda pasar a la línea siguiente. `overflow-wrap: anywhere` se mantiene como red de seguridad.
+  **Criterio:** a 360, 390 y 1440 px, el texto «lluc.bosch@gmail.com» ocupa una sola línea (`Range.getClientRects().length === 1` sobre el nodo de texto). A 320 px no hay scroll horizontal. En escritorio el tamaño no cambia visiblemente (≤ 4rem).
+- **C-4 (evidencia) · capturas de QA.** En `capture.mjs`, `newPage()` usa siempre la URL raíz, así que ninguna captura «en-*» es de `/en` (alturas idénticas a ES: 16 980). Hay que repetir las capturas EN con `/en` (viewport, página completa y secciones, a 390 y 1440 px, claro y oscuro) y enlazarlas en la PR.
+  **Criterio:** las capturas EN muestran «See how I work with AI» y EN activo.
+- **C-5 (evidencia) · §14.** Cerrar las casillas abiertas y registrar una única medición con `document.documentElement.scrollHeight` en Chromium a 390 px después de recorrer la página. El Tech Lead acepta la desviación de UI-006, revisa el objetivo a ≤ 17 000 px y deja recortes adicionales para una issue posterior.
+
+### Opcionales (issues posteriores, no bloquean)
+
+- **O-1 (P3) · Reducir la altura a 390 px.** Sin quitar contenido requerido, el ahorro estimado es de unos 1 000-1 300 px:
+  - (a) Quitar los chips de stack de la tarjeta «Puesto», porque repiten el bloque Stack y la línea de código propio (unos 190 px).
+  - (b) Fusionar la tarjeta «Comprobaciones antes y después del despliegue» con el tile «CI en cada PR», que dicen lo mismo, y conservar los enlaces al README y a la PR #114 (unos 330 px).
+  - (c) Compactar los nodos de arquitectura en móvil a una lista sin tarjeta por nodo dentro de cada capa (unos 350 px).
+  - (d) Reducir en móvil el padding vertical de los bloques de la sección IA en un paso de escala de espaciado (unos 200-300 px).
+- **O-2 (P3) · 404 localizada.** Con una regla de Vercel para `/en/*` se podría servir una 404 solo en inglés. Requiere tocar `vercel.json` (hoy «sin cambios»), así que lo decide el Tech Lead.
+- **O-3 (P3) · 404.** La página lleva `canonical` a `/404` aunque es `noindex`. Valorar retirarlo si `check-seo` lo permite.
+- **O-4 (P3) · Email de contacto.** La flecha `↗` sugiere un enlace externo en un `mailto:`. Valorar `→`.
+
+### Prompt para el agente de desarrollo (punto de control final)
+
+```text
+Trabaja en la rama del issue #12. Lee entero `design-plans/2026-12-rediseno-portfolio.md`, en especial la sección final «Punto de control final de diseño (2026-12-11)», antes de editar. Aplica en orden las correcciones obligatorias C-1 a C-5 con sus criterios de aceptación. No cambies diseño, textos ni tests fuera de ese alcance y no bajes ningún umbral. Las opcionales O-1 a O-4 no se implementan: propón su texto de issue al Tech Lead. Valida `npm run check`, `npm run build`, `npm run check:a11y`, `npm run test:e2e`, `npm run check:links` y `npm run check:lighthouse`, más la comprobación de C-3 a 360, 390 y 1440 px. Rehaz las capturas EN de C-4 con la ruta `/en`. Anota resultados y desviaciones en §14 del handoff y termina con un resumen de archivos cambiados, resultados y bloqueos. Si un criterio no se puede cumplir sin cambiar el diseño, para y pregunta.
+```

@@ -25,7 +25,7 @@
 .contact-panel__email {
   display: block;
   max-width: 100%;
-  font-size: clamp(1.5rem, 0.9rem + 3.6vw, 4rem);
+  font-size: clamp(1.1875rem, 0.25rem + 4.8vw, 4rem);
   font-weight: 650;
   letter-spacing: -0.02em;
   line-height: 1.15;
