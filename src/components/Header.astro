@@ -117,33 +117,17 @@ const sections = [
 </header>
 
 <script>
-  const themeToggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
   const languageLink = document.querySelector<HTMLAnchorElement>("[data-language-link]");
   const menuToggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
   const mobileMenu = document.querySelector<HTMLElement>("[data-mobile-menu]");
-  const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-
-  const updateThemeLabel = () => {
-    const isDark = document.documentElement.classList.contains("dark");
-    const label = isDark ? themeToggle?.dataset.lightLabel : themeToggle?.dataset.darkLabel;
-    if (label) themeToggle?.setAttribute("aria-label", label);
-  };
 
   const updateLanguageLink = () => {
     if (!languageLink) return;
     languageLink.href = `${languageLink.dataset.languagePath ?? "/"}${window.location.hash}`;
   };
 
-  updateThemeLabel();
   updateLanguageLink();
   window.addEventListener("hashchange", updateLanguageLink);
-
-  themeToggle?.addEventListener("click", () => {
-    const isDark = document.documentElement.classList.toggle("dark");
-    localStorage.setItem("theme", isDark ? "dark" : "light");
-    themeColor?.setAttribute("content", isDark ? "#0b0b0b" : "#f7f7f5");
-    updateThemeLabel();
-  });
 
   menuToggle?.addEventListener("click", () => {
     if (!mobileMenu) return;
