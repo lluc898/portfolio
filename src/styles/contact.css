@@ -1,0 +1,57 @@
+.contact-redesign, .site-footer__inner { width: min(100% - 2 * var(--gutter), 76rem); }
+
+.on-ink {
+  --ink: #f3f1ea;
+  --muted: #a9a498;
+  --border-strong: #6e695e;
+  --signal-ink: #ff8b66;
+  --focus: #ff8b66;
+  --contact-panel: #15140f;
+  color: var(--ink);
+  background: var(--contact-panel);
+}
+
+.dark .on-ink { --contact-panel: var(--surface-2); }
+
+.contact-panel {
+  display: grid;
+  gap: var(--space-3);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.25rem, 6vw, 4rem);
+}
+
+.contact-panel__address, .contact-panel__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.contact-panel__address { margin-block: var(--space-2); }
+.contact-panel__email {
+  display: block;
+  max-width: 100%;
+  font-size: clamp(1.5rem, 0.9rem + 3.6vw, 4rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.contact-panel__email > span { display: inline-block; transition: transform var(--dur-2) var(--ease-out); }
+.contact-panel__email:hover > span { transform: translate(2px, -2px); }
+.contact-panel .btn { padding-inline: var(--space-4); }
+.contact-panel .btn[hidden] { display: none; }
+
+.site-footer { border-top: 1px solid var(--border); padding-block: var(--space-5); color: var(--muted); }
+.site-footer__main, .site-footer__legal { display: grid; align-items: start; gap: var(--space-3); }
+.site-footer__name { color: var(--ink); font-weight: 650; }
+.site-footer__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
+.site-footer a { display: inline-block; padding-block: var(--space-2); }
+
+.site-footer__legal {
+  border-top: 1px solid var(--border);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  font: 0.75rem/1.5 "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+@media (min-width: 48rem) {
+  .site-footer__main { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .site-footer__main > p { justify-self: end; }
+  .site-footer__legal { grid-template-columns: 1fr auto; align-items: center; }
+}

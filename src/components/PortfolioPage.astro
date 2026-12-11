@@ -4,6 +4,8 @@ import Header from "../components/Header.astro";
 import AiSection from "./AiSection.astro";
 import NomadsCase from "./NomadsCase.astro";
 import ExperienceSection from "./ExperienceSection.astro";
+import ContactSection from "./ContactSection.astro";
+import SiteFooter from "./SiteFooter.astro";
 import { Image } from "astro:assets";
 import neonCatalog from "../assets/projects/neon-catalog.png";
 import neonCustomizer from "../assets/projects/neon-customizer.png";
@@ -342,32 +344,10 @@ const t = <T,>(spanish: T, english: T): T => (isEnglish ? english : spanish);
       </article>
     </section>
 
-    <section id="contacto" class="contact-section" aria-labelledby="contact-title">
-      <div class="shell" data-reveal>
-        <div class="contact-meta"><span>06</span><span>{t("Contacto", "Contact")}</span></div>
-        <p class="contact-kicker">{t("¿Hablamos?", "Let's talk")}</p>
-        <h2 id="contact-title">{t("Construyamos algo", "Let's build something")}<br />{t("que tenga sentido", "that makes sense")}<span class="accent">.</span></h2>
-        <a class="contact-email" href="mailto:lluc.bosch@gmail.com">
-          <span>lluc.bosch@gmail.com</span>
-          <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M7 18h22M20 9l9 9-9 9"></path></svg>
-        </a>
-        <div class="contact-links">
-          <a href="/cv-lluc-bosch-ramis.pdf" download>{t("Descargar CV", "Download CV")} <span>↓</span></a>
-          <a href="https://www.linkedin.com/in/lluc-bosch-ramis-80959b213/" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
-          <a href="https://github.com/lluc898" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
-          <a href="mailto:lluc.bosch@gmail.com">Email <span>↗</span></a>
-        </div>
-      </div>
-    </section>
+    <ContactSection locale={locale} />
   </main>
 
-  <footer class="site-footer">
-    <div class="shell">
-      <div><strong>Lluc Bosch Ramis</strong><span>Software Engineer</span></div>
-      <p>{t("© 2026 · Diseñado y desarrollado con atención al detalle.", "© 2026 · Designed and developed with attention to detail.")}</p>
-      <a href="#inicio">{t("Volver arriba", "Back to top")} <span>↑</span></a>
-    </div>
-  </footer>
+  <SiteFooter locale={locale} />
 </BaseLayout>
 
 <style>

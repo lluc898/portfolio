@@ -3,9 +3,10 @@ import { copy, type Locale } from "../i18n/copy";
 
 interface Props {
   locale?: Locale;
+  minimal?: boolean;
 }
 
-const { locale = "es" } = Astro.props;
+const { locale = "es", minimal = false } = Astro.props;
 const text = copy[locale];
 const language = text.navigation;
 const languageOrder: Locale[] = ["es", "en"];
@@ -19,37 +20,43 @@ const sections = [
 
 <header class="site-header redesign-header" data-header>
   <div class="shell redesign-header__inner">
-    <a class="redesign-brand" href="#inicio" aria-label={text.navigation.brandLabel}>
+    <a class="redesign-brand" href={minimal ? "/" : "#inicio"} aria-label={text.navigation.brandLabel}>
       <span class="redesign-brand__mark" aria-hidden="true">LB<span></span></span>
       <span class="redesign-brand__name">Lluc Bosch Ramis</span>
     </a>
 
-    <nav class="redesign-nav" aria-label={text.navigation.main}>
-      <ul>
-        {sections.map((section) => <li><a class="redesign-nav__link" href={section.href}>{section.label}</a></li>)}
-      </ul>
-    </nav>
+    {!minimal && (
+      <nav class="redesign-nav" aria-label={text.navigation.main}>
+        <ul>
+          {sections.map((section) => <li><a class="redesign-nav__link" href={section.href}>{section.label}</a></li>)}
+        </ul>
+      </nav>
+    )}
 
     <div class="redesign-header__actions">
-      <a class="btn btn--secondary redesign-header__cv" href="/cv-lluc-bosch-ramis.pdf" download aria-label={text.navigation.downloadCv}>
-        <span>{text.navigation.cv}</span>
-        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v9m-3.5-3 3.5 3.5L12.5 8.5M3 15.5h12"></path></svg>
-      </a>
+      {!minimal && (
+        <>
+          <a class="btn btn--secondary redesign-header__cv" href="/cv-lluc-bosch-ramis.pdf" download aria-label={text.navigation.downloadCv}>
+            <span>{text.navigation.cv}</span>
+            <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v9m-3.5-3 3.5 3.5L12.5 8.5M3 15.5h12"></path></svg>
+          </a>
 
-      <nav class="language-switcher" aria-label={locale === "es" ? "Idioma" : "Language"}>
-        {languageOrder.map((code) => code === locale ? (
-          <span aria-current="true">{code.toUpperCase()}</span>
-        ) : (
-          <a
-            href={language.languagePath}
-            hreflang={language.languageTag}
-            lang={language.languageTag}
-            aria-label={language.languageLabel}
-            data-language-link
-            data-language-path={language.languagePath}
-          >{language.languageCode}</a>
-        ))}
-      </nav>
+          <nav class="language-switcher" aria-label={locale === "es" ? "Idioma" : "Language"}>
+            {languageOrder.map((code) => code === locale ? (
+              <span aria-current="true">{code.toUpperCase()}</span>
+            ) : (
+              <a
+                href={language.languagePath}
+                hreflang={language.languageTag}
+                lang={language.languageTag}
+                aria-label={language.languageLabel}
+                data-language-link
+                data-language-path={language.languagePath}
+              >{language.languageCode}</a>
+            ))}
+          </nav>
+        </>
+      )}
 
       <button
         class="redesign-theme-toggle"
@@ -69,27 +76,33 @@ const sections = [
         </svg>
       </button>
 
-      <button class="redesign-menu-toggle" type="button" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false">
-        <span>{text.navigation.menu}</span>
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          <path class="menu-icon" d="M3 5h10M3 8h10M3 11h10"></path>
-          <path class="menu-icon--close" d="m4 4 8 8m0-8-8 8"></path>
-        </svg>
-      </button>
+      {!minimal && (
+        <button class="redesign-menu-toggle" type="button" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false">
+          <span>{text.navigation.menu}</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path class="menu-icon" d="M3 5h10M3 8h10M3 11h10"></path>
+            <path class="menu-icon--close" d="m4 4 8 8m0-8-8 8"></path>
+          </svg>
+        </button>
+      )}
     </div>
   </div>
 
-  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  {!minimal && (
+    <>
+      <div class="reading-progress" aria-hidden="true"><span></span></div>
 
-  <nav id="mobile-menu" class="redesign-mobile-menu" data-mobile-menu aria-label={text.navigation.mobile} hidden>
-    <ul class="shell">
-      {sections.map((section, index) => (
-        <li><a href={section.href}><span>{section.label}</span><small aria-hidden="true">{String(index + 1).padStart(2, "0")}</small></a></li>
-      ))}
-    </ul>
-    <div class="redesign-mobile-menu__foot shell">
-      <a class="btn btn--primary" href="/cv-lluc-bosch-ramis.pdf" download>{text.navigation.downloadCv}</a>
-      <a class="link" href="mailto:lluc.bosch@gmail.com">lluc.bosch@gmail.com</a>
-    </div>
-  </nav>
+      <nav id="mobile-menu" class="redesign-mobile-menu" data-mobile-menu aria-label={text.navigation.mobile} hidden>
+        <ul class="shell">
+          {sections.map((section, index) => (
+            <li><a href={section.href}><span>{section.label}</span><small aria-hidden="true">{String(index + 1).padStart(2, "0")}</small></a></li>
+          ))}
+        </ul>
+        <div class="redesign-mobile-menu__foot shell">
+          <a class="btn btn--primary" href="/cv-lluc-bosch-ramis.pdf" download>{text.navigation.downloadCv}</a>
+          <a class="link" href="mailto:lluc.bosch@gmail.com">lluc.bosch@gmail.com</a>
+        </div>
+      </nav>
+    </>
+  )}
 </header>

@@ -1,4 +1,24 @@
 const es = {
+  contact: {
+    label: "04 · Contacto",
+    title: "¿Hablamos?",
+    subtitle: "Construyamos algo que tenga sentido.",
+    email: "Email",
+    copy: "Copiar email",
+    copied: "Copiado",
+    copyLive: "Email copiado al portapapeles",
+    copyError: "No se ha podido copiar. Usa el enlace del email.",
+  },
+  footer: {
+    built: "Hecho con Astro",
+    history: "Historial de cambios",
+    top: "Volver arriba ↑",
+  },
+  notFound: {
+    title: "Esta ruta no lleva a ninguna parte.",
+    body: "La página que buscas no existe o ha cambiado de dirección.",
+    home: "Volver al portfolio",
+  },
   experience: {
     label: "02 · Experiencia",
     title: "Trabajo profesional sobre sistemas que deben seguir funcionando.",
@@ -390,6 +410,26 @@ type Copy = typeof es;
 type Locale = "es" | "en";
 
 const en = {
+  contact: {
+    label: "04 · Contact",
+    title: "Let's talk.",
+    subtitle: "Let's build something that makes sense.",
+    email: "Email",
+    copy: "Copy email",
+    copied: "Copied",
+    copyLive: "Email copied to clipboard",
+    copyError: "Couldn't copy. Use the email link.",
+  },
+  footer: {
+    built: "Built with Astro",
+    history: "Change history",
+    top: "Back to top ↑",
+  },
+  notFound: {
+    title: "This route doesn't lead anywhere.",
+    body: "The page you're looking for doesn't exist or has moved.",
+    home: "Back to the portfolio",
+  },
   experience: {
     label: "02 · Experience",
     title: "Professional work on systems that must keep running.",
