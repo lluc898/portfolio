@@ -23,7 +23,7 @@
 
 Portfolio profesional de **Lluc Bosch Ramis**, Software Engineer especializado en desarrollo web, tecnología hotelera y flujos de ingeniería asistidos por IA.
 
-La web presenta experiencia profesional, orquestación de agentes y el caso de estudio de Nomads en español e inglés. Está construida como sitio estático con Astro y publicada en [llucbosch.com](https://llucbosch.com).
+La web presenta experiencia profesional, orquestación de agentes y el caso de estudio de ViajerosHub en español e inglés. Está construida como sitio estático con Astro y publicada en [llucbosch.com](https://llucbosch.com).
 
 ## Características
 
@@ -44,13 +44,13 @@ La web presenta experiencia profesional, orquestación de agentes y el caso de e
 
 ## Caso de estudio
 
-**Nomads (ViajerosHub)** es el proyecto personal que presenta el portfolio. El caso describe el producto web y móvil, su monorepo, la integración continua y la evidencia pública de calidad.
+**ViajerosHub** es el proyecto personal que presenta el portfolio. El repositorio público en GitHub se llama `nomads`. El caso describe el producto web y móvil, su monorepo, la integración continua y la evidencia pública de calidad.
 
 - [Ver el caso de estudio y los resultados de calidad](https://llucbosch.com/#proyectos)
 - [Consultar el repositorio y las capturas](https://github.com/lluc898/nomads)
 - [Explorar el entorno compartido de pruebas](https://viajes.llucbosch.com)
 
-La [sección de IA](https://llucbosch.com/#ia) explica cómo Lluc configura el equipo y recorre una tarea real de Nomads. La [sección de experiencia](https://llucbosch.com/#experiencia) incluye el caso profesional anonimizado de integración Booking → GIATA.
+La [sección de IA](https://llucbosch.com/#ia) explica cómo Lluc configura el equipo y recorre una tarea real de ViajerosHub. La [sección de experiencia](https://llucbosch.com/#experiencia) incluye el caso profesional (detalles internos omitidos) de integración Booking → GIATA.
 
 ## Stack
 
