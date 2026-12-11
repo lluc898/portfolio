@@ -29,5 +29,5 @@ test("publishes reciprocal language metadata and returns to Spanish", async ({ p
 
   await expect(page).toHaveURL(/\/#ia$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
-  await expect(page.getByRole("heading", { level: 2, name: "IA integrada en el proceso, no separada de la ingeniería." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Equipos de agentes de IA, con ingeniería alrededor." })).toBeVisible();
 });

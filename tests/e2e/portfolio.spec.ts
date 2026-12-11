@@ -19,7 +19,7 @@ test("introduces Lluc in the hero and links to the AI section", async ({ page })
   await aiCta.click();
 
   await expect(page).toHaveURL(/#ia$/);
-  await expect(page.getByRole("heading", { level: 2, name: "IA integrada en el proceso, no separada de la ingeniería." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Equipos de agentes de IA, con ingeniería alrededor." })).toBeVisible();
 });
 
 test("keeps the hero and CV visible without horizontal overflow at 390 px", async ({ page }) => {

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
+import AiSection from "./AiSection.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import { Image } from "astro:assets";
 import neonCatalog from "../assets/projects/neon-catalog.png";
@@ -84,65 +85,7 @@ const stackGroups = [
       </div>
     </section>
 
-    <section id="ia" class="section shell" aria-labelledby="ai-title">
-      <SectionHeading
-        id="ai-title"
-        index="05"
-        label="AI-assisted development"
-        title={t("IA integrada en el proceso, no separada de la ingeniería.", "AI integrated into the process, not separated from engineering.")}
-      />
-      <div class="ai-layout">
-        <aside id="ai-evidence" class="ai-evidence" aria-labelledby="ai-evidence-title" data-reveal>
-          <p class="ai-evidence__eyebrow">{t("Evidencia pública", "Public evidence")}</p>
-          <h3 id="ai-evidence-title">{t("Controles visibles en este repositorio.", "Visible controls in this repository.")}</h3>
-          <p>{t("El despliegue solo se ejecuta cuando todas las validaciones terminan correctamente.", "Deployment only runs after every validation has completed successfully.")}</p>
-          <ul class="ai-checks">
-            <li><code>check + build</code><span>{t("Tipos y producción", "Types and production")}</span></li>
-            <li><code>check:a11y</code><span>{t("HTML y accesibilidad", "HTML and accessibility")}</span></li>
-            <li><code>test:e2e</code><span>{t("Navegación e interfaz", "Navigation and interface")}</span></li>
-            <li><code>lighthouse</code><span>{t("Calidad y rendimiento", "Quality and performance")}</span></li>
-            <li><code>seo + links</code><span>{t("Metadatos y CTA", "Metadata and CTAs")}</span></li>
-          </ul>
-          <footer class="ai-evidence__footer">
-            <span>Claude CLI</span>
-            <a href="https://github.com/lluc898/portfolio/blob/main/.github/workflows/ci.yml" target="_blank" rel="noopener noreferrer">
-              {t("Ver workflow", "View workflow")}
-              <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 12 12 6M7 6h5v5"></path></svg>
-            </a>
-          </footer>
-        </aside>
-        <div class="ai-content" data-reveal>
-          <p class="ai-lead">
-            {t(
-              "Utilizo Claude CLI desde terminal para acelerar exploración, implementación y debugging. Agentes y skills especializados revisan el resultado desde perspectivas distintas; la decisión final y la responsabilidad sobre cada cambio siguen siendo mías.",
-              "I use Claude CLI from the terminal to accelerate exploration, implementation, and debugging. Specialised agents and skills review the outcome from different perspectives; the final decision and responsibility for every change remain mine.",
-            )}
-          </p>
-          <ol class="workflow">
-            <li>
-              <span class="workflow__index">{t("01 / Contexto", "01 / Context")}</span>
-              <h3>{t("Delimitar antes de generar", "Define the scope before generating")}</h3>
-              <p>{t("Primero se inspeccionan el código existente, las dependencias y los criterios de aceptación para acotar la tarea.", "The existing code, dependencies, and acceptance criteria are inspected first to define the task clearly.")}</p>
-            </li>
-            <li>
-              <span class="workflow__index">{t("02 / Implementación", "02 / Implementation")}</span>
-              <h3>{t("Cambiar dentro del sistema", "Change within the system")}</h3>
-              <p>{t("Claude CLI ayuda a implementar y depurar manteniendo el cambio alineado con los patrones del proyecto.", "Claude CLI helps implement and debug while keeping the change aligned with the project's patterns.")}</p>
-            </li>
-            <li>
-              <span class="workflow__index">{t("03 / Revisión independiente", "03 / Independent review")}</span>
-              <h3>{t("Buscar fallos desde varios ángulos", "Look for failures from multiple angles")}</h3>
-              <p>{t("Agentes especializados comprueban la implementación, la seguridad y la cobertura de los comportamientos relevantes.", "Specialised agents check the implementation, security, and coverage of relevant behaviour.")}</p>
-            </li>
-            <li>
-              <span class="workflow__index">{t("04 / Cierre humano", "04 / Human sign-off")}</span>
-              <h3>{t("Verificar, decidir y entregar", "Verify, decide, and deliver")}</h3>
-              <p>{t("Los hallazgos vuelven al ciclo; el diff y las validaciones se revisan antes de aceptar y desplegar el resultado.", "Findings return to the cycle; the diff and validation results are reviewed before the outcome is accepted and deployed.")}</p>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
+    <AiSection locale={locale} />
 
     <section id="experiencia" aria-labelledby="experience-title">
       <section id="perfil" class="section shell" aria-labelledby="profile-title">

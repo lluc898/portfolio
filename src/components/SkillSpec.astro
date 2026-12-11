@@ -1,0 +1,43 @@
+---
+import { evidence } from "../data/evidence";
+import { copy, type Locale } from "../i18n/copy";
+import ExternalLink from "./ExternalLink.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { skills } = copy[locale].ai;
+---
+
+<div class="ai-block">
+  <div class="ai-skills__intro" data-reveal>
+    <h3>{skills.title}</h3>
+    <p>{skills.intro}</p>
+  </div>
+  <div class="ai-split ai-split--wide-first">
+    <figure class="card ai-spec">
+      <dl>
+        {skills.rows.map(([label, value], index) => (
+          <div data-reveal data-reveal-delay={index + 1}><dt>{label}</dt><dd>{value}</dd></div>
+        ))}
+        <div data-reveal data-reveal-delay="6">
+          <dt>{skills.auditLabel}</dt>
+          <dd><ExternalLink href={evidence.links.portfolioAudit} locale={locale}>{skills.auditLink}</ExternalLink></dd>
+        </div>
+      </dl>
+      <figcaption>{skills.caption}</figcaption>
+    </figure>
+
+    <ul class="ai-skill-examples">
+      {skills.examples.map(({ title, type, body }) => (
+        <li class="card" data-reveal>
+          <h4>{title}</h4>
+          <span class="chip">{type}</span>
+          <p>{body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

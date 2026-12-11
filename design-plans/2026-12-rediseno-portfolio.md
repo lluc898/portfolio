@@ -1002,9 +1002,10 @@ Para y documenta, sin inventar, si:
 - Línea base de LCP del diseñador (3 ejecuciones): ES 2109 ms · EN 2103 ms. Límites del punto de control: ES 2214 ms · EN 2208 ms.
 - Punto de control 1, Parte A (3 ejecuciones, Node 24.24.0): ES LCP 2032 ms / CLS 0.013 / perf 98 · EN LCP 2033 ms / CLS 0.000 / perf 98. Accesibilidad, buenas prácticas y SEO obtuvieron 100 en las seis auditorías. `html-validate` pasó en las tres rutas generadas.
 - Parte A: `portfolio-check.sh` pasó las ocho comprobaciones. En Chromium a 390 px, en ES y EN, el contraste del CV del menú fue 16.78:1 en claro y 16.98:1 en oscuro. El CTA de IA obtuvo 5.96:1 en claro y 6.78:1 en oscuro.
+- Bloque 3, después de corregir el orden del bloque 2 (3 ejecuciones, Node 24.24.0): ES LCP 2105 ms / CLS 0.013 / perf 97 · EN LCP 2104 ms / CLS 0.000 / perf 97. Accesibilidad, buenas prácticas y SEO obtuvieron 100 en las seis auditorías. Pasaron las 29 pruebas E2E, `html-validate` y la comprobación de enlaces. La revisión de los tres HTML generados no encontró datos de infraestructura ni vocabulario prohibido.
 - [ ] Final: ES LCP __ ms / CLS __ / perf __ · EN LCP __ ms / CLS __ / perf __ (medianas de 3).
 - [ ] Tamaños: JS propio __ KB gzip · CSS __ KB gzip · fuentes __ KB · altura de la página a 390 px en ES __ px (objetivo ≤ 12 000).
-- [ ] Recuentos de `evidence.ts` recontados el __ con las consultas de §6.0.
+- [x] Recuentos de `evidence.ts` verificados con `gh` el 2026-12-11. Las consultas de §6.0 devolvieron 59 PR integradas y 57 issues cerradas en Nomads, 32 de auditoría y 12 encoladas por agentes, y 5 PR integradas en el portfolio. El valor de `countedAt` coincide con la fecha de verificación. GitHub confirma una PR integrada distinta para cada una de las 32 issues de auditoría.
 - [ ] Cada sección (§6.2-§6.8) marcada como completa o aplazada con su motivo.
 - [ ] Matriz de §11 ejecutada, con resultados.
 - [ ] Comprobaciones de §10.3 ejecutadas, con resultados.

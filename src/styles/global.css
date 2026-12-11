@@ -24,7 +24,7 @@ html.dark {
 
 body {
   margin: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
   font-family: "Inter Variable", Inter, system-ui, sans-serif;
   font-size: 1rem;
   line-height: 1.6;
@@ -823,166 +823,6 @@ button {
   font-weight: 530;
 }
 
-.ai-layout {
-  display: grid;
-  gap: 4rem;
-  border-top: 1px solid var(--text);
-  padding-top: 2rem;
-}
-
-.ai-evidence {
-  align-self: start;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  padding: clamp(1.25rem, 3vw, 2rem);
-}
-
-.ai-evidence__eyebrow {
-  margin: 0 0 1.25rem;
-  color: var(--accent);
-  font-family: "JetBrains Mono Variable", monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.ai-evidence h3 {
-  max-width: 22rem;
-  margin: 0;
-  font-size: clamp(1.35rem, 3vw, 2rem);
-  font-weight: 620;
-  letter-spacing: -0.035em;
-  line-height: 1.15;
-}
-
-.ai-evidence > p:not(.ai-evidence__eyebrow) {
-  max-width: 25rem;
-  margin: 1rem 0 1.5rem;
-  color: var(--muted);
-  font-size: 0.84rem;
-  line-height: 1.65;
-}
-
-.ai-checks {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ai-checks li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  border-top: 1px solid var(--border);
-  padding-block: 0.8rem;
-}
-
-.ai-checks code {
-  color: var(--text);
-  font-family: "JetBrains Mono Variable", monospace;
-  font-size: 0.68rem;
-}
-
-.ai-checks span {
-  color: var(--muted);
-  font-size: 0.72rem;
-  text-align: right;
-}
-
-.ai-evidence__footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  border-top: 1px solid var(--text);
-  margin-top: 0.35rem;
-  padding-top: 1.2rem;
-}
-
-.ai-evidence__footer > span {
-  border: 1px solid var(--border);
-  border-radius: 0.28rem;
-  padding: 0.34rem 0.5rem;
-  color: var(--muted);
-  font-family: "JetBrains Mono Variable", monospace;
-  font-size: 0.56rem;
-}
-
-.ai-evidence__footer a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.72rem;
-  font-weight: 620;
-}
-
-.ai-evidence__footer svg {
-  width: 1rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.5;
-}
-
-.ai-lead {
-  max-width: 36rem;
-  margin: 0 0 3rem;
-  font-size: clamp(1.2rem, 2.6vw, 1.8rem);
-  font-weight: 480;
-  letter-spacing: -0.025em;
-  line-height: 1.45;
-}
-
-.workflow {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.workflow li {
-  position: relative;
-  border-top: 1px solid var(--border);
-  padding: 1.5rem 0 1.5rem 2rem;
-}
-
-.workflow li:last-child {
-  border-bottom: 1px solid var(--border);
-}
-
-.workflow li::before {
-  position: absolute;
-  top: 1.85rem;
-  left: 0;
-  width: 0.45rem;
-  height: 0.45rem;
-  border: 1px solid var(--accent);
-  border-radius: 50%;
-  content: "";
-}
-
-.workflow__index {
-  color: var(--muted);
-  font-family: "JetBrains Mono Variable", monospace;
-  font-size: 0.58rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-}
-
-.workflow h3 {
-  margin: 0.4rem 0 0.35rem;
-  font-size: 1rem;
-  font-weight: 630;
-}
-
-.workflow p {
-  max-width: 36rem;
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.87rem;
-}
-
 .contact-section {
   border-top: 1px solid var(--border);
   background: var(--surface);
@@ -1128,24 +968,12 @@ button {
   color: var(--muted);
 }
 
-.js [data-reveal] {
-  transform: translateY(1.1rem);
-  opacity: 0;
-  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 500ms ease;
-}
-
-.js [data-reveal].is-visible {
-  transform: translateY(0);
-  opacity: 1;
-}
-
 @media (min-width: 48rem) {
   .shell {
     width: min(100% - 4rem, 78rem);
   }
 
   .experience__body,
-  .ai-layout,
   .featured-project__intro {
     grid-template-columns: minmax(0, 1fr) minmax(20rem, 1fr);
   }
@@ -1364,7 +1192,7 @@ button {
 .section-head {
   display: grid;
   gap: var(--space-4);
-  max-width: 60ch;
+  max-width: 50rem;
 }
 
 .section-head h2,
@@ -1466,6 +1294,7 @@ button {
 
 .link {
   color: var(--ink);
+  text-decoration-line: underline;
   text-decoration-color: var(--border-strong);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;

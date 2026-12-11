@@ -1,0 +1,23 @@
+---
+import { copy, type Locale } from "../i18n/copy";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { capabilities } = copy[locale].ai;
+---
+
+<div class="ai-block">
+  <h3 data-reveal>{capabilities.title}</h3>
+  <div class="ai-capabilities">
+    {capabilities.cards.map(({ label, title, items }, index) => (
+      <div class="card" data-reveal data-reveal-delay={index + 1}>
+        <p class="ai-label">{label}</p>
+        <h4>{title}</h4>
+        <ul class="ai-list">{items.map((item) => <li>{item}</li>)}</ul>
+      </div>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,59 @@
+---
+import { copy, type Locale } from "../i18n/copy";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { flow } = copy[locale].ai;
+const nodes = [
+  { key: "queue", chip: "GitHub Issues", shape: "input" },
+  { key: "lead", chip: "Claude", shape: "claude" },
+  { key: "develop", chip: "Codex", shape: "codex" },
+  { key: "review", chip: "Claude", shape: "claude" },
+  { key: "qa", chip: "Codex", shape: "codex" },
+  { key: "ci", chip: flow.qualityGate, shape: "gate" },
+  { key: "deploy", chip: "✓", shape: "ok" },
+] as const;
+---
+
+<div class="ai-block ai-split">
+  <div class="ai-split__aside" data-reveal>
+    <h3>{flow.title}</h3>
+    <p>{flow.body}</p>
+    <ul class="ai-chips">
+      <li><span class="chip chip--claude"><span class="node node--active" aria-hidden="true"></span> Claude</span></li>
+      <li><span class="chip chip--codex"><span class="node node--codex node--flow" aria-hidden="true"></span> Codex</span></li>
+      <li><span class="chip"><span class="node node--gate" aria-hidden="true"></span> {flow.qualityGate}</span></li>
+    </ul>
+    <p id="team-rules" class="ai-label">{flow.rulesTitle}</p>
+    <ul class="ai-chips" aria-labelledby="team-rules">
+      {flow.rules.map((rule) => <li class="chip chip--rule">{rule}</li>)}
+    </ul>
+  </div>
+  <div class="card ai-panel">
+    <ol id="agent-flow" class="agent-flow" data-sequence data-sequence-trigger="view">
+      {nodes.map(({ key, chip, shape }, index) => {
+        const step = flow.steps[key];
+        return (
+          <li data-step>
+            <span class={`node agent-flow__node node--${shape}`} aria-hidden="true"></span>
+            <div class="agent-flow__content">
+              <div class="agent-flow__title">
+                <span class="ai-label" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <h4>{step.title}</h4>
+                <span class={`chip chip--${shape}`} aria-hidden={shape === "ok" ? "true" : undefined}>{chip}</span>
+              </div>
+              <p>{step.body}</p>
+              {"loop" in step && <p class="agent-flow__loop-text"><span aria-hidden="true">↩ </span>{step.loop}</p>}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+    <button class="btn btn--secondary sequence-replay" type="button" aria-controls="agent-flow" data-sequence-replay hidden>
+      <span aria-hidden="true">↻</span> {flow.replay}
+    </button>
+  </div>
+</div>

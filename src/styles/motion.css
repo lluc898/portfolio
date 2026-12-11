@@ -34,35 +34,16 @@
 [data-reveal-delay="5"] { transition-delay: calc(5 * var(--stagger)); }
 [data-reveal-delay="6"] { transition-delay: calc(6 * var(--stagger)); }
 
-[data-step] {
-  transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-pop);
-}
-
-.js [data-sequence] [data-step] {
-  opacity: 0.55;
-}
-
-.js [data-sequence] [data-step].is-on,
-.js [data-sequence][data-state="done"] [data-step] {
-  opacity: 1;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
   }
 
   [data-reveal],
-  .js [data-reveal]:not(.is-visible),
-  [data-step],
-  .js [data-sequence] [data-step] {
+  .js [data-reveal]:not(.is-visible) {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
-  }
-
-  .js [data-sequence] [data-step] {
-    clip-path: none !important;
   }
 
   @view-transition {

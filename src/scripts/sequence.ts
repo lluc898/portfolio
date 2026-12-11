@@ -1,88 +1,72 @@
-type SequenceState = "idle" | "playing" | "done";
-
-const sequences = [...document.querySelectorAll<HTMLElement>("[data-sequence]")];
+const sequences = [...document.querySelectorAll<HTMLElement>("[data-sequence][id]")];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function stepsFor(element: HTMLElement) {
-  return [...element.querySelectorAll<HTMLElement>("[data-step]")];
-}
+for (const sequence of sequences) {
+  const steps = [...sequence.querySelectorAll<HTMLElement>("[data-step]")];
+  const replay = document.querySelector<HTMLButtonElement>(`[data-sequence-replay][aria-controls="${sequence.id}"]`);
+  let timer: number | undefined;
 
-function setState(element: HTMLElement, state: SequenceState) {
-  element.dataset.state = state;
-}
-
-function markDone(element: HTMLElement) {
-  stepsFor(element).forEach((step) => step.classList.add("is-on"));
-  setState(element, "done");
-  document.querySelectorAll<HTMLButtonElement>(`[data-sequence-replay][aria-controls="${element.id}"]`).forEach((button) => {
-    button.hidden = true;
-    button.setAttribute("aria-disabled", "false");
-  });
-}
-
-function play(element: HTMLElement) {
-  const steps = stepsFor(element);
-  if (reducedMotion.matches || steps.length === 0) {
-    markDone(element);
-    return;
+  function finish() {
+    window.clearTimeout(timer);
+    steps.forEach((step) => step.classList.add("is-on"));
+    sequence.dataset.state = "done";
+    replay?.setAttribute("aria-disabled", "false");
   }
 
-  const replay = document.querySelectorAll<HTMLButtonElement>(`[data-sequence-replay][aria-controls="${element.id}"]`);
-  replay.forEach((button) => {
-    button.hidden = false;
-    button.setAttribute("aria-disabled", "true");
-  });
-  steps.forEach((step) => step.classList.remove("is-on"));
-  setState(element, "playing");
+  function play() {
+    if (reducedMotion.matches || document.hidden || steps.length === 0) {
+      finish();
+      return;
+    }
 
-  const stepMs = Number.parseFloat(getComputedStyle(element).getPropertyValue("--step")) || 420;
-  steps.forEach((step, index) => {
-    window.setTimeout(() => {
-      if (document.hidden || reducedMotion.matches) {
-        markDone(element);
-        return;
-      }
-      step.classList.add("is-on");
-      if (index === steps.length - 1) {
-        setState(element, "done");
-        replay.forEach((button) => button.setAttribute("aria-disabled", "false"));
-      }
-    }, index * stepMs);
-  });
-}
+    const stepDuration = getComputedStyle(sequence).getPropertyValue("--step").trim();
+    const stepMs = Number.parseFloat(stepDuration) * (stepDuration.endsWith("s") && !stepDuration.endsWith("ms") ? 1000 : 1) || 420;
+    sequence.dataset.state = "playing";
+    replay?.setAttribute("aria-disabled", "true");
+    steps.forEach((step) => step.classList.remove("is-on"));
 
-sequences.forEach((element) => {
-  if (!element.id) return;
-  if (reducedMotion.matches) {
-    markDone(element);
-    return;
+    function showStep(index: number) {
+      steps[index].classList.add("is-on");
+      if (index + 1 === steps.length) {
+        finish();
+      } else {
+        timer = window.setTimeout(() => showStep(index + 1), stepMs);
+      }
+    }
+
+    timer = window.setTimeout(() => showStep(0), 0);
   }
 
-  const trigger = element.dataset.sequenceTrigger ?? "view";
-  if (trigger === "load") {
-    play(element);
+  function updateMotion() {
+    if (replay) replay.hidden = reducedMotion.matches;
+    if (reducedMotion.matches) finish();
+  }
+
+  sequence.dataset.state = "idle";
+  updateMotion();
+
+  if (sequence.dataset.sequenceTrigger === "load") {
+    play();
   } else if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
-      play(element);
       observer.disconnect();
+      if (sequence.dataset.state === "idle") play();
     }, { threshold: 0.35 });
-    observer.observe(element);
+    observer.observe(steps[0] ?? sequence);
+  } else {
+    finish();
   }
 
-  document.querySelectorAll<HTMLButtonElement>(`[data-sequence-replay][aria-controls="${element.id}"]`).forEach((button) => {
-    button.addEventListener("click", () => {
-      if (button.getAttribute("aria-disabled") !== "true") play(element);
-    });
+  replay?.addEventListener("click", () => {
+    if (sequence.dataset.state !== "playing") play();
   });
-});
 
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) sequences.filter((element) => element.dataset.state === "playing").forEach(markDone);
-});
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && sequence.dataset.state === "playing") finish();
+  });
 
-reducedMotion.addEventListener("change", (event) => {
-  if (event.matches) sequences.forEach(markDone);
-});
+  reducedMotion.addEventListener("change", updateMotion);
+}
 
 export {};
