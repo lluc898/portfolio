@@ -8,6 +8,7 @@ interface Props {
 const { locale = "es" } = Astro.props;
 const text = copy[locale];
 const language = text.navigation;
+const languageOrder: Locale[] = ["es", "en"];
 const sections = [
   { href: "#ia", label: text.navigation.ai },
   { href: "#experiencia", label: text.navigation.experience },
@@ -18,8 +19,8 @@ const sections = [
 
 <header class="site-header redesign-header" data-header>
   <div class="shell redesign-header__inner">
-    <a class="brand redesign-brand" href="#inicio" aria-label={text.navigation.brandLabel}>
-      <span class="brand-mark redesign-brand__mark" aria-hidden="true">LB<span></span></span>
+    <a class="redesign-brand" href="#inicio" aria-label={text.navigation.brandLabel}>
+      <span class="redesign-brand__mark" aria-hidden="true">LB<span></span></span>
       <span class="redesign-brand__name">Lluc Bosch Ramis</span>
     </a>
 
@@ -36,19 +37,22 @@ const sections = [
       </a>
 
       <nav class="language-switcher" aria-label={locale === "es" ? "Idioma" : "Language"}>
-        <span aria-current="true">{locale === "es" ? "ES" : "EN"}</span>
-        <a
-          href={language.languagePath}
-          hreflang={language.languageTag}
-          lang={language.languageTag}
-          aria-label={language.languageLabel}
-          data-language-link
-          data-language-path={language.languagePath}
-        >{locale === "es" ? "EN" : "ES"}</a>
+        {languageOrder.map((code) => code === locale ? (
+          <span aria-current="true">{code.toUpperCase()}</span>
+        ) : (
+          <a
+            href={language.languagePath}
+            hreflang={language.languageTag}
+            lang={language.languageTag}
+            aria-label={language.languageLabel}
+            data-language-link
+            data-language-path={language.languagePath}
+          >{language.languageCode}</a>
+        ))}
       </nav>
 
       <button
-        class="icon-button redesign-theme-toggle"
+        class="redesign-theme-toggle"
         type="button"
         data-theme-toggle
         data-light-label={text.navigation.lightMode}
@@ -65,19 +69,22 @@ const sections = [
         </svg>
       </button>
 
-      <button class="menu-button redesign-menu-toggle" type="button" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false">
+      <button class="redesign-menu-toggle" type="button" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false">
         <span>{text.navigation.menu}</span>
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5h10M3 8h10M3 11h10"></path></svg>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path class="menu-icon" d="M3 5h10M3 8h10M3 11h10"></path>
+          <path class="menu-icon--close" d="m4 4 8 8m0-8-8 8"></path>
+        </svg>
       </button>
     </div>
   </div>
 
   <div class="reading-progress" aria-hidden="true"><span></span></div>
 
-  <nav id="mobile-menu" class="mobile-menu redesign-mobile-menu" data-mobile-menu aria-label={text.navigation.mobile} hidden>
+  <nav id="mobile-menu" class="redesign-mobile-menu" data-mobile-menu aria-label={text.navigation.mobile} hidden>
     <ul class="shell">
       {sections.map((section, index) => (
-        <li><a href={section.href}><span>{section.label}</span><small>{String(index + 1).padStart(2, "0")}</small></a></li>
+        <li><a href={section.href}><span>{section.label}</span><small aria-hidden="true">{String(index + 1).padStart(2, "0")}</small></a></li>
       ))}
     </ul>
     <div class="redesign-mobile-menu__foot shell">

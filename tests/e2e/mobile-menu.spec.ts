@@ -30,3 +30,19 @@ test("Escape closes the mobile menu and restores focus to its button", async ({ 
   await expect(menuButton).toHaveAttribute("aria-expanded", "false");
   await expect(menuButton).toBeFocused();
 });
+
+test("keeps the mobile menu CV legible in both themes", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  for (const colorScheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Menú" }).click();
+
+    const cv = page.locator("[data-mobile-menu]").getByRole("link", { name: "Descargar CV" });
+    await expect(cv).toBeVisible();
+    const { color, backgroundColor } = await cv.evaluate((element) => getComputedStyle(element));
+    expect(backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+    expect(color).not.toBe(backgroundColor);
+  }
+});

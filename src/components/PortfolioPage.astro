@@ -34,50 +34,54 @@ const stackGroups = [
   <Header locale={locale} />
 
   <main id="contenido">
-    <section id="inicio" class="hero-redesign shell" aria-labelledby="hero-title">
-      <div class="hero-redesign__eyebrow"><span aria-hidden="true"></span>{hero.eyebrow}</div>
-      <h1 id="hero-title" class="hero-redesign__title">
-        <span class="hero-redesign__title-line">{hero.title[0]}</span>
-        <span class="hero-redesign__title-line">{hero.title[1].slice(0, -1)}<span class="hero-redesign__title-dot" aria-hidden="true">.</span></span>
-      </h1>
-      <p class="hero-redesign__lead">{hero.lead}</p>
-      <div class="hero-redesign__actions">
-        <a class="btn btn--signal" href="#ia">
-          {hero.ctaPrimary}
-          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4"></path></svg>
-        </a>
-        <a class="btn btn--primary" href="/cv-lluc-bosch-ramis.pdf" download>
-          {hero.ctaCv}
-          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v9m-3.5-3 3.5 3.5L12.5 8.5M3 15.5h12"></path></svg>
-        </a>
+    <section id="inicio" class="hero-redesign" aria-labelledby="hero-title">
+      <div class="hero-redesign__inner shell">
+        <div class="hero-redesign__eyebrow"><span aria-hidden="true"></span>{hero.eyebrow}</div>
+        <h1 id="hero-title" class="hero-redesign__title">
+          <span class="hero-redesign__title-line">{hero.title[0]}</span>
+          <span class="hero-redesign__title-line">{hero.title[1].slice(0, -1)}<span class="hero-redesign__title-dot" aria-hidden="true">.</span></span>
+        </h1>
+        <p class="hero-redesign__lead">{hero.lead}</p>
+        <div class="hero-redesign__actions">
+          <a class="btn btn--signal" href="#ia">
+            {hero.ctaPrimary}
+            <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4"></path></svg>
+          </a>
+          <a class="btn btn--primary" href="/cv-lluc-bosch-ramis.pdf" download>
+            {hero.ctaCv}
+            <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v9m-3.5-3 3.5 3.5L12.5 8.5M3 15.5h12"></path></svg>
+          </a>
+        </div>
+        <a class="hero-redesign__experience link" href="#experiencia">{hero.ctaExperience}</a>
+        <div class="hero-redesign__links">
+          <a href="mailto:lluc.bosch@gmail.com">lluc.bosch@gmail.com</a>
+          <a href="https://www.linkedin.com/in/lluc-bosch-ramis-80959b213/" target="_blank" rel="noopener noreferrer">LinkedIn ↗<span class="sr-only">{isEnglish ? " (opens in a new tab)" : " (se abre en una pestaña nueva)"}</span></a>
+          <a href="https://github.com/lluc898" target="_blank" rel="noopener noreferrer">GitHub ↗<span class="sr-only">{isEnglish ? " (opens in a new tab)" : " (se abre en una pestaña nueva)"}</span></a>
+        </div>
+        <figure class="hero-redesign__portrait">
+          <Image
+            src={profilePortrait}
+            alt={hero.portraitAlt}
+            widths={[160, 288, 432, 576]}
+            sizes="(min-width: 64rem) 18rem, 72px"
+            format="webp"
+            quality={82}
+            loading="eager"
+            fetchpriority="high"
+            class="hero-redesign__portrait-img"
+          />
+          <span class="hero-redesign__portrait-node" aria-hidden="true"></span>
+          <figcaption>{hero.roleLine}</figcaption>
+        </figure>
       </div>
-      <a class="hero-redesign__experience link" href="#experiencia">{hero.ctaExperience}</a>
-      <div class="hero-redesign__links">
-        <a href="mailto:lluc.bosch@gmail.com">lluc.bosch@gmail.com</a>
-        <a href="https://www.linkedin.com/in/lluc-bosch-ramis-80959b213/" target="_blank" rel="noopener noreferrer">LinkedIn ↗<span class="sr-only">{isEnglish ? " (opens in a new tab)" : " (se abre en una pestaña nueva)"}</span></a>
-        <a href="https://github.com/lluc898" target="_blank" rel="noopener noreferrer">GitHub ↗<span class="sr-only">{isEnglish ? " (opens in a new tab)" : " (se abre en una pestaña nueva)"}</span></a>
+      <div class="hero-proof-band">
+        <dl class="hero-proof shell">
+          <div><dt>{isEnglish ? "Experience" : "Experiencia"}</dt><dd><span class="hero-proof__role">Software Engineer · </span>Dingus<small>{isEnglish ? "07/2022 — present" : "07/2022 — hoy"}</small></dd></div>
+          <div><dt>{isEnglish ? "Industry" : "Sector"}</dt><dd>{isEnglish ? "Hospitality tech" : "Tecnología hotelera"}<small>{hero.proof.integration}</small></dd></div>
+          <div><dt>{isEnglish ? "AI" : "IA"}</dt><dd>Claude Code + Codex<small>{hero.proof.automation}</small></dd></div>
+          <div><dt>{isEnglish ? "Project" : "Proyecto"}</dt><dd>Nomads · web + app<small>Next.js · Expo · PostgreSQL</small></dd></div>
+        </dl>
       </div>
-      <figure class="hero-redesign__portrait">
-        <Image
-          src={profilePortrait}
-          alt={hero.portraitAlt}
-          widths={[160, 288, 432]}
-          sizes="(min-width: 64rem) 18rem, 72px"
-          format="webp"
-          quality={82}
-          loading="eager"
-          fetchpriority="high"
-          class="hero-redesign__portrait-img"
-        />
-        <span class="hero-redesign__portrait-node" aria-hidden="true"></span>
-        <figcaption>{hero.roleLine}</figcaption>
-      </figure>
-      <dl class="hero-proof">
-        <div><dt>{isEnglish ? "Experience" : "Experiencia"}</dt><dd>Software Engineer · Dingus<small>{isEnglish ? "07/2022 — present" : "07/2022 — hoy"}</small></dd></div>
-        <div><dt>{isEnglish ? "Industry" : "Sector"}</dt><dd>{isEnglish ? "Hospitality tech" : "Tecnología hotelera"}<small>Booking · GIATA</small></dd></div>
-        <div><dt>{isEnglish ? "AI" : "IA"}</dt><dd>Claude Code + Codex<small>{isEnglish ? "Agents, skills and loops" : "Agentes, skills y loops"}</small></dd></div>
-        <div><dt>{isEnglish ? "Project" : "Proyecto"}</dt><dd>Nomads · web + app<small>Next.js · Expo · PostgreSQL</small></dd></div>
-      </dl>
     </section>
 
     <section id="perfil" class="section shell" aria-labelledby="profile-title">

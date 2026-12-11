@@ -8,6 +8,7 @@
   --border: #d9d4ca;
   --border-strong: #8c8576;
   --signal: #ff5b2e;
+  --on-signal: #15140f;
   --signal-ink: #b23a10;
   --signal-soft: #ffe4d9;
   --flow: #0f8b8d;
@@ -56,6 +57,7 @@
   --border: #2e2c27;
   --border-strong: #6e695e;
   --signal: #ff6b3d;
+  --on-signal: #0f0f0d;
   --signal-ink: #ff8b66;
   --signal-soft: #3a1c11;
   --flow: #2bb3b5;

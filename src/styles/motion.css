@@ -47,23 +47,6 @@
   opacity: 1;
 }
 
-@view-transition {
-  navigation: auto;
-}
-
-::view-transition-old(root) {
-  animation: none;
-}
-
-::view-transition-new(root) {
-  animation: theme-wipe var(--dur-4) var(--ease-in-out) both;
-}
-
-@keyframes theme-wipe {
-  from { clip-path: circle(0 at var(--theme-x, 50vw) var(--theme-y, 50vh)); }
-  to { clip-path: circle(150vmax at var(--theme-x, 50vw) var(--theme-y, 50vh)); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
@@ -99,5 +82,49 @@
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
+  }
+
+  :root:not(.theme-transition) .redesign-header {
+    view-transition-name: site-header;
+  }
+
+  ::view-transition-group(site-header),
+  ::view-transition-old(site-header),
+  ::view-transition-new(site-header) {
+    animation: none;
+  }
+
+  :root:not(.theme-transition)::view-transition-old(root) {
+    animation: language-fade-out 160ms var(--ease-out) both;
+  }
+
+  :root:not(.theme-transition)::view-transition-new(root) {
+    animation: language-fade-in 220ms var(--ease-out) both;
+  }
+
+  .theme-transition::view-transition-old(root),
+  .theme-transition::view-transition-new(root) {
+    mix-blend-mode: normal;
+  }
+
+  .theme-transition::view-transition-old(root) {
+    animation: none;
+  }
+
+  .theme-transition::view-transition-new(root) {
+    animation: theme-wipe var(--dur-4) var(--ease-in-out) both;
+  }
+
+  @keyframes language-fade-out {
+    to { opacity: 0; }
+  }
+
+  @keyframes language-fade-in {
+    from { opacity: 0; }
+  }
+
+  @keyframes theme-wipe {
+    from { clip-path: circle(0 at var(--theme-x, 50vw) var(--theme-y, 50vh)); }
+    to { clip-path: circle(150vmax at var(--theme-x, 50vw) var(--theme-y, 50vh)); }
   }
 }

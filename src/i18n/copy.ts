@@ -8,6 +8,10 @@ const es = {
     ctaExperience: "Ver experiencia ↓",
     portraitAlt: "Retrato de Lluc Bosch Ramis",
     roleLine: "Dingus · 07/2022 — hoy",
+    proof: {
+      integration: "Integración Booking → GIATA",
+      automation: "Agentes, skills y automatizaciones",
+    },
     links: { email: "Email", linkedin: "LinkedIn ↗", github: "GitHub ↗" },
   },
   navigation: {
@@ -44,6 +48,10 @@ const en = {
     ctaExperience: "See experience ↓",
     portraitAlt: "Portrait of Lluc Bosch Ramis",
     roleLine: "Dingus · 07/2022 — present",
+    proof: {
+      integration: "Booking → GIATA integration",
+      automation: "Agents, skills and automations",
+    },
     links: { email: "Email", linkedin: "LinkedIn ↗", github: "GitHub ↗" },
   },
   navigation: {

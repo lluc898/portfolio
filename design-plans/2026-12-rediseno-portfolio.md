@@ -207,32 +207,29 @@ Reglas de color: el estado nunca se comunica solo con color. "Claude" lleva un c
 
 | Familia | Paquete (self-hosted) | Uso |
 | --- | --- | --- |
-| **Bricolage Grotesque Variable** | `@fontsource-variable/bricolage-grotesque` (nuevo, `^5.3.1`, OFL-1.1) | h1, h2, h3, email grande del contacto, monograma |
-| **Inter Variable** | `@fontsource-variable/inter` (ya instalado) | cuerpo, navegación, botones, h4 |
+| **Inter Variable** | `@fontsource-variable/inter` (ya instalado) | titulares, email grande del contacto, monograma, cuerpo, navegación y botones |
 | **JetBrains Mono Variable** | `@fontsource-variable/jetbrains-mono` (ya instalado) | etiquetas, fechas, ID de issue/PR, chips técnicos, metadatos |
 
-Pila de respaldo: `"Bricolage Grotesque Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif`. Ningún servicio externo de fuentes.
+Pila de respaldo: `"Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif`. Las fuentes se sirven localmente.
 
 **Carga sin CLS ni empeorar el LCP**
 
-- En `BaseLayout.astro`: `import "@fontsource-variable/bricolage-grotesque";` (eje `wght`) junto a los imports actuales.
-- Precarga solo del archivo latino de Bricolage: `import bricolageLatin from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";` y `<link rel="preload" href={bricolageLatin} as="font" type="font/woff2" crossorigin>`. **Condición de parada:** si ese archivo no existe con ese nombre en `node_modules`, usa el `latin-wght-normal` equivalente que exista y anótalo en la evidencia de cierre.
+- **Plan B aplicado.** La mediana inicial con Bricolage quedó por encima de la línea base. Se retiraron el paquete, su import y su precarga. En las referencias tipográficas del resto del handoff a Bricolage se aplica Inter Variable. Los titulares usan peso 800 y `letter-spacing: -0.045em`.
 - El h1 se divide en dos líneas fijas (`<span class="h1-line">Lluc Bosch</span><span class="h1-line">Ramis<span class="h1-dot" aria-hidden="true">.</span></span>`, cada una `display:block; white-space:nowrap`), con `line-height` fijo en `em`. Así, el cambio de fuente no altera el número de líneas ni la altura (CLS ≈ 0) y el texto pinta con la fuente de respaldo desde el primer frame (`font-display: swap` de fontsource), por lo que el LCP no espera a la fuente.
-- **Plan B (condición de parada):** si con Bricolage no se cumplen performance ≥ 95 o LCP ≤ línea base en ES y EN, se sustituye Bricolage por Inter Variable a peso 800 y `letter-spacing: -0.045em` en todos los titulares, se quita la dependencia y se documenta.
 
 **Escala** (fluida, `clamp`)
 
 | Rol | Familia / peso | Tamaño | Interlineado | Tracking |
 | --- | --- | --- | --- | --- |
-| Display (h1) | Bricolage 760 | `clamp(2.75rem, 1.5rem + 6.8vw, 7.25rem)` → ≈50 px a 390 y 116 px a 1440 | 0.92 | -0.035em |
-| h2 de sección | Bricolage 700 | `clamp(2.125rem, 1.35rem + 3.4vw, 4.25rem)` | 1.0 | -0.03em |
-| h3 | Bricolage 650 | `clamp(1.375rem, 1.1rem + 1vw, 2rem)` | 1.15 | -0.015em |
+| Display (h1) | Inter 800 | `clamp(2.75rem, 1.5rem + 6.8vw, 7.25rem)` → ≈50 px a 390 y 116 px a 1440 | 0.92 | -0.045em |
+| h2 de sección | Inter 800 | `clamp(2.125rem, 1.35rem + 3.4vw, 4.25rem)` | 1.0 | -0.045em |
+| h3 | Inter 800 | `clamp(1.375rem, 1.1rem + 1vw, 2rem)` | 1.15 | -0.045em |
 | h4 | Inter 650 | 1.125rem | 1.3 | -0.01em |
 | Lead | Inter 450 | `clamp(1.125rem, 1rem + 0.5vw, 1.375rem)` | 1.5 | 0 |
 | Cuerpo | Inter 400 | 1rem | 1.65 | 0 |
 | Pequeño | Inter 450 | 0.875rem | 1.5 | 0 |
 | Etiqueta mono | JetBrains Mono 500, MAYÚSCULAS | 0.75rem (mín. 12 px) | 1.4 | 0.08em |
-| Email del contacto | Bricolage 650 | `clamp(1.5rem, 0.9rem + 3.6vw, 4rem)`, `overflow-wrap:anywhere` | 1.05 | -0.02em |
+| Email del contacto | Inter 650 | `clamp(1.5rem, 0.9rem + 3.6vw, 4rem)`, `overflow-wrap:anywhere` | 1.05 | -0.02em |
 
 Longitud de línea: máximo `68ch` en párrafos y `52ch` en el lead del hero.
 
@@ -816,13 +813,14 @@ Extremos que hay que comprobar: 320 px sin scroll horizontal; zoom del 200 % en 
 | Nuevo | `src/styles/tokens.css`, `src/styles/motion.css`, `src/i18n/copy.ts`, `src/data/evidence.ts`, `src/scripts/sequence.ts`, `src/scripts/reveal.ts`, `src/scripts/theme.ts`, `src/scripts/nav.ts`, `src/scripts/copy-email.ts`, `src/assets/projects/nomads-home-mobile.webp` |
 | Nuevo (componentes) | `src/components/Hero.astro`, `RunCard.astro`, `AiSection.astro`, `AgentFlow.astro`, `TaskTimeline.astro`, `CapabilityGrid.astro`, `SkillSpec.astro`, `NomadsCase.astro`, `ArchitectureLayers.astro`, `ExperienceSection.astro`, `ContactSection.astro`, `SiteFooter.astro` |
 | Reescrito | `src/styles/global.css`, `src/components/Header.astro`, `src/components/SectionHeading.astro`, `src/components/PortfolioPage.astro` (queda solo como composición de secciones), `src/layouts/BaseLayout.astro` (fuentes, precarga, theme-color, scripts globales), `src/pages/404.astro` |
-| Sin cambios | `src/pages/index.astro`, `src/pages/en/index.astro`, `public/cv-lluc-bosch-ramis.pdf`, `cv/*`, `src/assets/profile/lluc-bosch-ramis.webp`, `public/robots.txt`, `vercel.json`, `astro.config.ts`, `.github/workflows/ci.yml`, `scripts/check-lighthouse.mjs`, `scripts/check-seo.mjs`, `scripts/check-analytics.mjs`, `scripts/serve-dist.mjs`, `playwright.config.ts` |
+| Sin cambios | `src/pages/index.astro`, `src/pages/en/index.astro`, `public/cv-lluc-bosch-ramis.pdf`, `cv/*`, `src/assets/profile/lluc-bosch-ramis.webp`, `public/robots.txt`, `vercel.json`, `.github/workflows/ci.yml`, `scripts/check-lighthouse.mjs`, `scripts/check-seo.mjs`, `scripts/check-analytics.mjs`, `scripts/serve-dist.mjs`, `playwright.config.ts` |
+| Modificado (punto de control 1) | `astro.config.ts` incorpora `build: { inlineStylesheets: "always" }` para que el navegador pueda aplicar el CSS al recibir el HTML y evitar la petición de una hoja externa en la ruta crítica del LCP. |
 | Modificado (solo lista de enlaces + comprobaciones nuevas) | `scripts/check-links.mjs` |
 | Borrado | `src/assets/projects/neon-catalog.png`, `neon-customizer.png`, `futmondo-market.webp`, `futmondo-bid.webp`, `futmondo-budget.webp`, `public/og-image.svg` |
 | Regenerado | `public/og-image.png`, `public/favicon.svg` |
 | Tests | `tests/e2e/portfolio.spec.ts`, `localization.spec.ts`, `mobile-menu.spec.ts` (actualizados); `ai.spec.ts`, `nomads.spec.ts`, `motion.spec.ts`, `keyboard.spec.ts`, `not-found.spec.ts` (nuevos) |
 | Docs | `DESIGN.md` (reescrito al nuevo sistema), `README.md` (proyectos, estructura y tipografía), `CODEX.md` (solo §12 y §19, según §13.1) |
-| Dependencias | `package.json` / `package-lock.json`: + `@fontsource-variable/bricolage-grotesque@^5.3.1` (única) |
+| Dependencias | Plan B de §4.2 aplicado. Se retiraron Bricolage de `package.json` y `package-lock.json`, su import en `BaseLayout.astro` y su precarga. |
 
 CODEX.md §3 pide no crear componentes "solo para reducir unas pocas líneas". La partición anterior está justificada porque `PortfolioPage.astro` mide hoy 799 líneas y cada sección nueva tiene lógica y estructura propias. No crees componentes `Button` ni `Chip`: son clases CSS.
 
@@ -1001,7 +999,9 @@ Para y documenta, sin inventar, si:
 
 ## 14. Evidencia de cierre (la rellena el Developer o QA)
 
-- [ ] Línea base de Lighthouse (bloque 1): ES LCP __ ms / CLS __ / perf __ · EN LCP __ ms / CLS __ / perf __ (medianas de 3).
+- Línea base de LCP del diseñador (3 ejecuciones): ES 2109 ms · EN 2103 ms. Límites del punto de control: ES 2214 ms · EN 2208 ms.
+- Punto de control 1, Parte A (3 ejecuciones, Node 24.24.0): ES LCP 2032 ms / CLS 0.013 / perf 98 · EN LCP 2033 ms / CLS 0.000 / perf 98. Accesibilidad, buenas prácticas y SEO obtuvieron 100 en las seis auditorías. `html-validate` pasó en las tres rutas generadas.
+- Parte A: `portfolio-check.sh` pasó las ocho comprobaciones. En Chromium a 390 px, en ES y EN, el contraste del CV del menú fue 16.78:1 en claro y 16.98:1 en oscuro. El CTA de IA obtuvo 5.96:1 en claro y 6.78:1 en oscuro.
 - [ ] Final: ES LCP __ ms / CLS __ / perf __ · EN LCP __ ms / CLS __ / perf __ (medianas de 3).
 - [ ] Tamaños: JS propio __ KB gzip · CSS __ KB gzip · fuentes __ KB · altura de la página a 390 px en ES __ px (objetivo ≤ 12 000).
 - [ ] Recuentos de `evidence.ts` recontados el __ con las consultas de §6.0.
