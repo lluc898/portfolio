@@ -82,7 +82,7 @@ const stack = ["Next.js", "React", "TypeScript", "Expo / React Native", "Postgre
       </div>
       <div class="card" data-reveal>
         <h4>{nomads.deploy.title}</h4>
-        <p>{nomads.deploy.body} <ExternalLink href={links.nomadsTesting} locale={locale}>{nomads.deploy.readme}</ExternalLink> ·
+        <p>{nomads.deploy.body} <ExternalLink href={links.nomadsTesting} locale={locale}>{nomads.deploy.readme}</ExternalLink>{" · "}
           <ExternalLink href={links.nomadsDeployPr} locale={locale}>{deployLinkText}</ExternalLink>.
         </p>
       </div>
@@ -98,8 +98,7 @@ const stack = ["Next.js", "React", "TypeScript", "Expo / React Native", "Postgre
           {checks.map((check) => <li class="chip">{check}</li>)}
         </ul>
         <p>{nomads.quality.ciBody}</p>
-        <p><ExternalLink href={links.nomadsCi} locale={locale}>{nomads.quality.ciLink}</ExternalLink> ·
-          <ExternalLink href={links.nomadsDeployPr} locale={locale}>{deployLinkText}</ExternalLink></p>
+        <p><ExternalLink href={links.nomadsCi} locale={locale}>{nomads.quality.ciLink}</ExternalLink></p>
       </div>
       <div class="card nomads-audits">
         <p class="nomads-audits__count" data-audit-count>{counts.nomadsAuditIssuesClosed}</p>
@@ -108,9 +107,9 @@ const stack = ["Next.js", "React", "TypeScript", "Expo / React Native", "Postgre
       </div>
     </div>
     <p class="nomads-totals">
-      <ExternalLink href={links.nomadsPrs} locale={locale}>{counts.nomadsMergedPrs} {nomads.quality.merged}</ExternalLink>
-      · {counts.nomadsClosedIssues} {nomads.quality.closed}
-      · {nomads.quality.counted} <time datetime={countedAt}>{countedAt}</time>
+      <ExternalLink href={links.nomadsPrs} locale={locale}>{counts.nomadsMergedPrs}{" "}{nomads.quality.merged}</ExternalLink>
+      {" · "}{counts.nomadsClosedIssues}{" "}{nomads.quality.closed}
+      {" · "}{nomads.quality.counted}{" "}<time datetime={countedAt}>{countedAt}</time>
     </p>
     <ul class="nomads-chips" aria-label="Stack">
       {stack.map((technology) => <li class="chip">{technology}</li>)}

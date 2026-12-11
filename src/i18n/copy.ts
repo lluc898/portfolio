@@ -3,7 +3,7 @@ const es = {
     label: "03 · Caso de estudio",
     title: "Nomads: producto web y móvil (proyecto personal)",
     chips: ["En evolución", "ViajerosHub"],
-    lead: "ViajerosHub es una plataforma web y móvil para descubrir, crear y compartir viajes en grupo: permite encontrar compañeros para una ruta y organizar fechas, presupuesto, plazas y enlaces de reserva en un mismo viaje. Los viajes pueden ser públicos o privados; en los privados, otras personas pueden solicitar unirse. ViajerosHub no vende billetes ni procesa pagos.",
+    lead: "ViajerosHub es una plataforma web y móvil para descubrir, crear y compartir viajes en grupo.",
     aboutLink: "Qué es ViajerosHub · README",
     ctaRepo: "Ver repositorio y README",
     ctaDemo: "Abrir demo de pruebas",
@@ -74,7 +74,7 @@ const es = {
     },
     team: {
       title: "Cómo lo construyo",
-      body: "Mantengo Nomads con el equipo de agentes que describo en la sección de IA: Tech Lead, Developer, Reviewer y QA trabajando sobre issues y PR públicas.",
+      body: "Defino tareas y criterios en GitHub. Para los filtros de búsqueda pedí que solo se mostraran viajes activos por defecto. Configuro el equipo, sus reglas y sus controles de CI, revisión y QA.",
       link: "Ver cómo trabaja el equipo ↑",
     },
     more: "Más proyectos en GitHub",
@@ -108,7 +108,7 @@ const es = {
     },
     flow: {
       title: "Cómo trabaja el equipo que configuro",
-      body: "En Orca, una plataforma autoalojada, cada proyecto tiene su propio equipo: Tech Lead, Developer, Reviewer y QA, con modelos de Claude y de Codex. El flujo es autónomo de principio a fin, con CI obligatoria, main protegida e integración solo por PR.",
+      body: "En Orca configuro un equipo por proyecto: Tech Lead, Developer, Reviewer y QA, con modelos de Claude y de Codex. El flujo es autónomo de principio a fin, con CI obligatoria, main protegida e integración solo por PR.",
       qualityGate: "Puerta de calidad",
       rulesTitle: "Reglas del equipo",
       rules: ["Nunca secretos", "Nunca force push", "Fuentes citadas", "Solo se integra por PR"],
@@ -208,35 +208,6 @@ const es = {
             "Elijo para la revisión una familia de modelos distinta a la del desarrollador",
           ],
         },
-        {
-          label: "Sistemas",
-          title: "Orquestación multiagente",
-          items: [
-            "Configuro y opero equipos de agentes sobre Orca y OpenClaw",
-            "En Orca configuro un equipo por proyecto, en una plataforma autoalojada",
-            "Cola de tareas en GitHub Issues con prioridades",
-            "Flujo plan → implementación → revisión → QA → merge → despliegue",
-          ],
-        },
-        {
-          label: "Control",
-          title: "Calidad y seguridad",
-          items: [
-            "CI obligatoria",
-            "main protegida e integración solo por PR",
-            "Revisión y QA como puertas antes del merge",
-            "Nunca secretos, nunca force push, fuentes citadas",
-          ],
-        },
-        {
-          label: "Automatización",
-          title: "Trabajo que se encola solo",
-          items: [
-            "Automatizaciones programadas que comprueban antes si hay trabajo",
-            "Auditorías que generan y resuelven sus propias issues",
-            "Los agentes encolan los bugs que encuentran",
-          ],
-        },
       ],
     },
     skills: {
@@ -317,7 +288,7 @@ const en = {
     label: "03 · Case study",
     title: "Nomads: a web and mobile product (personal project)",
     chips: ["In progress", "ViajerosHub"],
-    lead: "ViajerosHub is a web and mobile platform to discover, create and share group trips: it helps people find companions for a route and organize dates, budget, places and booking links in one trip. Trips can be public or private; for private trips, others can request to join. ViajerosHub does not sell tickets or process payments.",
+    lead: "ViajerosHub is a web and mobile platform to discover, create and share group trips.",
     aboutLink: "What is ViajerosHub · README",
     ctaRepo: "View repository and README",
     ctaDemo: "Open test demo",
@@ -329,12 +300,12 @@ const en = {
     },
     problem: {
       title: "The problem",
-      body: "It is designed for people looking for companions for a route who want to organise dates, budget, seats and booking links in a single trip.",
+      body: "It is designed for people looking for companions for a route who want to organize dates, budget, places and booking links in a single trip.",
     },
     product: {
       title: "The product",
       features: [
-        "Search by origin, destination and exact dates or flexible month, with budget and seat filters.",
+        "Search by origin, destination and exact dates or flexible month, with filters for budget and available places.",
         "Public or private trips. For private ones, people request to join and the creator accepts or declines.",
         "Real-time chat and notifications (SSE), plus push notifications in the app.",
         "Google sign-in on web and mobile.",
@@ -388,7 +359,7 @@ const en = {
     },
     team: {
       title: "How I build it",
-      body: "I maintain Nomads with the agent team described in the AI section: Tech Lead, Developer, Reviewer and QA working on public issues and PRs.",
+      body: "I define tasks and criteria in GitHub. For the search filters, I asked to show only active trips by default. I configure the team, its rules and its CI, review and QA gates.",
       link: "See how the team works ↑",
     },
     more: "More projects on GitHub",
@@ -422,7 +393,7 @@ const en = {
     },
     flow: {
       title: "How the team I configure works",
-      body: "In Orca, a self-hosted platform, each project has its own team: Tech Lead, Developer, Reviewer and QA, using Claude and Codex models. The flow is autonomous end to end, with required CI, a protected main branch and changes landing only via PR.",
+      body: "In Orca I configure a team for each project: Tech Lead, Developer, Reviewer and QA, using Claude and Codex models. The flow is autonomous end to end, with required CI, a protected main branch and changes landing only via PR.",
       qualityGate: "Quality gate",
       rulesTitle: "Team rules",
       rules: ["Never secrets", "Never force-push", "Sources cited", "Changes land only via PR"],
@@ -520,35 +491,6 @@ const en = {
           items: [
             "I choose by quality, cost, speed and context, across the Claude families (Opus, Sonnet, Haiku, Fable) and GPT in Codex",
             "I pick a different model family for the reviewer than for the developer",
-          ],
-        },
-        {
-          label: "Systems",
-          title: "Multi-agent orchestration",
-          items: [
-            "I configure and run agent teams on Orca and OpenClaw",
-            "I configure one team per project on self-hosted Orca",
-            "Task queue in prioritised GitHub Issues",
-            "Plan → implement → review → QA → merge → deploy flow",
-          ],
-        },
-        {
-          label: "Control",
-          title: "Quality and safety",
-          items: [
-            "Required CI",
-            "Protected main, changes only via PR",
-            "Review and QA as gates before merge",
-            "Never secrets, never force-push, sources cited",
-          ],
-        },
-        {
-          label: "Automation",
-          title: "Work that queues itself",
-          items: [
-            "Scheduled automations that check first whether there is work",
-            "Audits that create and resolve their own issues",
-            "Agents queue the bugs they find",
           ],
         },
       ],
