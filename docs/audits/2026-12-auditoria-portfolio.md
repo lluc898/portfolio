@@ -1,6 +1,6 @@
 # PORTFOLIO AUDIT
 
-**Revisión:** 10 de diciembre de 2026. **Alcance:** llucbosch.com (ES/EN), código de este portfolio, repos públicos y demos accesibles sin cuenta. Las rutas públicas responden; el foco está en Proyectos. El `portfolio-check.sh` ejecutado después de redactar el informe pasó check, build, accesibilidad, E2E, Lighthouse, Analytics, SEO y enlaces. [Portfolio ES](https://llucbosch.com/) · [Portfolio EN](https://llucbosch.com/en) · [README del portfolio](https://github.com/lluc898/portfolio).
+**Revisión:** 10 de diciembre de 2026. **Alcance:** llucbosch.com (ES/EN), código de este portfolio, repos públicos y demos accesibles sin cuenta. Las rutas públicas responden; el foco está en Proyectos. La comprobación completa previa al merge, ejecutada después de redactar el informe, pasó check, build, accesibilidad, E2E, Lighthouse, Analytics, SEO y enlaces. [Portfolio ES](https://llucbosch.com/) · [Portfolio EN](https://llucbosch.com/en) · [README del portfolio](https://github.com/lluc898/portfolio).
 
 **Veredicto review-portfolio:** **Bueno pero mejorable (77/100; confianza media).** Hay experiencia profesional visible, una propuesta clara y dos casos con código y evidencia; Nomads, el caso que mejor demuestra hoy amplitud técnica y trabajo iterativo, aún no aparece. No hice inspección visual/screenshot manual en distintos viewports; sí pasaron los E2E de Playwright de escritorio/móvil, incluido menú móvil y cambio ES/EN. La valoración estética de escritorio/móvil se limita al HTML/CSS y las capturas públicas.
 
@@ -113,7 +113,7 @@ No veo un problema crítico que obligue a abandonar el portfolio: la experiencia
 
 - Perfil/pinned repos de GitHub, contenido del PDF del CV, checkout con pago, panel autenticado de Neon, bot privado de Futmondo y flujos autenticados/app móvil de Nomads.
 - Accesibilidad con lector de pantalla y mediciones de contraste.
-- Lighthouse ejecutado por `portfolio-check` solo verifica el build local; no revisé Core Web Vitals o SEO en buscadores de producción.
+- Lighthouse ejecutado por la comprobación completa solo verifica el build local; no revisé Core Web Vitals o SEO en buscadores de producción.
 - SEO de producción y metadatos sociales, incluidos Open Graph, Twitter Cards y hreflang.
 - Coherencia editorial entre las versiones ES/EN más allá de que ambas estén implementadas en el código.
 - Encaje del portfolio con ofertas concretas mediante el recruiter test; no comparé el perfil con vacantes objetivo.
@@ -232,7 +232,7 @@ El README declara soporte `prefers-reduced-motion`; se mantiene como afirmación
 
 ### Mobile
 
-La versión móvil está contemplada mediante breakpoints y layouts apilados. Los E2E del `portfolio-check.sh` cubrieron el menú móvil y los recorridos principales en desktop/móvil; no hice inspección visual/screenshot manual del layout en anchuras móvil/tablet ni afirmo que no haya defectos visuales. [E2E](https://github.com/lluc898/portfolio/tree/main/tests/e2e) · [CSS](https://github.com/lluc898/portfolio/blob/main/src/styles/global.css#L1439-L1646)
+La versión móvil está contemplada mediante breakpoints y layouts apilados. Los E2E de la comprobación completa cubrieron el menú móvil y los recorridos principales en desktop/móvil; no hice inspección visual/screenshot manual del layout en anchuras móvil/tablet ni afirmo que no haya defectos visuales. [E2E](https://github.com/lluc898/portfolio/tree/main/tests/e2e) · [CSS](https://github.com/lluc898/portfolio/blob/main/src/styles/global.css#L1439-L1646)
 
 ## CREDIBILIDAD
 
