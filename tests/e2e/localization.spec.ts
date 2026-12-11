@@ -12,7 +12,7 @@ test("switches from Spanish to the complete English version and keeps the sectio
   await expect(page).toHaveURL(/\/en#proyectos$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("heading", { level: 2, name: "Nomads: a web and mobile product (personal project)" })).toBeVisible();
-  await expect(page.getByText("Public demo · In development", { exact: true })).toBeVisible();
+  await expect(page.locator("#nomads").getByText(/A shared project test environment/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Enable dark mode" })).toBeVisible();
 });
 

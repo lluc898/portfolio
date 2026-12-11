@@ -9,6 +9,7 @@ test("shows the Nomads case, demo notice and source screenshots in both language
   for (const { path, title, notice, more } of locales) {
     await page.goto(path);
     const nomads = page.locator("#proyectos > article#nomads");
+    await expect(page.locator("#proyectos article")).toHaveCount(1);
     await expect(nomads).toHaveCount(1);
     await expect(nomads.getByRole("heading", { name: title, level: 2 })).toBeVisible();
     await expect(nomads.locator('a[href="https://github.com/lluc898/nomads"]')).toBeVisible();

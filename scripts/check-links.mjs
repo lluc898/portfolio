@@ -34,12 +34,20 @@ const loadedPages = await Promise.all(
   pages.map(async (page) => ({ ...page, html: await readFile(resolve(dist, page.file), "utf8") })),
 );
 
+const retiredProject = /neon\s+led|neonweb|neonledspain|futmondo/i;
+const infrastructure = /\b(?:\d{1,3}\.){3}\d{1,3}\b|\/srv\/|\blocalhost\b/i;
+
 for (const page of loadedPages) {
   const ids = new Set([...page.html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
   const links = [...page.html.matchAll(/<(?:a|link)\b[^>]*\bhref="([^"]+)"[^>]*>/g)];
+  const markup = page.html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+  const visibleText = markup.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+  assert(!infrastructure.test(visibleText), `${page.file} exposes infrastructure details.`);
+  assert(!retiredProject.test(visibleText), `${page.file} mentions a retired project.`);
 
   for (const [, href] of links) {
     assert(href.trim(), `${page.file} contains an empty link.`);
+    assert(!retiredProject.test(href), `${page.file} links to a retired project: ${href}`);
 
     if (href.startsWith("#")) {
       assert(ids.has(href.slice(1)), `${page.file} points to a missing anchor: ${href}`);
@@ -68,18 +76,22 @@ for (const page of loadedPages) {
 
 const [homepage, englishHomepage] = loadedPages.map(({ html }) => html);
 for (const requiredHref of [
+  "#ia",
   "#proyectos",
+  "#experiencia",
+  "#contacto",
   "/cv-lluc-bosch-ramis.pdf",
   "mailto:lluc.bosch@gmail.com",
   "https://www.linkedin.com/in/lluc-bosch-ramis-80959b213/",
   "https://github.com/lluc898",
-  "https://github.com/lluc898/neonweb",
-  "https://github.com/lluc898/futmondojobs",
-  "https://github.com/lluc898/futmondojobs/actions/workflows/ci.yml",
+  "https://github.com/lluc898/nomads",
+  "https://viajes.llucbosch.com",
+  "https://github.com/lluc898/nomads/issues/25",
+  "https://github.com/lluc898/nomads/pull/31",
+  "https://github.com/lluc898/portfolio/pull/8",
   "https://github.com/lluc898/portfolio/blob/main/.github/workflows/ci.yml",
-  "https://neonledspain.llucbosch.com/",
-  "https://neonledspain.llucbosch.com/productos",
-  "https://neonledspain.llucbosch.com/personalizar",
+  "https://github.com/lluc898/portfolio/pulls?q=is%3Apr+is%3Amerged",
+  "https://github.com/lluc898/nomads/pulls?q=is%3Apr+is%3Amerged",
 ]) {
   assert(homepage.includes(`href="${requiredHref}"`), `Required conversion link is missing: ${requiredHref}`);
   assert(englishHomepage.includes(`href="${requiredHref}"`), `Required English conversion link is missing: ${requiredHref}`);
