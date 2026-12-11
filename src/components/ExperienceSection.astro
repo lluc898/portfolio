@@ -18,7 +18,6 @@ const technologyGroups = [
   { title: stack.tools, entries: ["Apache", "Git", "Jira"] },
   { title: stack.ai, entries: ["Claude CLI", stack.agents, "Skills", stack.loops] },
 ];
-const jobStack = ["Python", "Django", "Flask", "React", "JavaScript", "MySQL", "MongoDB", "Apache", "Git", "Jira"];
 ---
 
 <section id="experiencia" class="foundation-section shell professional-experience" aria-labelledby="experience-title">
@@ -50,9 +49,6 @@ const jobStack = ["Python", "Django", "Flask", "React", "JavaScript", "MySQL", "
               <div><h4>{title}</h4><p>{body}</p></div>
             </li>
           ))}
-        </ul>
-        <ul class="experience-chips" aria-label="Stack">
-          {jobStack.map((technology) => <li class="chip">{technology}</li>)}
         </ul>
       </article>
 

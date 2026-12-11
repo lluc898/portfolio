@@ -45,3 +45,5 @@ El tema usa una cortinilla y el cambio de idioma usa un fundido en navegadores c
 El h1, el lead y el retrato se renderizan desde el primer frame. El CSS se incorpora al HTML para aplicar los estilos sin esperar una petición adicional. El retrato tiene variantes responsivas con prioridad alta y las capturas del caso se cargan de forma diferida con dimensiones declaradas.
 
 El presupuesto del punto de control es una mediana de LCP de hasta 2214 ms en ES y 2208 ms en EN, rendimiento Lighthouse ≥ 95 y CLS objetivo ≤ 0.02. Las medianas de cada bloque y las comprobaciones de accesibilidad y enlaces se registran en el [§14 del handoff](design-plans/2026-12-rediseno-portfolio.md#14-evidencia-de-cierre-la-rellena-el-developer-o-qa).
+
+La altura del documento se mide en Chromium a 390 px con las fuentes cargadas y tras recorrer la página completa. Issue #15 la redujo de 16 893 a 15 395 px en ES y de 16 451 a 15 003 px en EN, sin retirar contenido salvo los chips de stack duplicados del puesto.

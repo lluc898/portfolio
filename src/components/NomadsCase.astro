@@ -15,8 +15,7 @@ interface Props {
 const { locale } = Astro.props;
 const { nomads } = copy[locale];
 const { links, counts, countedAt, nomadsFacts } = evidence;
-const deployLinkText = nomads.deploy.pr.replace("{pr}", String(nomadsFacts.deployPr));
-const checks = ["format", "lint", "typecheck", "test", "build"];
+const deployLinkText = nomads.quality.deployPr.replace("{pr}", String(nomadsFacts.deployPr));
 const stack = ["Next.js", "React", "TypeScript", "Expo / React Native", "PostgreSQL", "Drizzle", "Zod", "Vitest", "Playwright", "Turborepo"];
 ---
 
@@ -80,12 +79,6 @@ const stack = ["Next.js", "React", "TypeScript", "Expo / React Native", "Postgre
         <p>{nomads.contracts.before}<code>packages/shared</code>{nomads.contracts.after} <ExternalLink href={links.nomadsContractsPr} locale={locale}>{nomads.contracts.link.replace("{pr}", String(nomadsFacts.contractsPr))}</ExternalLink>.
         </p>
       </div>
-      <div class="card" data-reveal>
-        <h4>{nomads.deploy.title}</h4>
-        <p>{nomads.deploy.body} <ExternalLink href={links.nomadsTesting} locale={locale}>{nomads.deploy.readme}</ExternalLink>{" · "}
-          <ExternalLink href={links.nomadsDeployPr} locale={locale}>{deployLinkText}</ExternalLink>.
-        </p>
-      </div>
     </div>
   </div>
 
@@ -94,11 +87,11 @@ const stack = ["Next.js", "React", "TypeScript", "Expo / React Native", "Postgre
     <div class="nomads-pair">
       <div class="card">
         <h4>{nomads.quality.ci}</h4>
-        <ul class="nomads-chips">
-          {checks.map((check) => <li class="chip">{check}</li>)}
-        </ul>
         <p>{nomads.quality.ciBody}</p>
         <p><ExternalLink href={links.nomadsCi} locale={locale}>{nomads.quality.ciLink}</ExternalLink></p>
+        <p><ExternalLink href={links.nomadsTesting} locale={locale}>{nomads.quality.deployReadme}</ExternalLink>{" · "}
+          <ExternalLink href={links.nomadsDeployPr} locale={locale}>{deployLinkText}</ExternalLink>
+        </p>
       </div>
       <div class="card nomads-audits">
         <p class="nomads-audits__count" data-audit-count>{counts.nomadsAuditIssuesClosed}</p>
