@@ -694,9 +694,11 @@ button {
 
 
 @media (max-width: 47.99rem) {
-  .foundation-section { padding-block: var(--space-7); }
+  .foundation-section { padding-block: var(--space-5); }
+  .section-head { gap: var(--space-3); }
+  .foundation-section:not(.ai-section) .card { padding-block: var(--space-3); }
 
-  .ai-section, .professional-experience, .nomads-case { line-height: 1.5; }
+  .ai-section, .professional-experience, .nomads-case { line-height: 1.45; }
 
   .ai-section .card, .professional-experience .card, .nomads-case .card {
     padding: var(--space-4);

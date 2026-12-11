@@ -90,6 +90,6 @@
 }
 
 @media (max-width: 47.99rem) {
-  .professional-experience__layout, .professional-experience__details { gap: var(--space-4); }
-  .career, .integration { gap: var(--space-3); }
+  .professional-experience__layout, .professional-experience__details { gap: var(--space-3); }
+  .career, .integration { gap: var(--space-2); }
 }
