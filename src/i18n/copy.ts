@@ -1,4 +1,110 @@
 const es = {
+  experience: {
+    label: "02 · Experiencia",
+    title: "Trabajo profesional sobre sistemas que deben seguir funcionando.",
+    profile: {
+      title: "Sobre mí",
+      paragraphs: [
+        "Soy Software Engineer especializado en desarrollo web. Desde 2022 trabajo en aplicaciones utilizadas en entornos reales, participando tanto en backend como en frontend y en la evolución continua de sistemas existentes.",
+        "He desarrollado un conocimiento amplio del sector hotelero trabajando en productos para hoteles, motores de reserva e integraciones con canales y proveedores externos como Booking y GIATA. Me interesa entender ese contexto antes de cambiar el código: cómo encaja una pieza, qué puede romperse y cómo comprobar que la solución responde al problema real.",
+      ],
+      facts: [
+        {
+          label: "Enfoque",
+          value: "Backend + Frontend",
+        },
+        {
+          label: "Entorno",
+          value: "Aplicaciones web en producción",
+        },
+        {
+          label: "Sector",
+          value: "Tecnología hotelera",
+        },
+        {
+          label: "Base",
+          value: "España",
+        },
+        {
+          label: "Idiomas",
+          value: "Castellano · Catalán · Inglés",
+        },
+      ],
+    },
+    role: {
+      period: "07/2022 — Actualidad",
+      paragraphs: [
+        "Desde 2022 desarrollo y evoluciono productos web para el sector hotelero. Trabajo sobre aplicaciones existentes que deben seguir funcionando mientras incorporan nuevas funcionalidades, integraciones y cambios de producto.",
+        "Mi ámbito abarca servicios backend, interfaces frontend, persistencia de datos y comunicación con sistemas externos. Esto requiere entender el flujo completo antes de modificarlo y comprobar el comportamiento después de cada cambio.",
+      ],
+      areas: "Áreas de contribución profesional",
+      responsibilities: [
+        {
+          title: "Evolución de producto",
+          body: "Mantenimiento, diagnóstico e implementación de funcionalidades en productos para hoteles y motores de reserva.",
+        },
+        {
+          title: "Integraciones externas",
+          body: "Implementación de flujos de consulta, transformación y envío de datos entre proveedores como Booking y GIATA.",
+        },
+        {
+          title: "Entrega full-stack",
+          body: "Desarrollo backend con Python, Django y Flask; frontend con React y JavaScript; persistencia con MySQL y MongoDB.",
+        },
+        {
+          title: "Desarrollo asistido por IA",
+          body: "Uso de agentes, skills y ciclos de revisión para implementar, verificar, revisar seguridad y cubrir el comportamiento con pruebas.",
+        },
+      ],
+    },
+    integration: {
+      label: "Caso profesional anonimizado",
+      type: "APIs externas · Sincronización de datos",
+      title: "Un flujo para conectar dos modelos de datos distintos.",
+      intro: "Implementé una integración que consulta la API oficial de Booking desde un sistema externo, transforma los datos recibidos al contrato esperado por GIATA y los envía para completar la sincronización.",
+      flowLabel: "Flujo de sincronización entre Booking y GIATA",
+      flow: [
+        {
+          title: "Recoger los datos",
+          body: "El sistema de origen consulta la API oficial de Booking y obtiene la información que debe sincronizarse.",
+        },
+        {
+          title: "Adaptar el contrato",
+          body: "Un transformer dedicado convierte y organiza los datos de Booking según la estructura requerida por GIATA.",
+        },
+        {
+          title: "Completar la sincronización",
+          body: "El payload transformado se envía a GIATA, cerrando el flujo entre ambos proveedores externos.",
+        },
+      ],
+      evidence: [
+        {
+          title: "Mi responsabilidad",
+          body: "Implementación del recorrido completo de sincronización: consulta, transformación y envío de los datos.",
+        },
+        {
+          title: "Decisión técnica",
+          body: "Aislar la adaptación en un transformer para separar los contratos de Booking y GIATA del resto del sistema.",
+        },
+        {
+          title: "Resultado",
+          body: "Un flujo definido de pull, transformación y push para sincronizar información entre los dos proveedores.",
+        },
+      ],
+      concepts: "Conceptos aplicados en la integración",
+      apiIntegration: "Integración de APIs",
+      confidentiality: "Se omiten nombres internos, arquitectura y datos operativos por confidencialidad.",
+    },
+    ownCode: "Además de configurar agentes, escribo código: en Dingus desarrollo y mantengo un motor de reservas con Django, Python, JavaScript, HTML/Jinja, Sass, CSS, MySQL y Apache, y un producto para la gestión de canales, hoteles e integraciones con React, Flask y MongoDB.",
+    codeSource: "Fuente: experiencia en Dingus del CV",
+    stack: {
+      data: "Datos",
+      tools: "Infraestructura y herramientas",
+      ai: "Desarrollo asistido por IA",
+      agents: "Agentes",
+      loops: "Loops de trabajo iterativos",
+    },
+  },
   nomads: {
     label: "03 · Caso de estudio",
     title: "Nomads: producto web y móvil (proyecto personal)",
@@ -284,6 +390,112 @@ type Copy = typeof es;
 type Locale = "es" | "en";
 
 const en = {
+  experience: {
+    label: "02 · Experience",
+    title: "Professional work on systems that must keep running.",
+    profile: {
+      title: "About me",
+      paragraphs: [
+        "I am a Software Engineer specialising in web development. Since 2022, I have worked on applications used in real-world environments, contributing across backend and frontend and to the continuous evolution of existing systems.",
+        "I have developed broad hospitality-industry knowledge by working on hotel products, booking engines, and integrations with external channels and providers such as Booking and GIATA. I make a point of understanding that context before changing the code: how each piece fits, what might break, and how to verify that the solution addresses the real problem.",
+      ],
+      facts: [
+        {
+          label: "Focus",
+          value: "Backend + Frontend",
+        },
+        {
+          label: "Environment",
+          value: "Production web applications",
+        },
+        {
+          label: "Industry",
+          value: "Hospitality technology",
+        },
+        {
+          label: "Based in",
+          value: "Spain",
+        },
+        {
+          label: "Languages",
+          value: "Spanish · Catalan · English",
+        },
+      ],
+    },
+    role: {
+      period: "07/2022 — Present",
+      paragraphs: [
+        "Since 2022, I have built and evolved web products for the hospitality industry. I work on existing applications that must remain operational while new features, integrations, and product changes are introduced.",
+        "My scope spans backend services, frontend interfaces, data persistence, and communication with external systems. This requires understanding the complete flow before modifying it and verifying behaviour after every change.",
+      ],
+      areas: "Areas of professional contribution",
+      responsibilities: [
+        {
+          title: "Product evolution",
+          body: "Maintenance, diagnosis, and feature development for hotel products and booking engines.",
+        },
+        {
+          title: "External integrations",
+          body: "Implementation of data retrieval, transformation, and delivery flows between providers such as Booking and GIATA.",
+        },
+        {
+          title: "Full-stack delivery",
+          body: "Backend development with Python, Django, and Flask; frontend with React and JavaScript; persistence with MySQL and MongoDB.",
+        },
+        {
+          title: "AI-assisted development",
+          body: "Use of agents, skills, and review cycles to implement, verify, review security, and cover behaviour with tests.",
+        },
+      ],
+    },
+    integration: {
+      label: "Anonymised professional case study",
+      type: "External APIs · Data synchronisation",
+      title: "A flow connecting two different data models.",
+      intro: "I implemented an integration that queries the official Booking API from an external system, transforms the received data into the contract expected by GIATA, and sends it to complete the synchronisation.",
+      flowLabel: "Synchronisation flow between Booking and GIATA",
+      flow: [
+        {
+          title: "Retrieve the data",
+          body: "The source system queries the official Booking API and retrieves the information to be synchronised.",
+        },
+        {
+          title: "Adapt the contract",
+          body: "A dedicated transformer converts and organises Booking data according to the structure required by GIATA.",
+        },
+        {
+          title: "Complete the synchronisation",
+          body: "The transformed payload is sent to GIATA, completing the flow between both external providers.",
+        },
+      ],
+      evidence: [
+        {
+          title: "My responsibility",
+          body: "Implementation of the complete synchronisation journey: data retrieval, transformation, and delivery.",
+        },
+        {
+          title: "Technical decision",
+          body: "Isolate the adaptation in a transformer to separate the Booking and GIATA contracts from the rest of the system.",
+        },
+        {
+          title: "Outcome",
+          body: "A defined pull, transform, and push flow for synchronising information between the two providers.",
+        },
+      ],
+      concepts: "Concepts applied in the integration",
+      apiIntegration: "API integration",
+      confidentiality: "Internal names, architecture, and operational data are omitted for confidentiality.",
+    },
+    ownCode: "Beyond configuring agents, I write code: at Dingus I build and maintain a booking engine with Django, Python, JavaScript, HTML/Jinja, Sass, CSS, MySQL and Apache, and a product for managing channels, hotels and integrations with React, Flask and MongoDB.",
+    codeSource: "Source: Dingus experience in the CV",
+    stack: {
+      data: "Data",
+      tools: "Infrastructure and tools",
+      ai: "AI-assisted development",
+      agents: "Agents",
+      loops: "Iterative work loops",
+    },
+  },
   nomads: {
     label: "03 · Case study",
     title: "Nomads: a web and mobile product (personal project)",

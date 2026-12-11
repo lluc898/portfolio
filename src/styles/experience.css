@@ -1,0 +1,90 @@
+.professional-experience {
+  --experience-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  width: min(100% - 2 * var(--gutter), 76rem);
+}
+
+.professional-experience :is(#perfil, #caso-integraciones, #stack) { scroll-margin-top: 1rem; }
+.professional-experience h3 {
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.professional-experience h4 { font-size: 1.125rem; font-weight: 650; line-height: 1.3; letter-spacing: -0.01em; }
+.professional-experience__layout, .professional-experience__details { display: grid; gap: var(--space-5); align-items: start; }
+.professional-experience__layout { margin-top: var(--space-5); }
+.professional-experience__profile { display: grid; gap: var(--space-3); align-self: start; }
+.professional-experience__profile > p { color: var(--muted); }
+.professional-experience__facts { display: grid; gap: var(--space-2); }
+.professional-experience__facts > div { display: grid; grid-template-columns: minmax(4.5rem, 0.6fr) 1fr; gap: var(--space-3); border-top: 1px solid var(--border); padding-top: var(--space-2); }
+.professional-experience__facts dt, .experience-label {
+  color: var(--muted);
+  font: 500 0.75rem/1.4 var(--experience-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.career, .integration { display: grid; align-content: start; gap: var(--space-3); min-width: 0; }
+.career > p, .integration p:not(.experience-label), .integration dd { color: var(--muted); }
+.career__header { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: var(--space-3); }
+.career__header .node { margin-top: 0.2rem; }
+.career__header > div { border-left: 1px solid var(--border-strong); padding-left: var(--space-3); }
+.career__header h3, .integration__header h3 { margin-top: var(--space-1); }
+.experience-grid, .integration__evidence { display: grid; gap: var(--space-3) var(--space-5); }
+.career__responsibilities li { display: grid; grid-template-columns: 1.5rem 1fr; gap: var(--space-2); }
+.career__responsibilities li p { margin-top: var(--space-1); color: var(--muted); }
+.experience-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.integration__header { display: grid; gap: var(--space-2); }
+.integration__steps { display: grid; gap: var(--space-2); }
+
+.integration__steps li {
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  padding: var(--space-3);
+  background: var(--surface-2);
+}
+
+.integration__steps h4 { margin-block: var(--space-1); }
+
+.integration__evidence > div, .stack-technology { border-top: 1px solid var(--border); padding-top: var(--space-2); }
+.integration__evidence dt { font-weight: 650; }
+.integration__evidence dd { margin-top: var(--space-1); }
+.integration__note { font-size: 0.875rem; }
+.integration .sequence-replay { justify-self: start; margin-top: 0; }
+.professional-experience__code { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); }
+.professional-experience__code > .node { margin-top: 0.4rem; }
+.professional-experience__code p { font-size: 1.125rem; font-weight: 600; }
+.professional-experience__code a { display: inline-flex; min-height: 44px; align-items: center; font-size: 0.875rem; }
+.professional-experience__stack { display: grid; gap: var(--space-3); }
+.stack-technology .experience-chips { margin-top: var(--space-2); }
+
+@media (min-width: 48rem) {
+  .experience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .integration__steps, .integration__evidence { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .integration__steps { gap: var(--space-4); }
+  .integration__steps li:not(:last-child)::after {
+    position: absolute;
+    top: 50%;
+    inset-inline-start: 100%;
+    width: var(--space-4);
+    height: 2px;
+    background: var(--signal-ink);
+    transform-origin: left center;
+    content: "";
+  }
+}
+
+@media (min-width: 64rem) {
+  .professional-experience__layout { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-6); }
+  .professional-experience__profile { position: sticky; top: 6rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .integration__steps li::after { transition: transform var(--dur-4) var(--ease-in-out); }
+  .js .integration__steps:not([data-state="done"]) li:not(.is-on)::after { transform: scaleX(0); }
+  .js .integration__steps li.is-on { border-color: var(--border-strong); }
+}

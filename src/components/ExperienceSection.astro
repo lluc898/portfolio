@@ -1,0 +1,113 @@
+---
+import { copy, type Locale } from "../i18n/copy";
+import SectionHeading from "./SectionHeading.astro";
+import "../styles/experience.css";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { experience, replay } = copy[locale];
+const { profile, role, integration, stack } = experience;
+const phases = ["Pull", "Transform", "Push"];
+const technologyGroups = [
+  { title: "Backend", entries: ["Python", "Django", "Flask"] },
+  { title: "Frontend", entries: ["JavaScript", "React", "HTML", "Jinja", "CSS", "Sass"] },
+  { title: stack.data, entries: ["MySQL", "MongoDB"] },
+  { title: stack.tools, entries: ["Apache", "Git", "Jira"] },
+  { title: stack.ai, entries: ["Claude CLI", stack.agents, "Skills", stack.loops] },
+];
+const jobStack = ["Python", "Django", "Flask", "React", "JavaScript", "MySQL", "MongoDB", "Apache", "Git", "Jira"];
+---
+
+<section id="experiencia" class="foundation-section shell professional-experience" aria-labelledby="experience-title">
+  <SectionHeading id="experience-title" label={experience.label} title={experience.title} />
+
+  <div class="professional-experience__layout">
+    <section id="perfil" class="professional-experience__profile" aria-labelledby="profile-title" data-reveal>
+      <h3 id="profile-title">{profile.title}</h3>
+      {profile.paragraphs.map((text) => <p>{text}</p>)}
+      <dl class="professional-experience__facts">
+        {profile.facts.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+    </section>
+
+    <div class="professional-experience__details">
+      <article class="card career" aria-labelledby="career-title" data-reveal>
+        <header class="career__header">
+          <span class="node node--active" aria-hidden="true"></span>
+          <div>
+            <p class="experience-label">{role.period} · Dingus</p>
+            <h3 id="career-title">Software Engineer</h3>
+          </div>
+        </header>
+        {role.paragraphs.map((text) => <p>{text}</p>)}
+        <ul class="experience-grid career__responsibilities" aria-label={role.areas}>
+          {role.responsibilities.map(({ title, body }, index) => (
+            <li>
+              <span class="experience-label" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <div><h4>{title}</h4><p>{body}</p></div>
+            </li>
+          ))}
+        </ul>
+        <ul class="experience-chips" aria-label="Stack">
+          {jobStack.map((technology) => <li class="chip">{technology}</li>)}
+        </ul>
+      </article>
+
+      <article id="caso-integraciones" class="card integration" aria-labelledby="integration-title" data-reveal>
+        <header class="integration__header">
+          <p class="experience-label">{integration.label} · Booking → GIATA</p>
+          <p class="experience-label">{integration.type}</p>
+          <h3 id="integration-title">{integration.title}</h3>
+          <p>{integration.intro}</p>
+        </header>
+
+        <ol id="integration-steps" class="integration__steps" aria-label={integration.flowLabel} data-sequence data-sequence-trigger="view">
+          {integration.flow.map(({ title, body }, index) => (
+            <li data-step>
+              <p class="experience-label">{phases[index]}</p>
+              <h4>{title}</h4>
+              <p>{body}</p>
+            </li>
+          ))}
+        </ol>
+        <button class="btn btn--secondary sequence-replay" type="button" aria-controls="integration-steps" data-sequence-replay hidden>
+          <span aria-hidden="true">↻</span> {replay}
+        </button>
+
+        <dl class="integration__evidence">
+          {integration.evidence.map(({ title, body }) => <div><dt>{title}</dt><dd>{body}</dd></div>)}
+        </dl>
+
+        <ul class="experience-chips" aria-label={integration.concepts}>
+          {[integration.apiIntegration, "Data mapping", "Transformers", "Pull / Push"].map((item) => <li class="chip">{item}</li>)}
+        </ul>
+        <p class="integration__note">{integration.confidentiality}</p>
+      </article>
+
+      <div class="professional-experience__code" data-reveal>
+        <span class="node node--active" aria-hidden="true"></span>
+        <div>
+          <p>{experience.ownCode}</p>
+          <a class="link" href="/cv-lluc-bosch-ramis.pdf" download>{experience.codeSource}</a>
+        </div>
+      </div>
+
+      <section id="stack" class="professional-experience__stack" aria-labelledby="stack-title" data-reveal>
+        <h3 id="stack-title">Stack</h3>
+        <div class="experience-grid">
+          {technologyGroups.map(({ title, entries }) => (
+            <div class="stack-technology">
+              <h4>{title}</h4>
+              <ul class="experience-chips">
+                {entries.map((entry) => <li class="chip">{entry}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
