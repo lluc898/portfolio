@@ -1,17 +1,49 @@
 import { expect, test } from "@playwright/test";
 
-test("presents the profile and opens the featured projects", async ({ page }) => {
+test("introduces Lluc in the hero and links to the AI section", async ({ page }) => {
   await page.goto("/");
 
   await expect(page.getByRole("heading", { level: 1, name: /Lluc Bosch\s*Ramis/ })).toBeVisible();
-  await expect(page.getByRole("img", { name: "Retrato de Lluc Bosch Ramis" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /Lluc Bosch\s*Ramis/ })).toBeInViewport();
+  const portrait = page.locator(".hero-redesign__portrait img");
+  await expect(portrait).toHaveAttribute("alt", "Retrato de Lluc Bosch Ramis");
+  await expect(portrait).toBeVisible();
+  await expect(portrait).toBeInViewport();
+  await expect(page.getByText("Dingus desde 07/2022", { exact: false })).toBeVisible();
 
-  const projectsCta = page.getByRole("link", { name: "Ver proyectos" });
-  await expect(projectsCta).toHaveAttribute("href", "#proyectos");
-  await projectsCta.click();
+  const cvLink = page.locator(".hero-redesign__actions").getByRole("link", { name: "Descargar CV" });
+  await expect(cvLink).toBeInViewport();
 
-  await expect(page).toHaveURL(/#proyectos$/);
-  await expect(page.getByRole("heading", { level: 2, name: /Productos construidos/ })).toBeVisible();
+  const aiCta = page.getByRole("link", { name: "Ver cómo trabajo con IA" });
+  await expect(aiCta).toHaveAttribute("href", "#ia");
+  await aiCta.click();
+
+  await expect(page).toHaveURL(/#ia$/);
+  await expect(page.getByRole("heading", { level: 2, name: "IA integrada en el proceso, no separada de la ingeniería." })).toBeVisible();
+});
+
+test("keeps the hero and CV visible without horizontal overflow at 390 px", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  await expect(page.getByRole("heading", { level: 1, name: /Lluc Bosch\s*Ramis/ })).toBeInViewport();
+  await expect(page.locator(".hero-redesign__portrait img")).toBeInViewport();
+  await expect(page.locator(".hero-redesign__lead")).toBeInViewport();
+  await expect(page.locator(".hero-redesign__actions").getByRole("link", { name: "Descargar CV" })).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+});
+
+test("shows a clear keyboard focus ring on the skip link", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+
+  await expect(page.getByRole("link", { name: "Saltar al contenido" })).toBeFocused();
+  const focusStyle = await page.getByRole("link", { name: "Saltar al contenido" }).evaluate((element) => ({
+    style: getComputedStyle(element).outlineStyle,
+    width: getComputedStyle(element).outlineWidth,
+  }));
+  expect(focusStyle.style).not.toBe("none");
+  expect(Number.parseFloat(focusStyle.width)).toBeGreaterThanOrEqual(2);
 });
 
 test("offers a downloadable CV", async ({ page, request }) => {

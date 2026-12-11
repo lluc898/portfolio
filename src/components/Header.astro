@@ -1,95 +1,60 @@
 ---
+import { copy, type Locale } from "../i18n/copy";
+
 interface Props {
-  locale?: "es" | "en";
+  locale?: Locale;
 }
 
 const { locale = "es" } = Astro.props;
-const isEnglish = locale === "en";
-const copy = isEnglish
-  ? {
-      profile: "Profile",
-      experience: "Experience",
-      projects: "Projects",
-      stack: "Stack",
-      ai: "AI",
-      contact: "Contact",
-      mainNavigation: "Main navigation",
-      mobileNavigation: "Mobile navigation",
-      menu: "Menu",
-      lightMode: "Enable light mode",
-      darkMode: "Enable dark mode",
-      changeTheme: "Change theme",
-      brandLabel: "LB · Lluc Bosch Ramis · Go to the top",
-      languageLabel: "Ver esta página en español",
-      languageCode: "ES",
-      languagePath: "/",
-      languageTag: "es",
-    }
-  : {
-      profile: "Perfil",
-      experience: "Experiencia",
-      projects: "Proyectos",
-      stack: "Stack",
-      ai: "IA",
-      contact: "Contacto",
-      mainNavigation: "Navegación principal",
-      mobileNavigation: "Navegación móvil",
-      menu: "Menú",
-      lightMode: "Activar modo claro",
-      darkMode: "Activar modo oscuro",
-      changeTheme: "Cambiar tema",
-      brandLabel: "LB · Lluc Bosch Ramis · Ir al inicio",
-      languageLabel: "View this page in English",
-      languageCode: "EN",
-      languagePath: "/en",
-      languageTag: "en",
-    };
-
+const text = copy[locale];
+const language = text.navigation;
 const sections = [
-  { href: "#perfil", label: copy.profile },
-  { href: "#experiencia", label: copy.experience },
-  { href: "#proyectos", label: copy.projects },
-  { href: "#stack", label: copy.stack },
-  { href: "#ia", label: copy.ai },
-  { href: "#contacto", label: copy.contact },
+  { href: "#ia", label: text.navigation.ai },
+  { href: "#experiencia", label: text.navigation.experience },
+  { href: "#proyectos", label: text.navigation.nomads },
+  { href: "#contacto", label: text.navigation.contact },
 ];
 ---
 
-<header class="site-header" data-header>
-  <div class="shell flex h-[4.5rem] items-center justify-between gap-4">
-    <a class="brand group" href="#inicio" aria-label={copy.brandLabel}>
-      <span class="brand-mark" aria-hidden="true">LB</span>
-      <span class="hidden sm:inline">Lluc Bosch Ramis</span>
+<header class="site-header redesign-header" data-header>
+  <div class="shell redesign-header__inner">
+    <a class="brand redesign-brand" href="#inicio" aria-label={text.navigation.brandLabel}>
+      <span class="brand-mark redesign-brand__mark" aria-hidden="true">LB<span></span></span>
+      <span class="redesign-brand__name">Lluc Bosch Ramis</span>
     </a>
 
-    <div class="flex items-center gap-2">
-      <nav class="hidden lg:block" aria-label={copy.mainNavigation}>
-        <ul class="flex items-center gap-7">
-          {sections.map((section) => <li><a class="nav-link" href={section.href}>{section.label}</a></li>)}
-        </ul>
-      </nav>
+    <nav class="redesign-nav" aria-label={text.navigation.main}>
+      <ul>
+        {sections.map((section) => <li><a class="redesign-nav__link" href={section.href}>{section.label}</a></li>)}
+      </ul>
+    </nav>
 
-      <a
-        class="language-switch"
-        href={copy.languagePath}
-        hreflang={copy.languageTag}
-        lang={copy.languageTag}
-        aria-label={copy.languageLabel}
-        title={copy.languageLabel}
-        data-language-link
-        data-language-path={copy.languagePath}
-      >
-        {copy.languageCode}
+    <div class="redesign-header__actions">
+      <a class="btn btn--secondary redesign-header__cv" href="/cv-lluc-bosch-ramis.pdf" download aria-label={text.navigation.downloadCv}>
+        <span>{text.navigation.cv}</span>
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v9m-3.5-3 3.5 3.5L12.5 8.5M3 15.5h12"></path></svg>
       </a>
 
+      <nav class="language-switcher" aria-label={locale === "es" ? "Idioma" : "Language"}>
+        <span aria-current="true">{locale === "es" ? "ES" : "EN"}</span>
+        <a
+          href={language.languagePath}
+          hreflang={language.languageTag}
+          lang={language.languageTag}
+          aria-label={language.languageLabel}
+          data-language-link
+          data-language-path={language.languagePath}
+        >{locale === "es" ? "EN" : "ES"}</a>
+      </nav>
+
       <button
-        class="icon-button"
+        class="icon-button redesign-theme-toggle"
         type="button"
         data-theme-toggle
-        data-light-label={copy.lightMode}
-        data-dark-label={copy.darkMode}
-        aria-label={copy.darkMode}
-        title={copy.changeTheme}
+        data-light-label={text.navigation.lightMode}
+        data-dark-label={text.navigation.darkMode}
+        aria-label={text.navigation.darkMode}
+        title={text.navigation.changeTheme}
       >
         <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="3.5"></circle>
@@ -100,46 +65,24 @@ const sections = [
         </svg>
       </button>
 
-      <button class="menu-button lg:hidden" type="button" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false">
-        <span>{copy.menu}</span>
+      <button class="menu-button redesign-menu-toggle" type="button" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false">
+        <span>{text.navigation.menu}</span>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5h10M3 8h10M3 11h10"></path></svg>
       </button>
     </div>
   </div>
 
-  <nav id="mobile-menu" class="mobile-menu lg:hidden" data-mobile-menu aria-label={copy.mobileNavigation} hidden>
-    <ul class="shell grid grid-cols-2 border-t py-4">
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+
+  <nav id="mobile-menu" class="mobile-menu redesign-mobile-menu" data-mobile-menu aria-label={text.navigation.mobile} hidden>
+    <ul class="shell">
       {sections.map((section, index) => (
-        <li><a href={section.href}>{section.label} <span>{String(index + 1).padStart(2, "0")}</span></a></li>
+        <li><a href={section.href}><span>{section.label}</span><small>{String(index + 1).padStart(2, "0")}</small></a></li>
       ))}
     </ul>
+    <div class="redesign-mobile-menu__foot shell">
+      <a class="btn btn--primary" href="/cv-lluc-bosch-ramis.pdf" download>{text.navigation.downloadCv}</a>
+      <a class="link" href="mailto:lluc.bosch@gmail.com">lluc.bosch@gmail.com</a>
+    </div>
   </nav>
 </header>
-
-<script>
-  const languageLink = document.querySelector<HTMLAnchorElement>("[data-language-link]");
-  const menuToggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
-  const mobileMenu = document.querySelector<HTMLElement>("[data-mobile-menu]");
-
-  const updateLanguageLink = () => {
-    if (!languageLink) return;
-    languageLink.href = `${languageLink.dataset.languagePath ?? "/"}${window.location.hash}`;
-  };
-
-  updateLanguageLink();
-  window.addEventListener("hashchange", updateLanguageLink);
-
-  menuToggle?.addEventListener("click", () => {
-    if (!mobileMenu) return;
-    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-    menuToggle.setAttribute("aria-expanded", String(!isOpen));
-    mobileMenu.hidden = isOpen;
-  });
-
-  mobileMenu?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      mobileMenu.hidden = true;
-      menuToggle?.setAttribute("aria-expanded", "false");
-    });
-  });
-</script>
