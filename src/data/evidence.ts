@@ -1,6 +1,8 @@
 const portfolio = "https://github.com/lluc898/portfolio";
 const nomads = "https://github.com/lluc898/nomads";
 const mergedPrs = "/pulls?q=is%3Apr+is%3Amerged";
+const nomadsContractsPr = 106;
+const nomadsDeployPr = 114;
 
 export const evidence = {
   countedAt: "2026-12-11",
@@ -11,11 +13,27 @@ export const evidence = {
     nomadsBotIssuesClosed: 12,
     portfolioMergedPrs: 5,
   },
+  nomadsFacts: {
+    languages: 8,
+    contractsPr: nomadsContractsPr,
+    deployPr: nomadsDeployPr,
+  },
   links: {
     portfolioPrs: portfolio + mergedPrs,
     nomadsPrs: nomads + mergedPrs,
     portfolioCi: portfolio + "/blob/main/.github/workflows/ci.yml",
     portfolioAudit: portfolio + "/blob/main/docs/audits/2026-12-auditoria-portfolio.md",
+    nomadsRepo: nomads,
+    nomadsAbout: nomads + "#qué-es-viajeroshub",
+    nomadsArchitecture: nomads + "#arquitectura",
+    nomadsScreenshots: nomads + "#capturas",
+    nomadsTesting: nomads + "#pruebas-y-ci",
+    nomadsCi: nomads + "/actions/workflows/ci.yml",
+    nomadsAudits: nomads + "/tree/main/docs/audits",
+    nomadsContractsPr: nomads + `/pull/${nomadsContractsPr}`,
+    nomadsDeployPr: nomads + `/pull/${nomadsDeployPr}`,
+    nomadsDemo: "https://viajes.llucbosch.com",
+    githubProfile: "https://github.com/lluc898",
   },
   events: {
     portfolioAuditIssue: "2026-12-10T14:31:46Z",

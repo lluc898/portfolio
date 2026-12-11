@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import AiSection from "./AiSection.astro";
+import NomadsCase from "./NomadsCase.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import { Image } from "astro:assets";
 import neonCatalog from "../assets/projects/neon-catalog.png";
@@ -9,7 +10,6 @@ import neonCustomizer from "../assets/projects/neon-customizer.png";
 import futmondoMarket from "../assets/projects/futmondo-market.webp";
 import futmondoBid from "../assets/projects/futmondo-bid.webp";
 import futmondoBudget from "../assets/projects/futmondo-budget.webp";
-import nomadsHome from "../assets/projects/nomads-home.webp";
 import profilePortrait from "../assets/profile/lluc-bosch-ramis.webp";
 import { copy } from "../i18n/copy";
 
@@ -301,128 +301,7 @@ const stackGroups = [
     </section>
 
     <section id="proyectos" class="section shell" aria-labelledby="projects-title">
-      <SectionHeading
-        id="projects-title"
-        index="03"
-        label={t("Proyectos", "Projects")}
-        title={t("Productos construidos para resolver problemas concretos.", "Products built to solve concrete problems.")}
-      />
-
-      <article class="featured-project featured-project--nomads" data-reveal>
-        <header class="featured-project__header">
-          <div class="featured-project__meta">
-            <span>{t("Proyecto destacado", "Featured project")}</span>
-            <span>01 / Nomads · ViajerosHub</span>
-          </div>
-          <span class="featured-project__status">
-            <span aria-hidden="true"></span>
-            {t("Demo de pruebas", "Test environment")}
-          </span>
-        </header>
-
-        <div class="featured-project__intro">
-          <div>
-            <p class="featured-project__type">{t("Viajes en grupo · Web y móvil", "Group trips · Web and mobile")}</p>
-            <h3>Nomads / ViajerosHub</h3>
-          </div>
-          <p class="featured-project__lead">
-            {t(
-              <span>ViajerosHub es una plataforma web y móvil para descubrir, crear y compartir viajes en grupo: permite encontrar compañeros para una ruta y organizar fechas, presupuesto, plazas y enlaces de reserva en un mismo viaje. Los viajes pueden ser públicos o privados; en los privados, otras personas pueden solicitar unirse. ViajerosHub no vende billetes ni procesa pagos. <a href="https://github.com/lluc898/nomads#qué-es-viajeroshub" target="_blank" rel="noopener noreferrer">Qué es ViajerosHub · README</a>.</span>,
-              <span>ViajerosHub is a web and mobile platform to discover, create and share group trips: it helps people find companions for a route and organize dates, budget, places and booking links in one trip. Trips can be public or private; for private trips, others can request to join. ViajerosHub does not sell tickets or process payments. <a href="https://github.com/lluc898/nomads#qué-es-viajeroshub" target="_blank" rel="noopener noreferrer">What is ViajerosHub · README</a>.</span>,
-            )}
-          </p>
-        </div>
-
-        <div class="featured-project__gallery featured-project__gallery--single" data-reveal>
-          <figure>
-            <a
-              href="https://github.com/lluc898/nomads#capturas"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t("Ver capturas de Nomads en GitHub", "View Nomads screenshots on GitHub")}
-            >
-              <Image
-                src={nomadsHome}
-                alt={t("Portada de Nomads (ViajerosHub) con el buscador de viajes", "Nomads (ViajerosHub) homepage with travel search")}
-                widths={[560, 840, 1120, 1440]}
-                sizes="(min-width: 80rem) 78rem, 100vw"
-                format="webp"
-                quality={80}
-                loading="lazy"
-              />
-            </a>
-            <figcaption>
-              <span>{t("01 / Portada", "01 / Homepage")}</span>
-              <p>{t("Buscador de viajes por origen, destino y fechas", "Trip search by origin, destination, and dates")}</p>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="featured-project__details">
-          <div>
-            <span>{t("01 / Arquitectura", "01 / Architecture")}</span>
-            <h4>{t("Un monorepo para web y móvil", "A monorepo for web and mobile")}</h4>
-            <p>
-              {t(
-                <span>El repositorio usa pnpm y Turborepo, con web y API en Next.js y una app móvil en Expo/React Native que consume la API con un cliente HTTP tipado. <a href="https://github.com/lluc898/nomads#arquitectura" target="_blank" rel="noopener noreferrer">Arquitectura · README</a>.</span>,
-                <span>The repository uses pnpm and Turborepo, with the web app and API in Next.js and a mobile app in Expo/React Native that consumes the API through a typed HTTP client. <a href="https://github.com/lluc898/nomads#arquitectura" target="_blank" rel="noopener noreferrer">Architecture · README</a>.</span>,
-              )}
-            </p>
-          </div>
-          <div>
-            <span>{t("02 / Contratos compartidos", "02 / Shared contracts")}</span>
-            <h4>{t("Validación en los límites de la API", "Validation at the API boundary")}</h4>
-            <p>
-              {t(
-                <span>Los contratos Zod y la lógica compartida viven en <code>packages/shared</code>; varias respuestas de la API se validan con esquemas compartidos y se cubren con pruebas de contrato. <a href="https://github.com/lluc898/nomads/pull/106" target="_blank" rel="noopener noreferrer">PR #106 · esquemas y pruebas de contrato</a>.</span>,
-                <span>Zod contracts and shared logic live in <code>packages/shared</code>; several API responses are validated with shared schemas and covered by contract tests. <a href="https://github.com/lluc898/nomads/pull/106" target="_blank" rel="noopener noreferrer">PR #106 · schemas and contract tests</a>.</span>,
-              )}
-            </p>
-          </div>
-          <div>
-            <span>{t("03 / Calidad y CI", "03 / Quality and CI")}</span>
-            <h4>{t("Comprobaciones antes y después del despliegue", "Checks before and after deployment")}</h4>
-            <p>
-              {t(
-                <span>GitHub Actions ejecuta format, lint, typecheck, tests y build en cada PR. Vitest y Playwright cubren las pruebas automatizadas; tras desplegar el entorno de pruebas, se ejecutan pruebas E2E de solo lectura. <a href="https://github.com/lluc898/nomads#pruebas-y-ci" target="_blank" rel="noopener noreferrer">Pruebas y CI · README</a> · <a href="https://github.com/lluc898/nomads/pull/114" target="_blank" rel="noopener noreferrer">PR #114 · E2E de solo lectura</a>.</span>,
-                <span>GitHub Actions runs format, lint, typecheck, tests, and build on every PR. Vitest and Playwright cover automated tests; after the test environment is deployed, read-only E2E tests run. <a href="https://github.com/lluc898/nomads#pruebas-y-ci" target="_blank" rel="noopener noreferrer">Testing and CI · README</a> · <a href="https://github.com/lluc898/nomads/pull/114" target="_blank" rel="noopener noreferrer">PR #114 · read-only E2E</a>.</span>,
-              )}
-            </p>
-          </div>
-        </div>
-
-        <div class="featured-project__scope">
-          <div>
-            <span>{t("Aviso de demo", "Demo notice")}</span>
-            <p>{t("Entorno de pruebas compartido del proyecto; no es una demo aislada ni un servicio de producción.", "A shared project test environment; it is not an isolated demo or a production service.")}</p>
-          </div>
-        </div>
-
-        <footer class="featured-project__footer">
-          <ul aria-label={t("Tecnologías de Nomads documentadas en su README", "Nomads technologies documented in its README")}>
-            <li>Next.js</li>
-            <li>React</li>
-            <li>TypeScript</li>
-            <li>Expo / React Native</li>
-            <li>PostgreSQL</li>
-            <li>Drizzle</li>
-            <li>Zod</li>
-            <li>Vitest</li>
-            <li>Playwright</li>
-            <li>Turborepo</li>
-          </ul>
-          <div class="featured-project__actions">
-            <a class="button button--primary" href="https://viajes.llucbosch.com" target="_blank" rel="noopener noreferrer">
-              {t("Ver demo de pruebas", "View test demo")}
-              <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 12 12 6M7 6h5v5"></path></svg>
-            </a>
-            <a class="button button--secondary" href="https://github.com/lluc898/nomads" target="_blank" rel="noopener noreferrer">
-              {t("Ver repositorio y README", "View repository and README")}
-              <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 12 12 6M7 6h5v5"></path></svg>
-            </a>
-          </div>
-        </footer>
-      </article>
+      <NomadsCase locale={locale} />
 
       <article class="featured-project" data-reveal>
         <header class="featured-project__header">
@@ -710,16 +589,6 @@ const stackGroups = [
 </BaseLayout>
 
 <style>
-  :global(.featured-project--nomads .featured-project__scope) {
-    grid-template-columns: 1fr;
-  }
-
-  :global(.featured-project--nomads .featured-project__scope > div) {
-    border-right: 0;
-    padding-right: 0;
-    padding-left: 0;
-  }
-
   :global(.featured-project--secondary .featured-project__scope > .futmondo-status) {
     grid-column: 1 / -1;
     padding-left: 0;

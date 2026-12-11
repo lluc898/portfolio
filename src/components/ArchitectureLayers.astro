@@ -1,0 +1,62 @@
+---
+import { evidence } from "../data/evidence";
+import { copy, type Locale } from "../i18n/copy";
+import ExternalLink from "./ExternalLink.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { nomads, replay } = copy[locale];
+const { architecture } = nomads;
+const layers = [
+  {
+    key: "clients",
+    nodes: [
+      { key: "web", path: "apps/web", uses: ["packages/database", "packages/shared"] },
+      { key: "mobile", path: "apps/mobile", uses: ["packages/api-client", "packages/shared", "packages/ui"] },
+      { key: "e2e", path: "apps/e2e", uses: ["apps/web"] },
+    ],
+  },
+  {
+    key: "packages",
+    nodes: [
+      { key: "api", path: "packages/api-client", uses: ["packages/shared"] },
+      { key: "ui", path: "packages/ui", uses: [] },
+    ],
+  },
+  {
+    key: "base",
+    nodes: [
+      { key: "shared", path: "packages/shared", uses: [] },
+      { key: "database", path: "packages/database", uses: ["packages/shared"] },
+    ],
+  },
+] as const;
+---
+
+<figure id="nomads-arch" class="nomads-arch" data-sequence data-sequence-trigger="view">
+  <ol class="nomads-arch__layers">
+    {layers.map(({ key, nodes }) => (
+      <li class="nomads-arch__layer" data-step>
+        <p class="nomads-arch__label">{architecture.layers[key]}</p>
+        <ul class="nomads-arch__nodes">
+          {nodes.map(({ key: node, path, uses }) => (
+            <li class="card">
+              <strong><code>{path}</code></strong>
+              <p>{architecture.nodes[node]}</p>
+              {uses.length > 0 && <p class="nomads-arch__uses">{architecture.uses} <span aria-hidden="true">→</span>
+                {uses.map((dependency, index) => <Fragment>{index > 0 && ", "}<code>{dependency}</code></Fragment>)}
+              </p>}
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ol>
+  <button class="btn btn--secondary sequence-replay" type="button" aria-controls="nomads-arch" data-sequence-replay hidden>
+    <span aria-hidden="true">↻</span> {replay}
+  </button>
+  <figcaption><ExternalLink href={evidence.links.nomadsArchitecture} locale={locale}>{architecture.caption}</ExternalLink></figcaption>
+</figure>

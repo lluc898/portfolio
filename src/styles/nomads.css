@@ -1,0 +1,166 @@
+.nomads-case {
+  --nomads-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  width: min(100%, 76rem);
+  margin-inline: auto;
+  padding-bottom: var(--space-8);
+}
+
+.nomads-case :is(h3, h4) {
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.nomads-case h3 { font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem); }
+.nomads-case h4 { font-size: 1.125rem; }
+.nomads-intro, .nomads-block, .nomads-block__intro { display: grid; gap: var(--space-4); }
+.nomads-intro { margin-top: var(--space-5); }
+.nomads-lead { max-width: 68ch; color: var(--muted); font-size: 1.0625rem; }
+
+.nomads-actions, .nomads-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.nomads-actions .btn { flex: 1 1 12rem; }
+.nomads-notice { display: flex; align-items: baseline; gap: var(--space-2); color: var(--muted); font-size: 0.875rem; }
+.nomads-notice > span { color: var(--signal-ink); }
+
+.nomads-stage {
+  margin-top: var(--space-6);
+  border-radius: var(--radius-xl);
+  padding: clamp(0.75rem, 3vw, 2rem);
+  background: var(--surface-2);
+}
+
+.nomads-stage__devices { position: relative; display: grid; justify-items: center; gap: var(--space-4); }
+
+.nomads-browser {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+
+.nomads-browser__bar {
+  display: flex;
+  height: 28px;
+  align-items: center;
+  gap: 5px;
+  border-bottom: 1px solid var(--border);
+  padding-inline: var(--space-3);
+}
+
+.nomads-browser__bar span { width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong); }
+
+.nomads-phone {
+  width: 60%;
+  overflow: hidden;
+  border: 6px solid var(--ink);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+}
+
+.nomads-phone[data-reveal] { --reveal-y: 28px; }
+.nomads-stage img { display: block; width: 100%; height: auto; }
+
+.nomads-stage figcaption, .nomads-arch figcaption, .nomads-more {
+  margin-top: var(--space-3);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.nomads-pair { display: grid; gap: var(--space-4); }
+.nomads-stage + .nomads-pair, .nomads-block, .nomads-callout { margin-top: var(--space-7); }
+.nomads-pair .card { display: grid; align-content: start; gap: var(--space-2); }
+.nomads-pair .card > p, .nomads-block__intro > p { max-width: 68ch; color: var(--muted); }
+
+.nomads-list { padding-inline-start: 1.15rem; list-style: disc; }
+.nomads-list li + li { margin-top: var(--space-2); }
+
+.nomads-arch {
+  border-radius: var(--radius-xl);
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--surface-2);
+}
+
+.nomads-arch__layers { display: grid; gap: var(--space-6); }
+.nomads-arch__layer { position: relative; display: grid; gap: var(--space-2) var(--space-4); }
+
+.nomads-arch__layer:not(:last-child)::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 2px;
+  height: var(--space-6);
+  background: var(--signal-ink);
+  transform-origin: top;
+  content: "";
+}
+
+.nomads-arch__label, .nomads-totals {
+  color: var(--muted);
+  font-family: var(--nomads-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.nomads-arch__label { align-self: center; letter-spacing: 0.05em; text-transform: uppercase; }
+.nomads-arch__nodes { display: grid; gap: var(--space-2); }
+.nomads-arch__nodes .card { min-width: 0; padding: var(--space-3); overflow-wrap: anywhere; }
+.nomads-arch__nodes code { font-family: var(--nomads-mono); font-size: 0.8125rem; }
+.nomads-arch__nodes p { margin-top: var(--space-1); color: var(--muted); font-size: 0.875rem; }
+.nomads-arch__nodes .nomads-arch__uses, .nomads-arch__uses code { font-size: 0.75rem; }
+.nomads-audits .nomads-audits__count { color: var(--ink); font-size: 3rem; font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
+
+.nomads-callout {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  border-left: 2px solid var(--signal-ink);
+  padding: var(--space-4);
+  background: var(--surface-2);
+}
+
+.nomads-callout p { max-width: 68ch; color: var(--muted); }
+.nomads-more .link { color: var(--muted); }
+
+@media (min-width: 48rem) {
+  .nomads-stage__devices { justify-items: start; padding: 0 7rem 2rem 0; }
+  .nomads-browser { width: min(100%, 46rem); }
+  .nomads-phone { position: absolute; right: 0; bottom: 0; width: min(28%, 12rem); }
+  .nomads-actions .btn { flex: 0 0 auto; }
+
+  .nomads-arch__layer { grid-template-columns: 5rem minmax(0, 1fr); }
+  .nomads-arch__layer::after { margin-left: 3rem; }
+  .nomads-arch__nodes { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 64rem) {
+  .nomads-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nomads-stage__devices { width: min(100%, 55rem); margin-inline: auto; }
+  .nomads-case { padding-bottom: var(--space-9); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .nomads-arch .nomads-arch__layer::after {
+    transition: transform var(--dur-4) var(--ease-in-out);
+  }
+
+  .js .nomads-arch:not([data-state="done"]) .nomads-arch__layer::after { transform: scaleY(0); }
+  .js .nomads-arch[data-state="playing"] .nomads-arch__layer.is-on .card { animation: nomads-layer-in var(--dur-3) var(--ease-out); }
+  .js .nomads-arch[data-state="playing"] .nomads-arch__layer:not(.is-on) .card { border-color: var(--border); }
+  .js .nomads-arch .nomads-arch__layer.is-on .card { border-color: var(--border-strong); }
+
+  @keyframes nomads-layer-in {
+    from { transform: translateY(8px); }
+    to { transform: translateY(0); }
+  }
+}
+
+@media (forced-colors: active) {
+  .nomads-arch__layer:not(:last-child)::after { background: CanvasText; }
+}

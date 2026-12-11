@@ -1,0 +1,127 @@
+---
+import { Image } from "astro:assets";
+import homeDesktop from "../assets/projects/nomads-home.webp";
+import homeMobile from "../assets/projects/nomads-home-mobile.webp";
+import { evidence } from "../data/evidence";
+import { copy, type Locale } from "../i18n/copy";
+import ArchitectureLayers from "./ArchitectureLayers.astro";
+import ExternalLink from "./ExternalLink.astro";
+import "../styles/nomads.css";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { nomads } = copy[locale];
+const { links, counts, countedAt, nomadsFacts } = evidence;
+const deployLinkText = nomads.deploy.pr.replace("{pr}", String(nomadsFacts.deployPr));
+const checks = ["format", "lint", "typecheck", "test", "build"];
+const stack = ["Next.js", "React", "TypeScript", "Expo / React Native", "PostgreSQL", "Drizzle", "Zod", "Vitest", "Playwright", "Turborepo"];
+---
+
+<article id="nomads" class="nomads-case" aria-labelledby="projects-title">
+  <header class="section-head" data-reveal>
+    <p class="section-head__label">{nomads.label}</p>
+    <h2 id="projects-title">{nomads.title}</h2>
+  </header>
+
+  <div class="nomads-intro">
+    <ul class="nomads-chips">
+      {nomads.chips.map((chip) => <li class="chip">{chip}</li>)}
+    </ul>
+    <p class="nomads-lead">{nomads.lead} <ExternalLink href={links.nomadsAbout} locale={locale}>{nomads.aboutLink}</ExternalLink>.</p>
+    <div class="nomads-actions">
+      <ExternalLink class="btn btn--primary" href={links.nomadsRepo} locale={locale}>{nomads.ctaRepo}</ExternalLink>
+      <ExternalLink class="btn btn--secondary" href={links.nomadsDemo} locale={locale}>{nomads.ctaDemo}</ExternalLink>
+    </div>
+    <p class="nomads-notice"><span aria-hidden="true">ⓘ</span> {nomads.demoNotice}</p>
+  </div>
+
+  <figure class="nomads-stage" data-reveal>
+    <div class="nomads-stage__devices">
+      <div class="nomads-browser">
+        <div class="nomads-browser__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+        <Image src={homeDesktop} alt={nomads.images.desktop} widths={[560, 840, 1120, 1440]}
+          sizes="(min-width: 64rem) 46rem, 100vw" format="webp" quality={82} loading="lazy" decoding="async" />
+      </div>
+      <div class="nomads-phone" data-reveal data-reveal-delay="1">
+        <Image src={homeMobile} alt={nomads.images.mobile} widths={[180, 270, 360]}
+          sizes="(min-width: 48rem) 12rem, 60vw" format="webp" quality={82} loading="lazy" decoding="async" />
+      </div>
+    </div>
+    <figcaption><ExternalLink href={links.nomadsScreenshots} locale={locale}>{nomads.images.caption}</ExternalLink></figcaption>
+  </figure>
+
+  <div class="nomads-pair">
+    <div class="card" data-reveal>
+      <h3>{nomads.problem.title}</h3>
+      <p>{nomads.problem.body}</p>
+    </div>
+    <div class="card" data-reveal>
+      <h3>{nomads.product.title}</h3>
+      <ul class="nomads-list">
+        {nomads.product.features.map((feature) => <li>{feature.replace("{languages}", String(nomadsFacts.languages))}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <div class="nomads-block">
+    <div class="nomads-block__intro" data-reveal>
+      <h3>{nomads.architecture.title}</h3>
+      <p>{nomads.architecture.body} <ExternalLink href={links.nomadsArchitecture} locale={locale}>{nomads.architecture.readme}</ExternalLink>.</p>
+    </div>
+
+    <ArchitectureLayers locale={locale} />
+
+    <div class="nomads-pair">
+      <div class="card" data-reveal>
+        <h4>{nomads.contracts.title}</h4>
+        <p>{nomads.contracts.before}<code>packages/shared</code>{nomads.contracts.after} <ExternalLink href={links.nomadsContractsPr} locale={locale}>{nomads.contracts.link.replace("{pr}", String(nomadsFacts.contractsPr))}</ExternalLink>.
+        </p>
+      </div>
+      <div class="card" data-reveal>
+        <h4>{nomads.deploy.title}</h4>
+        <p>{nomads.deploy.body} <ExternalLink href={links.nomadsTesting} locale={locale}>{nomads.deploy.readme}</ExternalLink> ·
+          <ExternalLink href={links.nomadsDeployPr} locale={locale}>{deployLinkText}</ExternalLink>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="nomads-block" data-reveal>
+    <h3>{nomads.quality.title}</h3>
+    <div class="nomads-pair">
+      <div class="card">
+        <h4>{nomads.quality.ci}</h4>
+        <ul class="nomads-chips">
+          {checks.map((check) => <li class="chip">{check}</li>)}
+        </ul>
+        <p>{nomads.quality.ciBody}</p>
+        <p><ExternalLink href={links.nomadsCi} locale={locale}>{nomads.quality.ciLink}</ExternalLink> ·
+          <ExternalLink href={links.nomadsDeployPr} locale={locale}>{deployLinkText}</ExternalLink></p>
+      </div>
+      <div class="card nomads-audits">
+        <p class="nomads-audits__count" data-audit-count>{counts.nomadsAuditIssuesClosed}</p>
+        <p>{nomads.quality.audit}</p>
+        <p><ExternalLink href={links.nomadsAudits} locale={locale}>{nomads.quality.auditLink}</ExternalLink></p>
+      </div>
+    </div>
+    <p class="nomads-totals">
+      <ExternalLink href={links.nomadsPrs} locale={locale}>{counts.nomadsMergedPrs} {nomads.quality.merged}</ExternalLink>
+      · {counts.nomadsClosedIssues} {nomads.quality.closed}
+      · {nomads.quality.counted} <time datetime={countedAt}>{countedAt}</time>
+    </p>
+    <ul class="nomads-chips" aria-label="Stack">
+      {stack.map((technology) => <li class="chip">{technology}</li>)}
+    </ul>
+  </div>
+
+  <div class="nomads-callout" data-reveal>
+    <h3>{nomads.team.title}</h3>
+    <p>{nomads.team.body}</p>
+    <a class="link" href="#ia">{nomads.team.link}</a>
+  </div>
+
+  <p class="nomads-more"><ExternalLink href={links.githubProfile} locale={locale}>{nomads.more}</ExternalLink></p>
+</article>

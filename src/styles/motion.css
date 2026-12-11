@@ -11,6 +11,10 @@
   --reveal-y: 14px;
 }
 
+.sequence-replay { margin-top: var(--space-5); cursor: pointer; }
+.sequence-replay[aria-disabled="true"] { cursor: default; }
+.sequence-replay[hidden] { display: none; }
+
 [data-reveal] {
   transition: opacity var(--dur-3) var(--ease-out), transform var(--dur-3) var(--ease-out);
 }

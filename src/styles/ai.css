@@ -60,9 +60,6 @@
 .ai-evidence-links { display: grid; justify-items: start; gap: var(--space-2); }
 .ai-evidence-links a { display: inline-flex; min-height: 44px; align-items: center; gap: var(--space-1); }
 .ai-panel { border-radius: var(--radius-xl); }
-.sequence-replay { margin-top: var(--space-5); cursor: pointer; }
-.sequence-replay[aria-disabled="true"] { cursor: default; }
-.sequence-replay[hidden] { display: none; }
 
 .agent-flow {
   position: relative;
