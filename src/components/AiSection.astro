@@ -1,0 +1,44 @@
+---
+import { copy, type Locale } from "../i18n/copy";
+import AgentFlow from "./AgentFlow.astro";
+import RunCard from "./RunCard.astro";
+import TaskTimeline from "./TaskTimeline.astro";
+import CapabilityGrid from "./CapabilityGrid.astro";
+import SkillSpec from "./SkillSpec.astro";
+import "../styles/ai.css";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { ai } = copy[locale];
+---
+
+<section id="ia" class="foundation-section shell ai-section" aria-labelledby="ai-title">
+  <header class="section-head" data-reveal>
+    <p class="section-head__label">{ai.label}</p>
+    <h2 id="ai-title">{ai.title}</h2>
+    <p class="ai-intro">{ai.intro}</p>
+  </header>
+
+  <div id="ai-roles" class="ai-block">
+    <h3 data-reveal>{ai.roles.title}</h3>
+    <div class="ai-pair">
+      {ai.roles.groups.map(({ label, items }) => (
+        <div class="card" data-reveal>
+          <p class="ai-label">{label}</p>
+          <ul class="ai-list">{items.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <AgentFlow locale={locale} />
+  <RunCard locale={locale} />
+  <TaskTimeline locale={locale} />
+  <CapabilityGrid locale={locale} />
+  <SkillSpec locale={locale} />
+
+  <p class="ai-closing">{ai.closing} <a class="link" href="#experiencia">{ai.experience}</a></p>
+</section>

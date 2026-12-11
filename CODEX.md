@@ -354,18 +354,13 @@ La web debe responder rápidamente:
 
 ## 12. Secciones recomendadas
 
-La homepage debería contener:
+Orden de la homepage en español e inglés:
 
 1. Hero
-2. Introducción profesional
-3. Experiencia
-4. Stack tecnológico
-5. Desarrollo asistido por IA
-6. Forma de trabajar / enfoque técnico
-7. Contacto
-8. Footer
-
-No es necesario crear demasiadas páginas.
+2. IA y orquestación
+3. Experiencia, con el perfil, la integración profesional y el stack
+4. Nomads, caso de estudio personal
+5. Contacto y footer
 
 La información importante debe poder encontrarse rápidamente.
 
@@ -525,22 +520,9 @@ La navegación móvil debe ser sencilla.
 
 ## 19. Animaciones
 
-Las animaciones deben ser sutiles.
+Aplica el sistema de movimiento descrito en [DESIGN.md](./DESIGN.md). Las secuencias explican un flujo, se reproducen una vez al entrar en el viewport y ofrecen un control de repetición.
 
-Utilizar animaciones únicamente para:
-
-- entrada de elementos
-- hover
-- transición entre estados
-- pequeños detalles visuales
-
-No animar todo.
-
-No utilizar animaciones largas.
-
-Respetar:
-
-`prefers-reduced-motion`
+El contenido se muestra completo con `prefers-reduced-motion` y sin JavaScript. El hero, su retrato y el lead aparecen en el primer frame.
 
 ---
 

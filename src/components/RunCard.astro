@@ -1,0 +1,45 @@
+---
+import { evidence, portfolioRun } from "../data/evidence";
+import { copy, type Locale } from "../i18n/copy";
+import ExternalLink from "./ExternalLink.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { ai, replay } = copy[locale];
+const links = ["portfolioPrs", "nomadsPrs", "portfolioCi"] as const;
+const formatTime = new Intl.DateTimeFormat(locale, {
+  timeZone: "Europe/Madrid", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+});
+---
+
+<div class="ai-block ai-split">
+  <div class="ai-split__aside" data-reveal>
+    <h3>{ai.meta.title}</h3>
+    <p>{ai.meta.body}</p>
+    <ul class="ai-evidence-links">
+      {links.map((link) => <li><ExternalLink href={evidence.links[link]} locale={locale}>{ai.meta.links[link]}</ExternalLink></li>)}
+    </ul>
+  </div>
+  <figure id="portfolio-run" class="card ai-panel" data-sequence data-sequence-trigger="view">
+    <figcaption class="ai-label">{ai.meta.runTitle}</figcaption>
+    <ol class="evidence-timeline portfolio-run">
+      {portfolioRun.map((event) => (
+        <li data-step>
+          <span class="node evidence-timeline__node" aria-hidden="true"></span>
+          <div class="evidence-timeline__content">
+            <time class="ai-label" datetime={event.date}>{formatTime.format(new Date(event.date))}</time>
+            {"href" in event ? (
+              <p><ExternalLink href={event.href} locale={locale}>{event.kind} #{event.number}</ExternalLink> · {ai.meta.steps[event.key]}</p>
+            ) : <p class="evidence-timeline__merged">{ai.meta.steps[event.key]}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+    <button class="btn btn--secondary sequence-replay" type="button" aria-controls="portfolio-run" data-sequence-replay hidden>
+      <span aria-hidden="true">↻</span> {replay}
+    </button>
+  </figure>
+</div>

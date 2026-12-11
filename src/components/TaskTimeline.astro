@@ -1,0 +1,41 @@
+---
+import { nomadsTask } from "../data/evidence";
+import { copy, type Locale } from "../i18n/copy";
+import ExternalLink from "./ExternalLink.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { task } = copy[locale].ai;
+const first = nomadsTask[0];
+const last = nomadsTask[nomadsTask.length - 1];
+const minutes = Math.round((Date.parse(last.date) - Date.parse(first.date)) / 60_000);
+const formatTime = new Intl.DateTimeFormat(locale, {
+  timeZone: "Europe/Madrid", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+});
+---
+
+<div class="ai-block ai-split ai-split--task">
+  <div class="card ai-split__sticky" data-reveal>
+    <h3>{task.title}</h3>
+    <p>{task.summary}</p>
+    <p class="ai-label">{minutes} {task.stat.replace("{issue}", `#${first.number}`)}</p>
+  </div>
+  <ol id="nomads-task" class="evidence-timeline evidence-timeline--scroll">
+    {nomadsTask.map((event) => (
+      <li data-reveal>
+        <span class:list={["node evidence-timeline__node", !("href" in event) && "node--gate"]} aria-hidden="true"></span>
+        <div class="evidence-timeline__content">
+          <time class="ai-label" datetime={event.date}>{formatTime.format(new Date(event.date))}</time>
+          {"href" in event ? (
+            <p><ExternalLink class="link" href={event.href} locale={locale}>{event.kind} #{event.number}</ExternalLink> · {task.steps[event.key]}</p>
+          ) : (
+            <p><strong class="evidence-timeline__merged">CI ✓ · Merge</strong> · {task.steps[event.key].replace("{pr}", `#${event.number}`)}</p>
+          )}
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>

@@ -1,0 +1,35 @@
+---
+import { contact } from "../data/contact";
+import { evidence } from "../data/evidence";
+import { copy, type Locale } from "../i18n/copy";
+import ExternalLink from "./ExternalLink.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = copy[locale];
+---
+
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <div class="site-footer__main">
+      <div>
+        <p class="site-footer__name">Lluc Bosch Ramis</p>
+        <p>Software Engineer</p>
+      </div>
+      <ul class="site-footer__links">
+        <li><ExternalLink href={contact.linkedin} locale={locale}>LinkedIn</ExternalLink></li>
+        <li><ExternalLink href={contact.github} locale={locale}>GitHub</ExternalLink></li>
+        <li><a class="link" href={`mailto:${contact.email}`}>{text.contact.email}</a></li>
+        <li><a class="link" href={contact.cv} download>{text.navigation.cv}</a></li>
+      </ul>
+      <p><ExternalLink href={contact.github} locale={locale}>{text.nomads.more}</ExternalLink></p>
+    </div>
+    <div class="site-footer__legal">
+      <p>© 2026 Lluc Bosch Ramis{" · "}{text.footer.built}{" · "}<ExternalLink href={evidence.links.portfolioPrs} locale={locale}>{text.footer.history}</ExternalLink></p>
+      <a class="link" href="#inicio">{text.footer.top}</a>
+    </div>
+  </div>
+</footer>

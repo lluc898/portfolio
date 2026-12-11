@@ -27,16 +27,16 @@ const {
 const isEnglish = locale === "en";
 const title = providedTitle ?? "Lluc Bosch Ramis — Software Engineer";
 const description = providedDescription ?? (isEnglish
-  ? "Portfolio of Lluc Bosch Ramis, a Software Engineer specialising in hospitality technology and professional AI-assisted development workflows."
-  : "Portfolio de Lluc Bosch Ramis, Software Engineer especializado en tecnología hotelera y flujos profesionales de desarrollo asistido por IA.");
+  ? "Portfolio of Lluc Bosch Ramis, a Software Engineer specialising in hospitality technology and software development with teams of AI agents."
+  : "Portfolio de Lluc Bosch Ramis, Software Engineer especializado en tecnología hotelera y en desarrollo de software con equipos de agentes de IA.");
 
 const canonicalUrl = new URL(canonicalPath, Astro.site);
 const spanishUrl = new URL("/", Astro.site);
 const englishUrl = new URL("/en", Astro.site);
 const socialImage = new URL("/og-image.png", Astro.site);
 const socialImageAlt = isEnglish
-  ? "Lluc Bosch Ramis, Software Engineer specialising in hospitality technology and web development"
-  : "Lluc Bosch Ramis, Software Engineer especializado en tecnología hotelera y desarrollo web";
+  ? "Lluc Bosch Ramis, Software Engineer: hospitality tech, web products and AI agent teams"
+  : "Lluc Bosch Ramis, Software Engineer: tecnología hotelera, producto web y equipos de agentes de IA";
 
 const profileSchema = {
   "@context": "https://schema.org",
@@ -77,6 +77,9 @@ const profileSchema = {
       isEnglish ? "Booking engines" : "Motores de reserva",
       isEnglish ? "Hotel channel integrations" : "Integraciones con canales hoteleros",
       isEnglish ? "AI-assisted software development" : "Desarrollo de software asistido por IA",
+      isEnglish ? "AI agent orchestration" : "Orquestación de agentes de IA",
+      "Claude Code",
+      "Codex",
     ],
     knowsLanguage: ["es", "ca", "en"],
   },
@@ -92,7 +95,7 @@ const profileSchema = {
     <meta name="description" content={description} />
     <meta name="author" content="Lluc Bosch Ramis" />
     <meta name="robots" content={robots} />
-    <meta name="theme-color" content="#f7f7f5" />
+    <meta name="theme-color" content="#f6f4ef" />
 
     <title>{title}</title>
     <link rel="canonical" href={canonicalUrl} />
@@ -129,7 +132,7 @@ const profileSchema = {
       const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
       if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
         document.documentElement.classList.add("dark");
-        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#0b0b0b");
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#0f0f0d");
       }
     </script>
   </head>
@@ -138,26 +141,10 @@ const profileSchema = {
     <slot />
 
     <script>
-      const revealElements = document.querySelectorAll<HTMLElement>("[data-reveal]");
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      if (reduceMotion || !("IntersectionObserver" in window)) {
-        revealElements.forEach((element) => element.classList.add("is-visible"));
-      } else {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { rootMargin: "0px 0px -8%", threshold: 0.08 },
-        );
-
-        revealElements.forEach((element) => observer.observe(element));
-      }
+      import "../scripts/reveal";
+      import "../scripts/sequence";
+      import "../scripts/theme";
+      import "../scripts/nav";
     </script>
   </body>
 </html>

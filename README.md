@@ -23,13 +23,13 @@
 
 Portfolio profesional de **Lluc Bosch Ramis**, Software Engineer especializado en desarrollo web, tecnología hotelera y flujos de ingeniería asistidos por IA.
 
-La web presenta experiencia profesional, proyectos, stack técnico y forma de trabajo con una interfaz sobria, rápida y accesible. Está construida como sitio estático con Astro y publicada en [llucbosch.com](https://llucbosch.com).
+La web presenta experiencia profesional, orquestación de agentes y el caso de estudio de Nomads en español e inglés. Está construida como sitio estático con Astro y publicada en [llucbosch.com](https://llucbosch.com).
 
 ## Características
 
 - Contenido orientado a recruiters y equipos de ingeniería.
 - Experiencia profesional explicada mediante áreas de contribución y casos concretos.
-- CV profesional en PDF, descargable desde el hero y la sección de contacto.
+- CV profesional en PDF, descargable desde el hero, la navegación, el contacto y el footer.
 - Arquitectura estática, sin JavaScript de aplicación innecesario.
 - Diseño responsive con tema claro y oscuro.
 - Contenido completo en español e inglés, con rutas estáticas y selector de idioma.
@@ -39,32 +39,18 @@ La web presenta experiencia profesional, proyectos, stack técnico y forma de tr
 - Presupuestos Lighthouse para rendimiento, accesibilidad, buenas prácticas y SEO.
 - SEO técnico con canonical, Open Graph, Twitter Cards, sitemap y datos estructurados.
 - Analítica web de Vercel integrada de forma global y sin dependencias de React.
-- Página 404 propia y configuración de producción versionada para Vercel.
+- Página 404 bilingüe y configuración de producción versionada para Vercel.
 - Validación automática de tipos y build en cada push y pull request.
 
-## Proyectos destacados
+## Caso de estudio
 
-### Neon Led Spain
+**Nomads (ViajerosHub)** es el proyecto personal que presenta el portfolio. El caso describe el producto web y móvil, su monorepo, la integración continua y la evidencia pública de calidad.
 
-E-commerce de neones LED personalizados con catálogo, configurador visual, precio en vivo, carrito, solicitudes a medida y panel administrativo.
+- [Ver el caso de estudio y los resultados de calidad](https://llucbosch.com/#proyectos)
+- [Consultar el repositorio y las capturas](https://github.com/lluc898/nomads)
+- [Explorar el entorno compartido de pruebas](https://viajes.llucbosch.com)
 
-El caso de estudio del portfolio explica el problema del producto, la solución y varias decisiones técnicas, entre ellas el recálculo del precio en servidor y el despliegue self-hosted.
-
-- [Ver caso de estudio](https://llucbosch.com/#proyectos)
-- [Abrir demo](https://neonledspain.llucbosch.com/)
-- [Consultar código](https://github.com/lluc898/neonweb)
-
-### Futmondo Telegram Bot
-
-Proyecto personal en Python y Flask que conecta una liga real de Futmondo con Telegram para consultar mercado y finanzas, gestionar pujas mediante botones y recibir resúmenes programados.
-
-El caso muestra el impacto sin atribuir métricas no medidas y aporta evidencia pública de integración de APIs, webhooks protegidos, procesos programados, pruebas automatizadas y despliegue con Docker.
-
-- [Ver caso de estudio](https://llucbosch.com/#futmondo-bot)
-- [Consultar código y capturas](https://github.com/lluc898/futmondojobs)
-- [Revisar CI](https://github.com/lluc898/futmondojobs/actions/workflows/ci.yml)
-
-La sección de proyectos incluye también un caso profesional anonimizado sobre sincronización de datos entre proveedores hoteleros, descrito como un flujo `Pull → Transform → Push` sin exponer información interna.
+La [sección de IA](https://llucbosch.com/#ia) explica cómo Lluc configura el equipo y recorre una tarea real de Nomads. La [sección de experiencia](https://llucbosch.com/#experiencia) incluye el caso profesional anonimizado de integración Booking → GIATA.
 
 ## Stack
 
@@ -118,8 +104,11 @@ La configuración de build, rutas, caché y cabeceras de seguridad está version
 ```text
 src/
 ├── components/   Componentes reutilizables
+├── data/         Evidencias verificadas y destinos de contacto
+├── i18n/         Contenido y traducciones ES/EN
 ├── layouts/      Layout, metadatos y datos estructurados
 ├── pages/        Homepages localizadas y página 404
+├── scripts/      Tema, navegación, secuencias y copia del email
 └── styles/       Sistema visual global
 
 public/           Favicon, robots e imagen social

@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   site: "https://llucbosch.com",
   trailingSlash: "never",
+  build: { inlineStylesheets: "always" },
   i18n: {
     locales: ["es", "en"],
     defaultLocale: "es",

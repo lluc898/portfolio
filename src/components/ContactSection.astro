@@ -1,0 +1,45 @@
+---
+import { contact } from "../data/contact";
+import { copy, type Locale } from "../i18n/copy";
+import ExternalLink from "./ExternalLink.astro";
+import SectionHeading from "./SectionHeading.astro";
+import "../styles/contact.css";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = copy[locale];
+---
+
+<section id="contacto" class="foundation-section shell contact-redesign" aria-labelledby="contact-title">
+  <div class="contact-panel on-ink">
+    <SectionHeading id="contact-title" label={text.contact.label} title={text.contact.title} />
+    <p>{text.contact.subtitle}</p>
+    <div class="contact-panel__address">
+      <a class="contact-panel__email link" href={`mailto:${contact.email}`}>{contact.email} <span aria-hidden="true">↗</span></a>
+      <button
+        class="btn btn--secondary"
+        type="button"
+        data-copy-email={contact.email}
+        data-copied={text.contact.copied}
+        data-success={text.contact.copyLive}
+        data-error={text.contact.copyError}
+        hidden
+      >
+        <span data-copy-symbol aria-hidden="true">⧉</span>
+        <span data-copy-label>{text.contact.copy}</span>
+      </button>
+    </div>
+    <p id="email-copy-status" class="sr-only" aria-live="polite"></p>
+    <div class="contact-panel__actions">
+      <a class="btn btn--signal" href={contact.cv} download>{text.navigation.downloadCv} <span aria-hidden="true">↓</span></a>
+      <ExternalLink class="btn btn--secondary" href={contact.linkedin} locale={locale}>LinkedIn</ExternalLink>
+      <ExternalLink class="btn btn--secondary" href={contact.github} locale={locale}>GitHub</ExternalLink>
+    </div>
+  </div>
+</section>
+<script>
+  import "../scripts/copy-email";
+</script>

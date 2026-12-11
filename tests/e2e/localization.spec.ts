@@ -11,8 +11,8 @@ test("switches from Spanish to the complete English version and keeps the sectio
 
   await expect(page).toHaveURL(/\/en#proyectos$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByRole("heading", { level: 2, name: "Products built to solve concrete problems." })).toBeVisible();
-  await expect(page.getByText("Public demo · In development", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Nomads: a web and mobile product (personal project)" })).toBeVisible();
+  await expect(page.locator("#nomads").getByText(/A shared project test environment/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Enable dark mode" })).toBeVisible();
 });
 
@@ -29,5 +29,17 @@ test("publishes reciprocal language metadata and returns to Spanish", async ({ p
 
   await expect(page).toHaveURL(/\/#ia$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
-  await expect(page.getByRole("heading", { level: 2, name: "IA integrada en el proceso, no separada de la ingeniería." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Equipos de agentes de IA, con ingeniería alrededor." })).toBeVisible();
+});
+
+test("keeps the ES and EN page structure in sync", async ({ page }) => {
+  const snapshot = () => page.evaluate(() => ({
+    counts: Object.fromEntries(["h2", "h3", "a[href]", "[data-step]", "img"].map((selector) => [selector, document.querySelectorAll(selector).length])),
+    sections: [...document.querySelectorAll("section[id]")].map(({ id }) => id),
+  }));
+
+  await page.goto("/");
+  const spanish = await snapshot();
+  await page.goto("/en");
+  expect(await snapshot()).toEqual(spanish);
 });

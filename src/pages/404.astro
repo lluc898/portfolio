@@ -1,4 +1,6 @@
 ---
+import Header from "../components/Header.astro";
+import { copy } from "../i18n/copy";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
@@ -10,16 +12,81 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   includeProfileSchema={false}
   includeLanguageAlternates={false}
 >
-  <main id="contenido" class="error-page">
-    <div class="error-page__grid" aria-hidden="true"></div>
-    <div class="error-page__content">
-      <p>HTTP / 404</p>
-      <h1>Esta ruta no lleva<br />a ninguna parte<span class="accent">.</span></h1>
-      <p>La página que buscas no existe o ha cambiado de dirección.</p>
-      <a class="button button--primary" href="/">
-        Volver al portfolio
-        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4"></path></svg>
-      </a>
+  <Header minimal />
+  <main id="contenido" class="not-found shell">
+    <ol class="not-found__flow" aria-hidden="true">
+      <li>/</li><li>?</li><li>404</li>
+    </ol>
+    <h1>{copy.es.notFound.title}</h1>
+    <p>{copy.es.notFound.body}</p>
+    <div lang="en" class="not-found__en">
+      <p class="not-found__translation">{copy.en.notFound.title}</p>
+      <p>{copy.en.notFound.body}</p>
+    </div>
+    <div class="not-found__actions">
+      <a class="btn btn--primary" href="/">{copy.es.notFound.home}</a>
+      <a class="btn btn--secondary" href="/en" lang="en" hreflang="en">{copy.en.notFound.home}</a>
     </div>
   </main>
 </BaseLayout>
+
+<style>
+  .not-found {
+    display: grid;
+    justify-items: start;
+    align-content: center;
+    max-width: 68rem;
+    min-height: calc(100svh - 72px);
+    gap: var(--space-4);
+    padding-block: var(--space-8);
+    background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1.2px);
+    background-size: 24px 24px;
+  }
+
+  .not-found h1 {
+    max-width: 16ch;
+    font-size: clamp(2.5rem, 1.3rem + 5vw, 5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .not-found p { color: var(--muted); }
+  .not-found .not-found__translation { color: var(--ink); font-size: 1.25rem; font-weight: 650; }
+  .not-found__en { border-top: 1px solid var(--border); padding-top: var(--space-3); }
+  .not-found__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+  .not-found__flow {
+    display: flex;
+    gap: var(--space-4);
+    font-family: "JetBrains Mono Variable", ui-monospace, monospace;
+  }
+
+  .not-found__flow li {
+    position: relative;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-m);
+    padding: var(--space-2) var(--space-3);
+    background: var(--surface);
+  }
+
+  .not-found__flow li:not(:last-child)::after {
+    position: absolute;
+    top: 50%;
+    inset-inline-start: 100%;
+    width: var(--space-4);
+    border-top: 1px solid var(--border-strong);
+    content: "";
+  }
+
+  .not-found__flow li:nth-child(2)::after { border-top-style: dashed; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .not-found__flow li:nth-child(2)::after { animation: broken-connector 600ms var(--ease-out) 1; }
+    @keyframes broken-connector {
+      25% { transform: rotate(-4deg); }
+      55% { transform: rotate(3deg); }
+    }
+  }
+</style>
