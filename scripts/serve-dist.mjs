@@ -52,6 +52,15 @@ const server = createServer(async (request, response) => {
       return;
     }
 
+    if (pathname === "/_vercel/speed-insights/script.js") {
+      response.writeHead(200, {
+        "cache-control": "no-store",
+        "content-type": "text/javascript; charset=utf-8",
+      });
+      response.end("/* Vercel serves the Speed Insights loader in production. */");
+      return;
+    }
+
     const file = await findFile(pathname);
 
     if (!file) {
