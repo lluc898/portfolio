@@ -694,6 +694,10 @@ button {
 
 
 @media (max-width: 47.99rem) {
+  .hero-redesign__portrait { overflow: visible; }
+  .hero-redesign__portrait-img { border-radius: calc(var(--radius-l) - 1px); }
+  .hero-redesign__portrait-node { top: -6px; right: -6px; width: 16px; height: 16px; border: 2px solid var(--bg); }
+
   .foundation-section { padding-block: var(--space-5); }
   .section-head { gap: var(--space-3); }
   .foundation-section:not(.ai-section) .card { padding-block: var(--space-3); }
