@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const { nomads, replay } = copy[locale];
+const { nomads } = copy[locale];
 const { architecture } = nomads;
 const layers = [
   {
@@ -36,10 +36,10 @@ const layers = [
 ] as const;
 ---
 
-<figure id="nomads-arch" class="nomads-arch" data-sequence data-sequence-trigger="view">
-  <ol class="nomads-arch__layers">
+<figure id="nomads-arch" class="nomads-arch">
+  <ol class="nomads-arch__layers" data-scroll-flow>
     {layers.map(({ key, nodes }) => (
-      <li class="nomads-arch__layer" data-step>
+      <li class="nomads-arch__layer">
         <p class="nomads-arch__label">{architecture.layers[key]}</p>
         <ul class="nomads-arch__nodes">
           {nodes.map(({ key: node, path, uses }) => (
@@ -55,8 +55,5 @@ const layers = [
       </li>
     ))}
   </ol>
-  <button class="btn btn--secondary sequence-replay" type="button" aria-controls="nomads-arch" data-sequence-replay hidden>
-    <span aria-hidden="true">↻</span> {replay}
-  </button>
   <figcaption><ExternalLink href={evidence.links.nomadsArchitecture} locale={locale}>{architecture.caption}</ExternalLink></figcaption>
 </figure>

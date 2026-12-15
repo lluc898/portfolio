@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
 
 test("explains Lluc's role and shows the seven steps in order", async ({ page }) => {
   await page.goto("/");
@@ -52,28 +52,76 @@ test("links to both examples and the audit in ES and EN", async ({ page }) => {
   }
 });
 
-test("plays and replays the agent flow", async ({ page }) => {
+async function scrollStepToReadingLine(step: Locator, offset = 0) {
+  await step.evaluate((element, distance) => {
+    const { top, height } = element.getBoundingClientRect();
+    window.scrollBy({ top: top + height / 2 - window.innerHeight * 0.58 + distance, behavior: "instant" });
+  }, offset);
+}
+
+test("tracks every agent step in both directions and fills the connector as you scroll", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
-  const flow = page.locator("#agent-flow");
-  await flow.getByRole("heading").first().scrollIntoViewIfNeeded();
-  await expect(flow).toHaveAttribute("data-state", "done", { timeout: 4000 });
+  for (const { route, pending, running, completed } of [
+    { route: "/", pending: "Pendiente", running: "En curso", completed: "Completado" },
+    { route: "/en", pending: "Pending", running: "In progress", completed: "Completed" },
+  ]) {
+    await page.goto(route);
+    const flow = page.locator("#agent-flow");
+    const steps = flow.locator(":scope > li");
 
-  await page.getByRole("button", { name: "Repetir el flujo" }).click();
-  await expect(flow).toHaveAttribute("data-state", "playing");
-  await expect(flow).toHaveAttribute("data-state", "done", { timeout: 4000 });
+    await expect(flow.locator('[data-phase="pending"]')).toHaveCount(7);
+    await expect(steps.first().getByText(pending, { exact: true })).toBeVisible();
+    await expect(steps.last().getByRole("heading")).toBeVisible();
+    const flowHeight = await flow.evaluate((element) => element.getBoundingClientRect().height);
 
-  const run = page.locator("#portfolio-run");
-  await run.locator("time").first().scrollIntoViewIfNeeded();
-  await expect(run).toHaveAttribute("data-state", "done", { timeout: 3000 });
+    await scrollStepToReadingLine(steps.first());
+    await expect(steps.first().getByText(running, { exact: true })).toBeVisible();
+    const connectorFill = () => steps.first().evaluate((element) =>
+      new DOMMatrixReadOnly(getComputedStyle(element, "::after").transform).d);
+    const firstFill = await connectorFill();
+    expect(firstFill).toBeGreaterThan(0);
+    expect(firstFill).toBeLessThan(1);
+
+    await scrollStepToReadingLine(steps.first(), 12);
+    await expect.poll(connectorFill).toBeGreaterThan(firstFill);
+    await scrollStepToReadingLine(steps.first());
+    await expect.poll(connectorFill).toBeCloseTo(firstFill);
+
+    for (const index of [1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1, 0]) {
+      await scrollStepToReadingLine(steps.nth(index));
+      await expect(flow.locator('[data-phase="completed"]')).toHaveCount(index);
+      await expect(steps.nth(index)).toHaveAttribute("aria-current", "step");
+      await expect(flow.locator('[data-phase="pending"]')).toHaveCount(6 - index);
+    }
+
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+    await expect(flow.locator('[data-phase="completed"]')).toHaveCount(7);
+    await expect(steps.last().getByText(completed, { exact: true })).toBeVisible();
+    await expect.poll(connectorFill).toBe(1);
+
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await expect(flow.locator('[data-phase="pending"]')).toHaveCount(7);
+    await expect.poll(connectorFill).toBe(0);
+    expect(await flow.evaluate((element) => element.getBoundingClientRect().height)).toBe(flowHeight);
+    await expect(page.getByRole("button", { name: /repetir|replay/i })).toHaveCount(0);
+  }
 });
 
-test("shows all steps with reduced motion", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/en");
+test("uses the same scroll position for evidence timelines and the integration steps", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
 
-  for (const id of ["agent-flow", "portfolio-run"]) {
-    await expect(page.locator(`#${id}`)).toHaveAttribute("data-state", "done");
-    await expect(page.locator(`[data-sequence-replay][aria-controls="${id}"]`)).toBeHidden();
+  for (const id of ["portfolio-run", "nomads-task"]) {
+    const steps = page.locator(`#${id} [data-scroll-flow] > li, #${id}[data-scroll-flow] > li`);
+    await scrollStepToReadingLine(steps.nth(1));
+    await expect(steps.first()).toHaveAttribute("data-phase", "completed");
+    await expect(steps.nth(1)).toHaveAttribute("aria-current", "step");
+    await expect(steps.nth(2)).toHaveAttribute("data-phase", "pending");
   }
+
+  const integration = page.locator("#integration-steps");
+  const secondStep = integration.locator(":scope > li").nth(1);
+  // Its midpoint also works when the three steps share a horizontal row.
+  await scrollStepToReadingLine(secondStep);
+  await expect(secondStep).toHaveAttribute("aria-current", "step");
 });

@@ -129,7 +129,6 @@ const profileSchema = {
     <Analytics />
     <SpeedInsights />
     <script is:inline>
-      document.documentElement.classList.add("js");
       const savedTheme = localStorage.getItem("theme");
       const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
       if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
@@ -144,7 +143,7 @@ const profileSchema = {
 
     <script>
       import "../scripts/reveal";
-      import "../scripts/sequence";
+      import "../scripts/scroll-flow";
       import "../scripts/theme";
       import "../scripts/nav";
     </script>

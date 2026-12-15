@@ -33,7 +33,9 @@
 }
 
 .contact-panel__email > span { display: inline-block; transition: transform var(--dur-2) var(--ease-out); }
-.contact-panel__email:hover > span { transform: translate(2px, -2px); }
+@media (prefers-reduced-motion: no-preference) {
+  .contact-panel__email:is(:hover, :focus-visible) > span { transform: translate(3px, -3px); }
+}
 .contact-panel .btn { padding-inline: var(--space-4); }
 .contact-panel .btn[hidden] { display: none; }
 

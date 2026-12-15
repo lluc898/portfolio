@@ -26,7 +26,7 @@ test("shows the ViajerosHub case, demo notice and source screenshots in both lan
   }
 });
 
-test("shows the architecture layers in order with a replay control", async ({ page }) => {
+test("follows the architecture layers in scroll order", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   const diagram = page.locator("#nomads-arch");
@@ -34,9 +34,11 @@ test("shows the architecture layers in order with a replay control", async ({ pa
   await expect(diagram.locator(".nomads-arch__nodes li")).toHaveCount(7);
   await expect(diagram.getByRole("link", { name: /diagrama de arquitectura/ }))
     .toHaveAttribute("href", "https://github.com/lluc898/nomads#arquitectura");
-  await diagram.locator("[data-step]").first().scrollIntoViewIfNeeded();
-  await expect(diagram).toHaveAttribute("data-state", "done", { timeout: 3000 });
-  await diagram.getByRole("button", { name: "Repetir" }).click();
-  await expect(diagram).toHaveAttribute("data-state", "playing");
-  await expect(diagram).toHaveAttribute("data-state", "done", { timeout: 3000 });
+  const packages = diagram.locator(".nomads-arch__layer").nth(1);
+  await packages.evaluate((element) => {
+    const { top, height } = element.getBoundingClientRect();
+    window.scrollBy({ top: top + height / 2 - window.innerHeight * 0.58, behavior: "instant" });
+  });
+  await expect(packages).toHaveAttribute("aria-current", "step");
+  await expect(diagram.locator(".nomads-arch__layer").first()).toHaveAttribute("data-phase", "completed");
 });

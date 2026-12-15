@@ -62,7 +62,7 @@ button {
   background: var(--ink);
   color: var(--bg);
   font-weight: 700;
-  transition: transform 160ms ease;
+  transition: transform var(--dur-1) var(--ease-out);
 }
 
 .skip-link:focus {
@@ -171,6 +171,10 @@ button {
   color: var(--ink);
 }
 
+/* Keep native ordered-list semantics while the diagrams draw their own markers. */
+[data-scroll-flow] { list-style-type: decimal; }
+[data-scroll-flow] > li::marker { font-size: 0; }
+
 .node {
   width: 12px;
   height: 12px;
@@ -198,14 +202,21 @@ button {
   font-size: 0.9375rem;
   font-weight: 600;
   text-decoration: none;
-  transition: color var(--dur-1) ease, background-color var(--dur-1) ease, border-color var(--dur-1) ease, transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
+  transition: transform var(--dur-2) var(--ease-out);
 }
 
 .btn--signal { background: var(--signal); color: var(--on-signal); }
 .btn--primary { background: var(--ink); color: var(--bg); }
 .btn--secondary { border-color: var(--border-strong); background: transparent; color: var(--ink); }
-.btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-hover); }
-.btn:active { transform: translateY(0) scale(0.98); }
+.btn:hover { box-shadow: var(--shadow-hover); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .btn:hover { transform: translateY(-2px); }
+  }
+
+  .btn:active { transform: scale(0.98); }
+}
 
 .link {
   color: var(--ink);
@@ -237,9 +248,10 @@ button {
   :root { --gutter: 40px; }
 }
 
+.card:has(:is(a, button):focus-visible) { border-color: var(--border-strong); }
+
 @media (hover: hover) {
-  .card { transition: transform var(--dur-2) var(--ease-out), border-color var(--dur-2) ease, box-shadow var(--dur-2) var(--ease-out); }
-  .card:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--shadow-hover); }
+  .card:has(:is(a, button):hover) { border-color: var(--border-strong); }
 }
 
 @media (forced-colors: active) {
@@ -328,7 +340,6 @@ button {
   font-size: 0.9375rem;
   font-weight: 500;
   text-decoration: none;
-  transition: color var(--dur-1) ease;
 }
 
 .redesign-nav__link::after {
@@ -442,9 +453,13 @@ button {
   transform-origin: left;
 }
 
-.supports-scroll-timeline .reading-progress span {
-  animation: reading-progress linear both;
-  animation-timeline: scroll(root);
+@supports (animation-timeline: scroll(root)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reading-progress span {
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
 }
 
 @keyframes reading-progress { to { transform: scaleX(1); } }
@@ -461,13 +476,10 @@ button {
 }
 
 .redesign-mobile-menu[hidden] { display: none !important; }
-.redesign-mobile-menu:not([hidden]) { animation: mobile-menu-open var(--dur-3) var(--ease-out) both; clip-path: inset(0 0 0 0); }
-.redesign-mobile-menu:not([hidden]) li { animation: menu-item-in var(--dur-3) var(--ease-out) both; }
-.redesign-mobile-menu:not([hidden]) li:nth-child(2) { animation-delay: 40ms; }
-.redesign-mobile-menu:not([hidden]) li:nth-child(3) { animation-delay: 80ms; }
-.redesign-mobile-menu:not([hidden]) li:nth-child(4) { animation-delay: 120ms; }
-@keyframes mobile-menu-open { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
-@keyframes menu-item-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .redesign-mobile-menu:not([hidden], :focus-within) { animation: mobile-menu-open var(--dur-2) var(--ease-out); }
+  @keyframes mobile-menu-open { from { opacity: 0.6; transform: translateY(-6px); } }
+}
 .redesign-mobile-menu ul { padding-block: var(--space-2); }
 .redesign-mobile-menu li { list-style: none; }
 .redesign-mobile-menu li a {
@@ -498,8 +510,8 @@ button {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1.2px), radial-gradient(420px circle at var(--mx, 60%) var(--my, 30%), color-mix(in oklab, var(--signal) 12%, transparent), transparent 70%);
-  background-size: 24px 24px, auto;
+  background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1.2px);
+  background-size: 24px 24px;
   mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 76%);
   pointer-events: none;
   content: "";
@@ -575,8 +587,10 @@ button {
 
 .hero-redesign__actions .btn { width: 100%; }
 .hero-redesign__actions svg { width: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; transition: transform var(--dur-2) var(--ease-out); }
-.hero-redesign__actions a:hover svg,
-.hero-redesign__actions a:focus-visible svg { transform: translateX(3px); }
+@media (prefers-reduced-motion: no-preference) {
+  .btn--signal:is(:hover, :focus-visible) svg { transform: translateX(4px); }
+  .hero-redesign__actions [download]:is(:hover, :focus-visible) svg { transform: translateY(3px); }
+}
 
 .hero-redesign__experience {
   grid-column: 1 / -1;

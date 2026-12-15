@@ -48,13 +48,31 @@
   background: var(--surface-2);
 }
 
+.integration__steps li[aria-current="step"] { outline: 2px solid var(--signal-ink); outline-offset: -2px; }
+
+.integration__steps li:not(:last-child)::before,
+.integration__steps li:not(:last-child)::after {
+  position: absolute;
+  top: 100%;
+  inset-inline-start: 50%;
+  width: 2px;
+  height: calc(var(--space-2) + 2px);
+  background: var(--border-strong);
+  content: "";
+}
+
+.integration__steps li:not(:last-child)::after {
+  background: var(--signal-ink);
+  transform: scaleY(var(--progress, 1));
+  transform-origin: top;
+}
+
 .integration__steps h4 { margin-block: var(--space-1); }
 
 .integration__evidence > div, .stack-technology { border-top: 1px solid var(--border); padding-top: var(--space-2); }
 .integration__evidence dt { font-weight: 650; }
 .integration__evidence dd { margin-top: var(--space-1); }
 .integration__note { font-size: 0.875rem; }
-.integration .sequence-replay { justify-self: start; margin-top: 0; }
 .professional-experience__code { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); }
 .professional-experience__code > .node { margin-top: 0.4rem; }
 .professional-experience__code p { font-size: 1.125rem; font-weight: 600; }
@@ -66,27 +84,23 @@
   .experience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .integration__steps, .integration__evidence { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .integration__steps { gap: var(--space-4); }
+  .integration__steps li:not(:last-child)::before,
   .integration__steps li:not(:last-child)::after {
-    position: absolute;
     top: 50%;
     inset-inline-start: 100%;
-    width: var(--space-4);
+    width: calc(var(--space-4) + 2px);
     height: 2px;
-    background: var(--signal-ink);
-    transform-origin: left center;
-    content: "";
+  }
+
+  .integration__steps li:not(:last-child)::after {
+    transform: scaleX(var(--progress, 1));
+    transform-origin: left;
   }
 }
 
 @media (min-width: 64rem) {
   .professional-experience__layout { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-6); }
   .professional-experience__profile { position: sticky; top: 6rem; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .js .integration__steps li::after { transition: transform var(--dur-4) var(--ease-in-out); }
-  .js .integration__steps:not([data-state="done"]) li:not(.is-on)::after { transform: scaleX(0); }
-  .js .integration__steps li.is-on { border-color: var(--border-strong); }
 }
 
 @media (max-width: 47.99rem) {

@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const { ai, replay } = copy[locale];
+const { ai } = copy[locale];
 const links = ["portfolioPrs", "nomadsPrs", "portfolioCi"] as const;
 const formatTime = new Intl.DateTimeFormat(locale, {
   timeZone: "Europe/Madrid", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
@@ -16,18 +16,18 @@ const formatTime = new Intl.DateTimeFormat(locale, {
 ---
 
 <div class="ai-block ai-split">
-  <div class="ai-split__aside" data-reveal>
+  <div class="ai-split__aside">
     <h3>{ai.meta.title}</h3>
     <p>{ai.meta.body}</p>
     <ul class="ai-evidence-links">
       {links.map((link) => <li><ExternalLink href={evidence.links[link]} locale={locale}>{ai.meta.links[link]}</ExternalLink></li>)}
     </ul>
   </div>
-  <figure id="portfolio-run" class="card ai-panel" data-sequence data-sequence-trigger="view">
+  <figure id="portfolio-run" class="card ai-panel">
     <figcaption class="ai-label">{ai.meta.runTitle}</figcaption>
-    <ol class="evidence-timeline portfolio-run">
+    <ol class="evidence-timeline portfolio-run" data-scroll-flow>
       {portfolioRun.map((event) => (
-        <li data-step>
+        <li>
           <span class="node evidence-timeline__node" aria-hidden="true"></span>
           <div class="evidence-timeline__content">
             <time class="ai-label" datetime={event.date}>{formatTime.format(new Date(event.date))}</time>
@@ -38,8 +38,5 @@ const formatTime = new Intl.DateTimeFormat(locale, {
         </li>
       ))}
     </ol>
-    <button class="btn btn--secondary sequence-replay" type="button" aria-controls="portfolio-run" data-sequence-replay hidden>
-      <span aria-hidden="true">↻</span> {replay}
-    </button>
   </figure>
 </div>

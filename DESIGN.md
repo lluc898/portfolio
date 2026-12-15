@@ -36,9 +36,11 @@ La retícula de referencia pasa de cuatro columnas en móvil a ocho desde 48 rem
 
 ## Movimiento y acceso
 
-`src/styles/motion.css` centraliza duraciones, easing y movimiento reducido. La aparición de secciones usa un observador compartido y una red de seguridad: durante el scroll revela lo que ya pasó, agrupa la revisión por frame y omite elementos que ya están visibles; los saltos por hash y la tecla Fin muestran todo, igual que el timeout de 10 segundos. El flujo de agentes, la ejecución del portfolio, la arquitectura de ViajerosHub y la integración profesional usan `sequence.ts` y permiten repetir la secuencia mediante un botón. El contenido completo está disponible sin JavaScript y con movimiento reducido.
+`src/styles/motion.css` centraliza las duraciones y el easing. Un observador aplica una entrada breve a las cabeceras de sección y a la captura de ViajerosHub cuando aparecen por primera vez. Las entradas usan opacidad y desplazamiento y dejan el contenido legible desde el principio. El hero se muestra desde el primer frame y su retícula permanece fija.
 
-El tema usa una cortinilla y el cambio de idioma usa un fundido en navegadores compatibles. La preferencia de movimiento reducido desactiva estas transiciones, deja visibles los nodos y conectores y oculta sus controles de repetición. Los enlaces y botones tienen foco visible y los estados de secuencia están acompañados de texto. La copia del email anuncia su resultado en una región `aria-live`.
+El flujo de agentes, las cronologías de evidencia, la integración Booking → GIATA y las capas de ViajerosHub comparten `scroll-flow.ts`. Un listener pasivo agrupa las lecturas en un frame y toma como referencia el 58 % de la altura de la ventana. Cada etapa se activa al cruzar esa línea y retrocede al volver a cruzarla hacia arriba. Los conectores se rellenan con `scaleX` o `scaleY` según el avance. En el flujo de agentes, las etiquetas Pendiente, En curso y Completado acompañan al nodo, y las ramas de revisión y QA conservan sus salidas condicionales. Todo el recorrido sigue el scroll natural de la página.
+
+Sin JavaScript y con movimiento reducido, el contenido y las conexiones se muestran completos y estáticos. El tema y el idioma usan un fundido breve cuando el navegador admite View Transitions. Los botones responden al hover y a la pulsación, las tarjetas con enlaces resaltan el borde y el foco es visible. La copia del email anuncia su resultado en una región `aria-live`.
 
 ## Validación
 
@@ -47,3 +49,5 @@ El h1, el lead y el retrato se renderizan desde el primer frame. El CSS se incor
 El presupuesto del punto de control es una mediana de LCP de hasta 2214 ms en ES y 2208 ms en EN, rendimiento Lighthouse ≥ 95 y CLS objetivo ≤ 0.02. Las medianas de cada bloque y las comprobaciones de accesibilidad y enlaces se registran en el [§14 del handoff](design-plans/2026-12-rediseno-portfolio.md#14-evidencia-de-cierre-la-rellena-el-developer-o-qa).
 
 La altura del documento se mide en Chromium a 390 px con las fuentes cargadas y tras recorrer la página completa. Issue #15 la redujo de 16 893 a 15 395 px en ES y de 16 451 a 15 003 px en EN, sin retirar contenido salvo los chips de stack duplicados del puesto.
+
+En la issue #25, Chromium a 390 × 844 pasó de 15 364 a 15 136 px en ES (−228 px) y de 14 997 a 14 751 px en EN (−246 px), frente al commit base `aa89e8a`. El panel del flujo pasó de 899 a 848 px en ES y de 914 a 868 px en EN.

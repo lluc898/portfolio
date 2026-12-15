@@ -70,7 +70,6 @@
   background: var(--surface);
 }
 
-.nomads-phone[data-reveal] { --reveal-y: 28px; }
 .nomads-stage img { display: block; width: 100%; height: auto; }
 
 .nomads-stage figcaption, .nomads-arch figcaption, .nomads-more {
@@ -104,6 +103,12 @@
 }
 
 .nomads-arch__label { align-self: center; letter-spacing: 0.05em; text-transform: uppercase; }
+.nomads-arch__layer[aria-current="step"] .nomads-arch__label {
+  color: var(--signal-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .nomads-arch__nodes { display: grid; gap: var(--space-2); }
 .nomads-arch__nodes .card { min-width: 0; padding: var(--space-3); overflow-wrap: anywhere; }
 .nomads-arch__nodes code { font-family: var(--nomads-mono); font-size: 0.8125rem; }
@@ -136,18 +141,6 @@
 @media (min-width: 64rem) {
   .nomads-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nomads-stage__devices { width: min(100%, 55rem); margin-inline: auto; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-
-  .js .nomads-arch[data-state="playing"] .nomads-arch__layer.is-on .card { animation: nomads-layer-in var(--dur-3) var(--ease-out); }
-  .js .nomads-arch[data-state="playing"] .nomads-arch__layer:not(.is-on) .card { border-color: var(--border); }
-  .js .nomads-arch .nomads-arch__layer.is-on .card { border-color: var(--border-strong); }
-
-  @keyframes nomads-layer-in {
-    from { transform: translateY(8px); }
-    to { transform: translateY(0); }
-  }
 }
 
 @media (max-width: 47.99rem) {

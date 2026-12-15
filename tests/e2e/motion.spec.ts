@@ -19,7 +19,7 @@ test("reduced motion leaves the hero visible and changes theme without a transit
   expect(await page.evaluate(() => Boolean((window as Window & { transitionCalled?: boolean }).transitionCalled))).toBe(false);
 });
 
-test("keeps both languages and all sequences static with reduced motion", async ({ page }) => {
+test("keeps both languages and all flows static with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const route of ["/", "/en"]) {
     await page.goto(route);
@@ -28,9 +28,9 @@ test("keeps both languages and all sequences static with reduced motion", async 
         const { opacity, transform } = getComputedStyle(element);
         return opacity === "1" && transform === "none";
       }))).toBe(true);
-    await expect(page.locator("[data-sequence]")).toHaveCount(4);
-    await expect.poll(() => page.locator('[data-sequence][data-state="done"]').count()).toBe(4);
-    await expect(page.locator("[data-sequence-replay]:visible")).toHaveCount(0);
+    await expect(page.locator("[data-scroll-flow]")).toHaveCount(5);
+    await expect(page.locator("[data-scroll-flow] > li[data-phase]")).toHaveCount(0);
+    await expect(page.locator("#agent-flow > li").first().getByText(route === "/" ? "Completado" : "Completed", { exact: true })).toBeVisible();
 
     await page.mouse.wheel(0, 6000);
     await expect.poll(() => page.evaluate(() =>
@@ -43,23 +43,22 @@ test("reveals experience as it enters the viewport", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   const heading = page.locator("#experiencia [data-reveal]").first();
-  await expect(heading).toHaveCSS("opacity", "0");
+  await expect(heading).toHaveCSS("opacity", "1");
   await heading.scrollIntoViewIfNeeded();
+  await expect(heading).toHaveClass(/is-entering/);
   await expect(heading).toHaveCSS("opacity", "1");
 });
 
-test("reveals earlier content after jumping to contact", async ({ page }) => {
+test("restores the static diagram when the system preference changes", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  await page.keyboard.press("End");
-
-  await expect(page.locator("#projects-title")).toBeVisible();
-  const targets = [
-    page.locator("#nomads .section-head[data-reveal]"),
-    page.locator("#ia .ai-spec dl > div").first(),
-    page.locator("#nomads-task > li").first(),
-  ];
-  for (const target of targets) await expect(target).toHaveCSS("opacity", "1");
+  const flow = page.locator("#agent-flow");
+  await expect(flow.locator('[data-phase="pending"]')).toHaveCount(7);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(flow.locator("[data-phase]")).toHaveCount(0);
+  await expect(flow.getByText("Completado", { exact: true }).filter({ visible: true })).toHaveCount(7);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(flow.locator('[data-phase="pending"]')).toHaveCount(7);
 });
 
 test.describe("without JavaScript", () => {
@@ -72,7 +71,8 @@ test.describe("without JavaScript", () => {
     await expect(page.locator("#portfolio-run")).toBeVisible();
     await expect(page.locator("#nomads-arch")).toBeVisible();
     await expect(page.locator("#integration-steps")).toBeVisible();
-    await expect(page.locator("[data-sequence-replay]:visible")).toHaveCount(0);
+    await expect(page.locator("[data-scroll-flow] > li[data-phase]")).toHaveCount(0);
+    await expect(page.locator("#agent-flow").getByText("Completed", { exact: true }).filter({ visible: true })).toHaveCount(7);
     await expect(page.locator("#ia .section-head")).toHaveCSS("opacity", "1");
   });
 });
