@@ -91,21 +91,7 @@
   margin-bottom: var(--space-1);
 }
 
-.agent-flow__status {
-  display: inline-grid;
-  padding-inline: var(--space-1);
-  border-radius: var(--radius-s);
-  color: var(--muted);
-  font: 500 0.75rem/1.5 var(--evidence-mono);
-}
-
-.agent-flow__status > span { grid-area: 1 / 1; visibility: hidden; }
-.agent-flow > li:is(:not([data-phase]), [data-phase="completed"]) [data-label="completed"],
-.agent-flow > li[data-phase="pending"] [data-label="pending"],
-.agent-flow > li[data-phase="running"] [data-label="running"] { visibility: visible; }
-
-.agent-flow > li:is(:not([data-phase]), [data-phase="completed"]) .agent-flow__status { color: var(--ok); }
-.agent-flow > li[data-phase="running"] .agent-flow__status { background: var(--signal-soft); color: var(--signal-ink); }
+.agent-flow__status { padding-inline: var(--space-1); }
 
 .agent-flow__title + p { color: var(--muted); }
 .agent-flow__loop-text { margin-top: var(--space-2); color: var(--signal-ink); font-size: 0.875rem; overflow-wrap: anywhere; }
@@ -168,19 +154,19 @@
 .portfolio-run { margin-top: var(--space-4); }
 .portfolio-run li:last-child .node { background: var(--ok); border-color: var(--ok); }
 
-[data-scroll-flow] > li[data-phase="pending"] > .node {
+:is(.agent-flow, .evidence-timeline) > li[data-phase="pending"] > .node {
   background: var(--surface);
   border-color: var(--border-strong);
 }
 
-[data-scroll-flow] > li[data-phase="running"] > .node {
+:is(.agent-flow, .evidence-timeline) > li[data-phase="running"] > .node {
   background: var(--signal);
   border-color: var(--signal-ink);
   outline: 2px solid var(--signal-ink);
   outline-offset: 3px;
 }
 
-[data-scroll-flow] > li[data-phase="running"] .evidence-timeline__content {
+.evidence-timeline > li[data-phase="running"] .evidence-timeline__content {
   border-inline-start: 2px solid var(--signal-ink);
 }
 
@@ -243,7 +229,7 @@
 
 @media (forced-colors: active) {
   .agent-flow__node, .evidence-timeline__node { border-color: CanvasText; background: Canvas; }
-  [data-scroll-flow] > li[data-phase="running"] > .node { outline-color: Highlight; }
+  :is(.agent-flow, .evidence-timeline) > li[data-phase="running"] > .node { outline-color: Highlight; }
 }
 
 @media (max-width: 47.99rem) {

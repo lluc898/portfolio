@@ -1,4 +1,5 @@
 const es = {
+  flowStatus: { pending: "Pendiente", running: "En curso", completed: "Completado" },
   contact: {
     label: "04 · Contacto",
     title: "¿Hablamos?",
@@ -233,7 +234,6 @@ const es = {
       qualityGate: "Puerta de calidad",
       rulesTitle: "Reglas del equipo",
       rules: ["Nunca secretos", "Nunca force push", "Fuentes citadas", "Solo se integra por PR"],
-      status: { pending: "Pendiente", running: "En curso", completed: "Completado" },
       steps: {
         queue: {
           title: "Cola",
@@ -405,6 +405,7 @@ type Copy = typeof es;
 type Locale = "es" | "en";
 
 const en = {
+  flowStatus: { pending: "Pending", running: "In progress", completed: "Completed" },
   contact: {
     label: "04 · Contact",
     title: "Let's talk.",
@@ -639,7 +640,6 @@ const en = {
       qualityGate: "Quality gate",
       rulesTitle: "Team rules",
       rules: ["Never secrets", "Never force-push", "Sources cited", "Changes land only via PR"],
-      status: { pending: "Pending", running: "In progress", completed: "Completed" },
       steps: {
         queue: {
           title: "Queue",

@@ -6,7 +6,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const { flow } = copy[locale].ai;
+const { ai: { flow }, flowStatus } = copy[locale];
 const nodes = [
   { key: "queue", chip: "GitHub Issues", shape: "input" },
   { key: "lead", chip: "Claude", shape: "claude" },
@@ -43,8 +43,8 @@ const nodes = [
               <div class="agent-flow__title">
                 <h4>{step.title}</h4>
                 <span class={`chip chip--${shape}`} aria-hidden={shape === "ok" ? "true" : undefined}>{chip}</span>
-                <span class="agent-flow__status">
-                  {Object.entries(flow.status).map(([phase, label]) => <span data-label={phase}>{label}</span>)}
+                <span class="agent-flow__status flow-status" aria-hidden="true">
+                  {Object.entries(flowStatus).map(([phase, label]) => <span data-label={phase}>{label}</span>)}
                 </span>
               </div>
               <p>{step.body}</p>

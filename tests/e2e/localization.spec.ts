@@ -36,12 +36,14 @@ test("publishes reciprocal language metadata and returns to Spanish", async ({ p
 
 test("keeps the ES and EN page structure in sync", async ({ page }) => {
   const snapshot = () => page.evaluate(() => ({
-    counts: Object.fromEntries(["h2", "h3", "a[href]", "[data-step]", "img"].map((selector) => [selector, document.querySelectorAll(selector).length])),
+    counts: Object.fromEntries(["h2", "h3", "a[href]", "img"].map((selector) => [selector, document.querySelectorAll(selector).length])),
+    flowSteps: document.querySelectorAll("[data-scroll-flow] > li").length,
     sections: [...document.querySelectorAll("section[id]")].map(({ id }) => id),
   }));
 
   await page.goto("/");
   const spanish = await snapshot();
+  expect(spanish.flowSteps).toBeGreaterThan(0);
   await page.goto("/en");
   expect(await snapshot()).toEqual(spanish);
 });

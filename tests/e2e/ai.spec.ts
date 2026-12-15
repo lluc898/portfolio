@@ -71,6 +71,7 @@ test("tracks every agent step in both directions and fills the connector as you 
 
     await expect(flow.locator('[data-phase="pending"]')).toHaveCount(7);
     await expect(steps.first().getByText(pending, { exact: true })).toBeVisible();
+    await expect(steps.first().locator(".agent-flow__status")).toHaveAttribute("aria-hidden", "true");
     await expect(steps.last().getByRole("heading")).toBeVisible();
     const flowHeight = await flow.evaluate((element) => element.getBoundingClientRect().height);
 

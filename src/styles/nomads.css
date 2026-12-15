@@ -92,7 +92,11 @@
   background: var(--surface-2);
 }
 
-.nomads-arch__layers { display: grid; gap: var(--space-6); }
+.nomads-arch__layers {
+  --layer-gap: var(--space-6);
+  display: grid;
+  gap: var(--layer-gap);
+}
 .nomads-arch__layer { position: relative; display: grid; gap: var(--space-2) var(--space-4); }
 
 .nomads-arch__label, .nomads-totals {
@@ -102,12 +106,48 @@
   font-weight: 500;
 }
 
-.nomads-arch__label { align-self: center; letter-spacing: 0.05em; text-transform: uppercase; }
-.nomads-arch__layer[aria-current="step"] .nomads-arch__label {
-  color: var(--signal-ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.nomads-arch__layer:not(:last-child)::before,
+.nomads-arch__layer:not(:last-child)::after {
+  position: absolute;
+  inset-block: 0.875rem calc(-0.875rem - var(--layer-gap));
+  inset-inline-start: -0.5625rem;
+  width: 2px;
+  background: var(--border-strong);
+  content: "";
 }
+
+.nomads-arch__layer:not(:last-child)::after {
+  background: var(--signal-ink);
+  transform: scaleY(var(--progress, 1));
+  transform-origin: top;
+}
+
+.nomads-arch__node {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0.5625rem;
+  inset-inline-start: -0.8125rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  background: var(--ok);
+  border-color: var(--ok);
+}
+
+.nomads-arch__layer[data-phase="pending"] > .node {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+.nomads-arch__layer[data-phase="running"] > .node {
+  background: var(--signal);
+  border-color: var(--signal-ink);
+  outline: 1px solid var(--signal-ink);
+  outline-offset: 2px;
+}
+
+.nomads-arch__heading { display: grid; align-content: start; justify-items: start; padding-top: var(--space-1); }
+.nomads-arch__heading .flow-status { font-family: inherit; }
+.nomads-arch__label { letter-spacing: 0.05em; text-transform: uppercase; }
 
 .nomads-arch__nodes { display: grid; gap: var(--space-2); }
 .nomads-arch__nodes .card { min-width: 0; padding: var(--space-3); overflow-wrap: anywhere; }
@@ -146,9 +186,9 @@
 @media (max-width: 47.99rem) {
   .nomads-intro, .nomads-pair, .nomads-block { gap: var(--space-2); }
   .nomads-stage + .nomads-pair, .nomads-block, .nomads-callout { margin-top: var(--space-4); }
-  .nomads-arch__layers { gap: var(--space-1); }
+  .nomads-arch__layers { --layer-gap: var(--space-1); }
   .nomads-arch__layer { grid-template-columns: 4.25rem minmax(0, 1fr); gap: var(--space-2); }
-  .nomads-arch__label { grid-column: 1; grid-row: 1; align-self: start; }
+  .nomads-arch__heading { grid-column: 1; grid-row: 1; }
   .nomads-arch__nodes { grid-column: 2; grid-row: 1; gap: var(--space-1); }
   .nomads-arch__nodes .card {
     display: grid;

@@ -175,6 +175,21 @@ button {
 [data-scroll-flow] { list-style-type: decimal; }
 [data-scroll-flow] > li::marker { font-size: 0; }
 
+.flow-status {
+  display: inline-grid;
+  border-radius: var(--radius-s);
+  color: var(--muted);
+  font: 500 0.75rem/1.5 "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+.flow-status > span { grid-area: 1 / 1; visibility: hidden; }
+[data-scroll-flow] > li:is(:not([data-phase]), [data-phase="completed"]) .flow-status [data-label="completed"],
+[data-scroll-flow] > li[data-phase="pending"] .flow-status [data-label="pending"],
+[data-scroll-flow] > li[data-phase="running"] .flow-status [data-label="running"] { visibility: visible; }
+
+[data-scroll-flow] > li:is(:not([data-phase]), [data-phase="completed"]) .flow-status { color: var(--ok); }
+[data-scroll-flow] > li[data-phase="running"] .flow-status { background: var(--signal-soft); color: var(--signal-ink); }
+
 .node {
   width: 12px;
   height: 12px;

@@ -30,7 +30,9 @@ test("keeps both languages and all flows static with reduced motion", async ({ p
       }))).toBe(true);
     await expect(page.locator("[data-scroll-flow]")).toHaveCount(5);
     await expect(page.locator("[data-scroll-flow] > li[data-phase]")).toHaveCount(0);
-    await expect(page.locator("#agent-flow > li").first().getByText(route === "/" ? "Completado" : "Completed", { exact: true })).toBeVisible();
+    const completeLabel = route === "/" ? "Completado" : "Completed";
+    await expect(page.locator("#agent-flow > li").first().getByText(completeLabel, { exact: true })).toBeVisible();
+    await expect(page.locator("#nomads-arch").getByText(completeLabel, { exact: true }).filter({ visible: true })).toHaveCount(3);
 
     await page.mouse.wheel(0, 6000);
     await expect.poll(() => page.evaluate(() =>
@@ -69,7 +71,7 @@ test.describe("without JavaScript", () => {
     await expect(page.getByRole("heading", { name: "Teams of AI agents, wrapped in engineering." })).toBeVisible();
     await expect(page.locator("#agent-flow > li")).toHaveCount(7);
     await expect(page.locator("#portfolio-run")).toBeVisible();
-    await expect(page.locator("#nomads-arch")).toBeVisible();
+    await expect(page.locator("#nomads-arch").getByText("Completed", { exact: true }).filter({ visible: true })).toHaveCount(3);
     await expect(page.locator("#integration-steps")).toBeVisible();
     await expect(page.locator("[data-scroll-flow] > li[data-phase]")).toHaveCount(0);
     await expect(page.locator("#agent-flow").getByText("Completed", { exact: true }).filter({ visible: true })).toHaveCount(7);
