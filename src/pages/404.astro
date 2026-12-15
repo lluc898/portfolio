@@ -81,12 +81,4 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   }
 
   .not-found__flow li:nth-child(2)::after { border-top-style: dashed; }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .not-found__flow li:nth-child(2)::after { animation: broken-connector 600ms var(--ease-out) 1; }
-    @keyframes broken-connector {
-      25% { transform: rotate(-4deg); }
-      55% { transform: rotate(3deg); }
-    }
-  }
 </style>

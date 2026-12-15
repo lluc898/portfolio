@@ -6,7 +6,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const { flow } = copy[locale].ai;
+const { ai: { flow }, flowStatus } = copy[locale];
 const nodes = [
   { key: "queue", chip: "GitHub Issues", shape: "input" },
   { key: "lead", chip: "Claude", shape: "claude" },
@@ -19,8 +19,8 @@ const nodes = [
 ---
 
 <div class="ai-block ai-split">
-  <div class="ai-split__aside" data-reveal>
-    <h3>{flow.title}</h3>
+  <div class="ai-split__aside">
+    <h3 id="agent-flow-title">{flow.title}</h3>
     <p>{flow.body}</p>
     <ul class="ai-chips">
       <li><span class="chip chip--claude"><span class="node node--active" aria-hidden="true"></span> Claude</span></li>
@@ -33,17 +33,19 @@ const nodes = [
     </ul>
   </div>
   <div class="card ai-panel">
-    <ol id="agent-flow" class="agent-flow" data-sequence data-sequence-trigger="view">
-      {nodes.map(({ key, chip, shape }, index) => {
+    <ol id="agent-flow" class="agent-flow" aria-labelledby="agent-flow-title" data-scroll-flow>
+      {nodes.map(({ key, chip, shape }) => {
         const step = flow.steps[key];
         return (
-          <li data-step>
-            <span class={`node agent-flow__node node--${shape}`} aria-hidden="true"></span>
+          <li>
+            <span class={`node flow-node agent-flow__node node--${shape}`} aria-hidden="true"></span>
             <div class="agent-flow__content">
               <div class="agent-flow__title">
-                <span class="ai-label" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                 <h4>{step.title}</h4>
                 <span class={`chip chip--${shape}`} aria-hidden={shape === "ok" ? "true" : undefined}>{chip}</span>
+                <span class="agent-flow__status flow-status" aria-hidden="true">
+                  {Object.entries(flowStatus).map(([phase, label]) => <span data-label={phase}>{label}</span>)}
+                </span>
               </div>
               <p>{step.body}</p>
               {"loop" in step && <p class="agent-flow__loop-text"><span aria-hidden="true">↩ </span>{step.loop}</p>}
@@ -52,8 +54,5 @@ const nodes = [
         );
       })}
     </ol>
-    <button class="btn btn--secondary sequence-replay" type="button" aria-controls="agent-flow" data-sequence-replay hidden>
-      <span aria-hidden="true">↻</span> {flow.replay}
-    </button>
   </div>
 </div>

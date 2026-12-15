@@ -23,10 +23,10 @@ const { ai } = copy[locale];
   </header>
 
   <div id="ai-roles" class="ai-block">
-    <h3 data-reveal>{ai.roles.title}</h3>
+    <h3>{ai.roles.title}</h3>
     <div class="ai-pair">
       {ai.roles.groups.map(({ label, items }) => (
-        <div class="card" data-reveal>
+        <div class="card">
           <p class="ai-label">{label}</p>
           <ul class="ai-list">{items.map((item) => <li>{item}</li>)}</ul>
         </div>

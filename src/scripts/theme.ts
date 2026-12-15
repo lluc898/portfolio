@@ -29,9 +29,6 @@ toggle?.addEventListener("click", () => {
   }
   if (root.classList.contains("theme-transition")) return;
 
-  const rect = toggle.getBoundingClientRect();
-  root.style.setProperty("--theme-x", `${rect.left + rect.width / 2}px`);
-  root.style.setProperty("--theme-y", `${rect.top + rect.height / 2}px`);
   root.classList.add("theme-transition");
   const transition = document.startViewTransition(() => applyTheme(nextIsDark));
   const endTransition = () => root.classList.remove("theme-transition");

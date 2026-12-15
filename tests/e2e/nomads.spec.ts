@@ -26,7 +26,7 @@ test("shows the ViajerosHub case, demo notice and source screenshots in both lan
   }
 });
 
-test("shows the architecture layers in order with a replay control", async ({ page }) => {
+test("follows the architecture layers in scroll order", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   const diagram = page.locator("#nomads-arch");
@@ -34,9 +34,35 @@ test("shows the architecture layers in order with a replay control", async ({ pa
   await expect(diagram.locator(".nomads-arch__nodes li")).toHaveCount(7);
   await expect(diagram.getByRole("link", { name: /diagrama de arquitectura/ }))
     .toHaveAttribute("href", "https://github.com/lluc898/nomads#arquitectura");
-  await diagram.locator("[data-step]").first().scrollIntoViewIfNeeded();
-  await expect(diagram).toHaveAttribute("data-state", "done", { timeout: 3000 });
-  await diagram.getByRole("button", { name: "Repetir" }).click();
-  await expect(diagram).toHaveAttribute("data-state", "playing");
-  await expect(diagram).toHaveAttribute("data-state", "done", { timeout: 3000 });
+  const layers = diagram.locator(".nomads-arch__layer");
+  const pending = diagram.locator('[data-phase="pending"]');
+  const firstConnector = () => layers.first().evaluate((element) =>
+    new DOMMatrixReadOnly(getComputedStyle(element, "::after").transform).d);
+
+  await expect(pending).toHaveCount(3);
+  await expect(layers.first().getByText("Pendiente", { exact: true })).toBeVisible();
+  expect(await firstConnector()).toBe(0);
+
+  const scrollToLayer = (index: number) => layers.nth(index).evaluate((element) => {
+    const { top, height } = element.getBoundingClientRect();
+    window.scrollBy({ top: top + height / 2 - window.innerHeight * 0.58, behavior: "instant" });
+  });
+
+  await scrollToLayer(0);
+  await expect(layers.first()).toHaveAttribute("aria-current", "step");
+  const partialFill = await firstConnector();
+  expect(partialFill).toBeGreaterThan(0);
+  expect(partialFill).toBeLessThan(1);
+
+  await scrollToLayer(1);
+  await expect(layers.nth(1)).toHaveAttribute("aria-current", "step");
+  await expect(layers.nth(1).getByText("En curso", { exact: true })).toBeVisible();
+  await expect(layers.nth(1).locator(".flow-status")).toHaveAttribute("aria-hidden", "true");
+  await expect(layers.first().getByText("Completado", { exact: true })).toBeVisible();
+  expect(await firstConnector()).toBe(1);
+
+  await scrollToLayer(0);
+  await expect(layers.first()).toHaveAttribute("aria-current", "step");
+  await expect.poll(firstConnector).toBeCloseTo(partialFill);
+  await expect(pending).toHaveCount(2);
 });

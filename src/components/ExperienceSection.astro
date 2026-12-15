@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const { experience, replay } = copy[locale];
+const { experience } = copy[locale];
 const { profile, role, integration, stack } = experience;
 const phases = ["Pull", "Transform", "Push"];
 const technologyGroups = [
@@ -24,7 +24,7 @@ const technologyGroups = [
   <SectionHeading id="experience-title" label={experience.label} title={experience.title} />
 
   <div class="professional-experience__layout">
-    <section id="perfil" class="professional-experience__profile" aria-labelledby="profile-title" data-reveal>
+    <section id="perfil" class="professional-experience__profile" aria-labelledby="profile-title">
       <h3 id="profile-title">{profile.title}</h3>
       {profile.paragraphs.map((text) => <p>{text}</p>)}
       <dl class="professional-experience__facts">
@@ -33,7 +33,7 @@ const technologyGroups = [
     </section>
 
     <div class="professional-experience__details">
-      <article class="card career" aria-labelledby="career-title" data-reveal>
+      <article class="card career" aria-labelledby="career-title">
         <header class="career__header">
           <span class="node node--active" aria-hidden="true"></span>
           <div>
@@ -52,7 +52,7 @@ const technologyGroups = [
         </ul>
       </article>
 
-      <article id="caso-integraciones" class="card integration" aria-labelledby="integration-title" data-reveal>
+      <article id="caso-integraciones" class="card integration" aria-labelledby="integration-title">
         <header class="integration__header">
           <p class="experience-label">{integration.label} · Booking → GIATA</p>
           <p class="experience-label">{integration.type}</p>
@@ -60,18 +60,18 @@ const technologyGroups = [
           <p>{integration.intro}</p>
         </header>
 
-        <ol id="integration-steps" class="integration__steps" aria-label={integration.flowLabel} data-sequence data-sequence-trigger="view">
+        <ol id="integration-steps" class="integration__steps" aria-label={integration.flowLabel} data-scroll-flow>
           {integration.flow.map(({ title, body }, index) => (
-            <li data-step>
-              <p class="experience-label">{phases[index]}</p>
+            <li>
+              <p class="experience-label integration__phase">
+                <span class="node flow-node" aria-hidden="true"></span>
+                {phases[index]}
+              </p>
               <h4>{title}</h4>
               <p>{body}</p>
             </li>
           ))}
         </ol>
-        <button class="btn btn--secondary sequence-replay" type="button" aria-controls="integration-steps" data-sequence-replay hidden>
-          <span aria-hidden="true">↻</span> {replay}
-        </button>
 
         <dl class="integration__evidence">
           {integration.evidence.map(({ title, body }) => <div><dt>{title}</dt><dd>{body}</dd></div>)}
@@ -83,14 +83,14 @@ const technologyGroups = [
         <p class="integration__note">{integration.confidentiality}</p>
       </article>
 
-      <div class="professional-experience__code" data-reveal>
+      <div class="professional-experience__code">
         <span class="node node--active" aria-hidden="true"></span>
         <div>
           <p>{experience.ownCode}</p>
         </div>
       </div>
 
-      <section id="stack" class="professional-experience__stack" aria-labelledby="stack-title" data-reveal>
+      <section id="stack" class="professional-experience__stack" aria-labelledby="stack-title">
         <h3 id="stack-title">Stack</h3>
         <div class="experience-grid">
           {technologyGroups.map(({ title, entries }) => (

@@ -4,7 +4,6 @@ const mobileMenu = document.querySelector<HTMLElement>("[data-mobile-menu]");
 const navLinks = [...document.querySelectorAll<HTMLAnchorElement>(".redesign-nav__link")];
 const sections = [...document.querySelectorAll<HTMLElement>("main > section[id]")];
 const desktopQuery = window.matchMedia("(min-width: 64rem)");
-const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 function updateLanguageLink() {
   if (!languageLink) return;
@@ -52,24 +51,6 @@ if ("IntersectionObserver" in window) {
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
   sections.forEach((section) => sectionObserver.observe(section));
-}
-
-if (CSS.supports("animation-timeline: scroll()")) {
-  document.documentElement.classList.add("supports-scroll-timeline");
-}
-
-const hero = document.querySelector<HTMLElement>("#inicio");
-if (hero && !motionQuery.matches && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  let frame = 0;
-  hero.addEventListener("pointermove", (event) => {
-    if (frame) cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      const bounds = hero.getBoundingClientRect();
-      hero.style.setProperty("--mx", `${event.clientX - bounds.left}px`);
-      hero.style.setProperty("--my", `${event.clientY - bounds.top}px`);
-      frame = 0;
-    });
-  });
 }
 
 export {};

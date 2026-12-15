@@ -44,7 +44,7 @@ const stack = ["Next.js", "React", "TypeScript", "Expo / React Native", "Postgre
         <Image src={homeDesktop} alt={nomads.images.desktop} widths={[560, 840, 1120, 1440]}
           sizes="(min-width: 64rem) 46rem, 100vw" format="webp" quality={82} loading="lazy" decoding="async" />
       </div>
-      <div class="nomads-phone" data-reveal data-reveal-delay="1">
+      <div class="nomads-phone">
         <Image src={homeMobile} alt={nomads.images.mobile} widths={[180, 270, 360]}
           sizes="(min-width: 48rem) 12rem, 60vw" format="webp" quality={82} loading="lazy" decoding="async" />
       </div>
@@ -53,11 +53,11 @@ const stack = ["Next.js", "React", "TypeScript", "Expo / React Native", "Postgre
   </figure>
 
   <div class="nomads-pair">
-    <div class="card" data-reveal>
+    <div class="card">
       <h3>{nomads.problem.title}</h3>
       <p>{nomads.problem.body}</p>
     </div>
-    <div class="card" data-reveal>
+    <div class="card">
       <h3>{nomads.product.title}</h3>
       <ul class="nomads-list">
         {nomads.product.features.map((feature) => <li>{feature.replace("{languages}", String(nomadsFacts.languages))}</li>)}
@@ -66,7 +66,7 @@ const stack = ["Next.js", "React", "TypeScript", "Expo / React Native", "Postgre
   </div>
 
   <div class="nomads-block">
-    <div class="nomads-block__intro" data-reveal>
+    <div class="nomads-block__intro">
       <h3>{nomads.architecture.title}</h3>
       <p>{nomads.architecture.body} <ExternalLink href={links.nomadsArchitecture} locale={locale}>{nomads.architecture.readme}</ExternalLink>.</p>
     </div>
@@ -74,7 +74,7 @@ const stack = ["Next.js", "React", "TypeScript", "Expo / React Native", "Postgre
     <ArchitectureLayers locale={locale} />
 
     <div class="nomads-pair">
-      <div class="card" data-reveal>
+      <div class="card">
         <h4>{nomads.contracts.title}</h4>
         <p>{nomads.contracts.before}<code>packages/shared</code>{nomads.contracts.after} <ExternalLink href={links.nomadsContractsPr} locale={locale}>{nomads.contracts.link.replace("{pr}", String(nomadsFacts.contractsPr))}</ExternalLink>.
         </p>
@@ -82,7 +82,7 @@ const stack = ["Next.js", "React", "TypeScript", "Expo / React Native", "Postgre
     </div>
   </div>
 
-  <div class="nomads-block" data-reveal>
+  <div class="nomads-block">
     <h3>{nomads.quality.title}</h3>
     <div class="nomads-pair">
       <div class="card">
@@ -109,7 +109,7 @@ const stack = ["Next.js", "React", "TypeScript", "Expo / React Native", "Postgre
     </ul>
   </div>
 
-  <div class="nomads-callout" data-reveal>
+  <div class="nomads-callout">
     <h3>{nomads.team.title}</h3>
     <p>{nomads.team.body}</p>
     <a class="link" href="#ia">{nomads.team.link}</a>

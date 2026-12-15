@@ -91,6 +91,8 @@
   margin-bottom: var(--space-1);
 }
 
+.agent-flow__status { padding-inline: var(--space-1); }
+
 .agent-flow__title + p { color: var(--muted); }
 .agent-flow__loop-text { margin-top: var(--space-2); color: var(--signal-ink); font-size: 0.875rem; overflow-wrap: anywhere; }
 .agent-flow > li:has(.node--codex) .agent-flow__loop-text { color: var(--flow-ink); }
@@ -100,32 +102,30 @@
 
 .agent-flow > li:not(:last-child)::before,
 .agent-flow > li:not(:last-child)::after,
-.portfolio-run li:not(:last-child)::before,
-.portfolio-run li:not(:last-child)::after {
+.evidence-timeline li:not(:last-child)::before,
+.evidence-timeline li:not(:last-child)::after {
   position: absolute;
   inset-block: 0.875rem -0.875rem;
-  inset-inline-start: 0.55rem;
+  inset-inline-start: 0.625rem;
   width: 2px;
-  background: var(--border-strong);
+  background: var(--flow-track);
   content: "";
 }
 
 .agent-flow > li:not(:last-child)::after,
-.portfolio-run li:not(:last-child)::after {
+.evidence-timeline li:not(:last-child)::after {
   background: var(--signal-ink);
+  transform: scaleY(var(--progress, 1));
   transform-origin: top;
 }
 
 .agent-flow__node,
 .evidence-timeline__node {
+  position: relative;
   z-index: 1;
-  margin-top: 0.5rem;
+  margin-top: 0.4375rem;
   margin-inline-start: 0.25rem;
 }
-
-.agent-flow__node.node--claude { background: var(--signal); border-color: var(--signal-ink); }
-.agent-flow__node.node--codex { background: var(--flow); border-color: var(--flow-ink); }
-.agent-flow__node.node--ok { background: var(--ok); border-color: var(--ok); }
 
 .evidence-timeline {
   position: relative;
@@ -139,19 +139,18 @@
 }
 
 .evidence-timeline li:last-child { padding-bottom: 0; }
-.evidence-timeline__content { min-width: 0; align-self: start; }
+.evidence-timeline__content {
+  min-width: 0;
+  align-self: start;
+  border-inline-start: 2px solid transparent;
+  padding-inline-start: var(--space-2);
+}
 .evidence-timeline__content p { margin-top: var(--space-1); }
 .evidence-timeline__merged { color: var(--ok); font-weight: 700; }
 .portfolio-run { margin-top: var(--space-4); }
-.portfolio-run li:last-child .node { background: var(--ok); border-color: var(--ok); }
 
-.evidence-timeline--scroll::before {
-  position: absolute;
-  inset-block: 0.875rem 1rem;
-  inset-inline-start: 0.55rem;
-  width: 2px;
-  background: var(--border-strong);
-  content: "";
+.evidence-timeline > li[data-phase="running"] .evidence-timeline__content {
+  border-inline-start: 2px solid var(--signal-ink);
 }
 
 .ai-spec {
@@ -188,6 +187,9 @@
     pointer-events: none;
   }
 
+  .agent-flow:has(> li:nth-child(4)[data-phase="pending"])::before,
+  .agent-flow:has(> li:nth-child(5)[data-phase="pending"])::after { opacity: 0.35; }
+
   .agent-flow::before {
     grid-area: 3 / 3 / 4 / 4;
     color: var(--signal-ink);
@@ -206,55 +208,6 @@
   .ai-split:has(.agent-flow) .ai-split__aside { position: sticky; top: 6rem; }
   .ai-capabilities { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ai-block { margin-top: var(--space-9); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .js :is(#agent-flow, #portfolio-run) [data-step]::after {
-    transition: transform var(--dur-4) var(--ease-in-out);
-  }
-
-  .js :is(#agent-flow, #portfolio-run):not([data-state="done"]) [data-step]:not(.is-on)::after {
-    transform: scaleY(0);
-  }
-
-  .js :is(#agent-flow, #portfolio-run):not([data-state="done"]) [data-step]:not(.is-on) .node {
-    background: var(--surface);
-    border-color: var(--border-strong);
-  }
-
-  .js :is(#agent-flow, #portfolio-run)[data-state="playing"] .is-on .node {
-    animation: evidence-node-in var(--dur-2) var(--ease-pop);
-  }
-
-  .js #agent-flow::before, .js #agent-flow::after {
-    transition: clip-path var(--dur-4) var(--ease-in-out);
-  }
-
-  .js #agent-flow:not([data-state="done"])::before,
-  .js #agent-flow:not([data-state="done"])::after { clip-path: inset(0 0 100% 0); }
-
-  @supports (animation-timeline: view()) {
-    .evidence-timeline--scroll::before {
-      transform-origin: top;
-      animation: evidence-spine-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% exit 100%;
-    }
-  }
-
-  @keyframes evidence-node-in {
-    from { scale: 0.85; }
-    to { scale: 1; }
-  }
-
-  @keyframes evidence-spine-in {
-    from { transform: scaleY(0); }
-    to { transform: scaleY(1); }
-  }
-}
-
-@media (forced-colors: active) {
-  .agent-flow__node, .evidence-timeline__node { border-color: CanvasText; background: Canvas; }
 }
 
 @media (max-width: 47.99rem) {

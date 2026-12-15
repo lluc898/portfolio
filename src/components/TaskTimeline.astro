@@ -18,15 +18,15 @@ const formatTime = new Intl.DateTimeFormat(locale, {
 ---
 
 <div class="ai-block ai-split ai-split--task">
-  <div class="card ai-split__sticky" data-reveal>
+  <div class="card ai-split__sticky">
     <h3>{task.title}</h3>
     <p>{task.summary}</p>
     <p class="ai-label">{minutes} {task.stat.replace("{issue}", `#${first.number}`)}</p>
   </div>
-  <ol id="nomads-task" class="evidence-timeline evidence-timeline--scroll">
+  <ol id="nomads-task" class="evidence-timeline" data-scroll-flow>
     {nomadsTask.map((event) => (
-      <li data-reveal>
-        <span class:list={["node evidence-timeline__node", !("href" in event) && "node--gate"]} aria-hidden="true"></span>
+      <li>
+        <span class:list={["node flow-node evidence-timeline__node", !("href" in event) && "node--gate"]} aria-hidden="true"></span>
         <div class="evidence-timeline__content">
           <time class="ai-label" datetime={event.date}>{formatTime.format(new Date(event.date))}</time>
           {"href" in event ? (

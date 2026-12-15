@@ -520,7 +520,7 @@ La navegación móvil debe ser sencilla.
 
 ## 19. Animaciones
 
-Aplica el sistema de movimiento descrito en [DESIGN.md](./DESIGN.md). Las secuencias explican un flujo, se reproducen una vez al entrar en el viewport y ofrecen un control de repetición.
+Aplica el sistema de movimiento descrito en [DESIGN.md](./DESIGN.md). Las secuencias explican un flujo y sus pasos se actualizan en ambos sentidos según la posición del scroll.
 
 El contenido se muestra completo con `prefers-reduced-motion` y sin JavaScript. El hero, su retrato y el lead aparecen en el primer frame.
 

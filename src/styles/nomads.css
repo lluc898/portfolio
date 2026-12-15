@@ -70,7 +70,6 @@
   background: var(--surface);
 }
 
-.nomads-phone[data-reveal] { --reveal-y: 28px; }
 .nomads-stage img { display: block; width: 100%; height: auto; }
 
 .nomads-stage figcaption, .nomads-arch figcaption, .nomads-more {
@@ -88,12 +87,19 @@
 .nomads-list li + li { margin-top: var(--space-2); }
 
 .nomads-arch {
+  --flow-node-surface: var(--surface-2);
+  --arch-padding: clamp(1rem, 3vw, 2rem);
   border-radius: var(--radius-xl);
-  padding: clamp(1rem, 3vw, 2rem);
+  padding: var(--arch-padding);
+  padding-inline: calc(var(--arch-padding) + var(--space-1)) calc(var(--arch-padding) - var(--space-1));
   background: var(--surface-2);
 }
 
-.nomads-arch__layers { display: grid; gap: var(--space-6); }
+.nomads-arch__layers {
+  --layer-gap: var(--space-6);
+  display: grid;
+  gap: var(--layer-gap);
+}
 .nomads-arch__layer { position: relative; display: grid; gap: var(--space-2) var(--space-4); }
 
 .nomads-arch__label, .nomads-totals {
@@ -103,7 +109,35 @@
   font-weight: 500;
 }
 
-.nomads-arch__label { align-self: center; letter-spacing: 0.05em; text-transform: uppercase; }
+.nomads-arch__layer:not(:last-child)::before,
+.nomads-arch__layer:not(:last-child)::after {
+  position: absolute;
+  inset-block: 0.875rem calc(-0.875rem - var(--layer-gap));
+  inset-inline-start: -0.6875rem;
+  width: 2px;
+  background: var(--flow-track);
+  content: "";
+}
+
+.nomads-arch__layer:not(:last-child)::after {
+  background: var(--signal-ink);
+  transform: scaleY(var(--progress, 1));
+  transform-origin: top;
+}
+
+.nomads-arch__node {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0.5rem;
+  inset-inline-start: -1rem;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.nomads-arch__heading { display: grid; align-content: start; justify-items: start; padding-top: var(--space-1); }
+.nomads-arch__heading .flow-status { font-family: inherit; }
+.nomads-arch__label { letter-spacing: 0.05em; text-transform: uppercase; }
+
 .nomads-arch__nodes { display: grid; gap: var(--space-2); }
 .nomads-arch__nodes .card { min-width: 0; padding: var(--space-3); overflow-wrap: anywhere; }
 .nomads-arch__nodes code { font-family: var(--nomads-mono); font-size: 0.8125rem; }
@@ -138,24 +172,12 @@
   .nomads-stage__devices { width: min(100%, 55rem); margin-inline: auto; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-
-  .js .nomads-arch[data-state="playing"] .nomads-arch__layer.is-on .card { animation: nomads-layer-in var(--dur-3) var(--ease-out); }
-  .js .nomads-arch[data-state="playing"] .nomads-arch__layer:not(.is-on) .card { border-color: var(--border); }
-  .js .nomads-arch .nomads-arch__layer.is-on .card { border-color: var(--border-strong); }
-
-  @keyframes nomads-layer-in {
-    from { transform: translateY(8px); }
-    to { transform: translateY(0); }
-  }
-}
-
 @media (max-width: 47.99rem) {
   .nomads-intro, .nomads-pair, .nomads-block { gap: var(--space-2); }
   .nomads-stage + .nomads-pair, .nomads-block, .nomads-callout { margin-top: var(--space-4); }
-  .nomads-arch__layers { gap: var(--space-1); }
+  .nomads-arch__layers { --layer-gap: var(--space-1); }
   .nomads-arch__layer { grid-template-columns: 4.25rem minmax(0, 1fr); gap: var(--space-2); }
-  .nomads-arch__label { grid-column: 1; grid-row: 1; align-self: start; }
+  .nomads-arch__heading { grid-column: 1; grid-row: 1; }
   .nomads-arch__nodes { grid-column: 2; grid-row: 1; gap: var(--space-1); }
   .nomads-arch__nodes .card {
     display: grid;

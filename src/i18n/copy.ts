@@ -1,4 +1,5 @@
 const es = {
+  flowStatus: { pending: "Pendiente", running: "En curso", completed: "Completado" },
   contact: {
     label: "04 · Contacto",
     title: "¿Hablamos?",
@@ -202,7 +203,6 @@ const es = {
     more: "Más proyectos en GitHub",
   },
   opensInNewTab: "se abre en una pestaña nueva",
-  replay: "Repetir",
   ai: {
     label: "01 · IA y orquestación",
     title: "Equipos de agentes de IA, con ingeniería alrededor.",
@@ -234,7 +234,6 @@ const es = {
       qualityGate: "Puerta de calidad",
       rulesTitle: "Reglas del equipo",
       rules: ["Nunca secretos", "Nunca force push", "Fuentes citadas", "Solo se integra por PR"],
-      replay: "Repetir el flujo",
       steps: {
         queue: {
           title: "Cola",
@@ -406,6 +405,7 @@ type Copy = typeof es;
 type Locale = "es" | "en";
 
 const en = {
+  flowStatus: { pending: "Pending", running: "In progress", completed: "Completed" },
   contact: {
     label: "04 · Contact",
     title: "Let's talk.",
@@ -609,7 +609,6 @@ const en = {
     more: "More projects on GitHub",
   },
   opensInNewTab: "opens in a new tab",
-  replay: "Replay",
   ai: {
     label: "01 · AI & orchestration",
     title: "Teams of AI agents, wrapped in engineering.",
@@ -641,7 +640,6 @@ const en = {
       qualityGate: "Quality gate",
       rulesTitle: "Team rules",
       rules: ["Never secrets", "Never force-push", "Sources cited", "Changes land only via PR"],
-      replay: "Replay the flow",
       steps: {
         queue: {
           title: "Queue",
