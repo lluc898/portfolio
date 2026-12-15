@@ -37,7 +37,13 @@
 .career__responsibilities li p { margin-top: var(--space-1); color: var(--muted); }
 .experience-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .integration__header { display: grid; gap: var(--space-2); }
-.integration__steps { display: grid; gap: var(--space-2); }
+.integration__steps {
+  --flow-node-surface: var(--surface-2);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.integration__phase { display: flex; align-items: center; gap: var(--space-2); }
 
 .integration__steps li {
   position: relative;
@@ -57,7 +63,7 @@
   inset-inline-start: 50%;
   width: 2px;
   height: calc(var(--space-2) + 2px);
-  background: var(--border-strong);
+  background: var(--flow-track);
   content: "";
 }
 

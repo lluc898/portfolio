@@ -39,7 +39,7 @@ const layers = [
   <ol class="nomads-arch__layers" data-scroll-flow>
     {layers.map(({ key, nodes }) => (
       <li class="nomads-arch__layer">
-        <span class="node nomads-arch__node" aria-hidden="true"></span>
+        <span class="node flow-node nomads-arch__node" aria-hidden="true"></span>
         <div class="nomads-arch__heading">
           <p class="nomads-arch__label">{architecture.layers[key]}</p>
           <span class="flow-status" aria-hidden="true">

@@ -63,7 +63,10 @@ const technologyGroups = [
         <ol id="integration-steps" class="integration__steps" aria-label={integration.flowLabel} data-scroll-flow>
           {integration.flow.map(({ title, body }, index) => (
             <li>
-              <p class="experience-label">{phases[index]}</p>
+              <p class="experience-label integration__phase">
+                <span class="node flow-node" aria-hidden="true"></span>
+                {phases[index]}
+              </p>
               <h4>{title}</h4>
               <p>{body}</p>
             </li>

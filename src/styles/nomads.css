@@ -87,8 +87,11 @@
 .nomads-list li + li { margin-top: var(--space-2); }
 
 .nomads-arch {
+  --flow-node-surface: var(--surface-2);
+  --arch-padding: clamp(1rem, 3vw, 2rem);
   border-radius: var(--radius-xl);
-  padding: clamp(1rem, 3vw, 2rem);
+  padding: var(--arch-padding);
+  padding-inline: calc(var(--arch-padding) + var(--space-1)) calc(var(--arch-padding) - var(--space-1));
   background: var(--surface-2);
 }
 
@@ -110,9 +113,9 @@
 .nomads-arch__layer:not(:last-child)::after {
   position: absolute;
   inset-block: 0.875rem calc(-0.875rem - var(--layer-gap));
-  inset-inline-start: -0.5625rem;
+  inset-inline-start: -0.6875rem;
   width: 2px;
-  background: var(--border-strong);
+  background: var(--flow-track);
   content: "";
 }
 
@@ -125,24 +128,10 @@
 .nomads-arch__node {
   position: absolute;
   z-index: 1;
-  inset-block-start: 0.5625rem;
-  inset-inline-start: -0.8125rem;
-  width: 0.625rem;
-  height: 0.625rem;
-  background: var(--ok);
-  border-color: var(--ok);
-}
-
-.nomads-arch__layer[data-phase="pending"] > .node {
-  background: var(--surface-2);
-  border-color: var(--border-strong);
-}
-
-.nomads-arch__layer[data-phase="running"] > .node {
-  background: var(--signal);
-  border-color: var(--signal-ink);
-  outline: 1px solid var(--signal-ink);
-  outline-offset: 2px;
+  inset-block-start: 0.5rem;
+  inset-inline-start: -1rem;
+  width: 0.75rem;
+  height: 0.75rem;
 }
 
 .nomads-arch__heading { display: grid; align-content: start; justify-items: start; padding-top: var(--space-1); }

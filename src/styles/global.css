@@ -204,6 +204,43 @@ button {
 .node--active { border-color: var(--signal-ink); background: var(--signal); }
 .node--flow { border-color: var(--flow-ink); background: var(--flow); }
 
+.flow-node {
+  display: grid;
+  width: 0.875rem;
+  height: 0.875rem;
+  place-items: center;
+  border-color: var(--ok);
+  background: var(--ok);
+  color: var(--surface);
+}
+
+.flow-node::after {
+  width: 0.25rem;
+  height: 0.4375rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  content: "";
+  transform: translateY(-1px) rotate(45deg);
+}
+
+/* The diamond rotates its check into place. */
+.flow-node.node--gate::after { transform: none; }
+
+[data-scroll-flow] > li[data-phase="pending"] .flow-node {
+  border-color: var(--flow-track);
+  background: var(--flow-node-surface, var(--surface));
+}
+
+[data-scroll-flow] > li[data-phase="running"] .flow-node {
+  border-color: var(--signal-ink);
+  outline: 2px solid var(--signal-ink);
+  outline-offset: 2px;
+  background: var(--signal);
+}
+
+[data-scroll-flow] > li:is([data-phase="pending"], [data-phase="running"]) .flow-node::after { content: none; }
+
+
 .btn {
   display: inline-flex;
   min-height: 48px;
@@ -275,6 +312,17 @@ button {
   .card { border: 1px solid CanvasText; }
   .node--active,
   .node--flow { background: CanvasText; }
+
+  .flow-node {
+    forced-color-adjust: none;
+    --ok: CanvasText;
+    --surface: Canvas;
+    --flow-node-surface: Canvas;
+    --flow-track: CanvasText;
+    --signal: Highlight;
+    --signal-ink: Highlight;
+  }
+
 }
 
 /* Block 2: redesigned navigation and first-screen hero. */

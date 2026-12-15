@@ -108,21 +108,34 @@ test("tracks every agent step in both directions and fills the connector as you 
   }
 });
 
-test("uses the same scroll position for evidence timelines and the integration steps", async ({ page }) => {
+test("distinguishes all three states in the evidence timelines and integration", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
 
-  for (const id of ["portfolio-run", "nomads-task"]) {
+  for (const id of ["portfolio-run", "nomads-task", "integration-steps"]) {
     const steps = page.locator(`#${id} [data-scroll-flow] > li, #${id}[data-scroll-flow] > li`);
-    await scrollStepToReadingLine(steps.nth(1));
-    await expect(steps.first()).toHaveAttribute("data-phase", "completed");
-    await expect(steps.nth(1)).toHaveAttribute("aria-current", "step");
-    await expect(steps.nth(2)).toHaveAttribute("data-phase", "pending");
-  }
+    const step = steps.nth(1);
+    const marker = step.locator(".flow-node");
+    const markerShape = () => marker.evaluate((element) => ({
+      check: getComputedStyle(element, "::after").content !== "none",
+      outline: getComputedStyle(element).outlineStyle,
+    }));
 
-  const integration = page.locator("#integration-steps");
-  const secondStep = integration.locator(":scope > li").nth(1);
-  // Its midpoint also works when the three steps share a horizontal row.
-  await scrollStepToReadingLine(secondStep);
-  await expect(secondStep).toHaveAttribute("aria-current", "step");
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await expect(step).toHaveAttribute("data-phase", "pending");
+    await expect.poll(markerShape).toEqual({ check: false, outline: "none" });
+    const pendingBackground = await marker.evaluate((element) => getComputedStyle(element).backgroundColor);
+
+    // Its midpoint also works when the three integration steps share a horizontal row.
+    await scrollStepToReadingLine(step);
+    await expect(steps.first()).toHaveAttribute("data-phase", "completed");
+    await expect(step).toHaveAttribute("aria-current", "step");
+    await expect(steps.nth(2)).toHaveAttribute("data-phase", "pending");
+    await expect.poll(markerShape).toEqual({ check: false, outline: "solid" });
+
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+    await expect(step).toHaveAttribute("data-phase", "completed");
+    await expect.poll(markerShape).toEqual({ check: true, outline: "none" });
+    expect(await marker.evaluate((element) => getComputedStyle(element).backgroundColor)).not.toBe(pendingBackground);
+  }
 });

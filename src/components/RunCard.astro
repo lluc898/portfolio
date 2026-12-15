@@ -28,7 +28,7 @@ const formatTime = new Intl.DateTimeFormat(locale, {
     <ol class="evidence-timeline portfolio-run" data-scroll-flow>
       {portfolioRun.map((event) => (
         <li>
-          <span class="node evidence-timeline__node" aria-hidden="true"></span>
+          <span class="node flow-node evidence-timeline__node" aria-hidden="true"></span>
           <div class="evidence-timeline__content">
             <time class="ai-label" datetime={event.date}>{formatTime.format(new Date(event.date))}</time>
             {"href" in event ? (

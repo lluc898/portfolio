@@ -1,4 +1,15 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+async function expectCompletedMarkers(page: Page) {
+  const steps = page.locator("[data-scroll-flow] > li");
+  const markerCounts = await steps.evaluateAll((items) => items.map((item) =>
+    [...item.querySelectorAll(".flow-node")].filter((marker) =>
+      getComputedStyle(marker, "::after").content !== "none"
+      && getComputedStyle(marker).outlineStyle === "none").length,
+  ));
+  expect(markerCounts.length).toBeGreaterThan(0);
+  expect(markerCounts).toEqual(markerCounts.map(() => 1));
+}
 
 test("reduced motion leaves the hero visible and changes theme without a transition", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -30,6 +41,7 @@ test("keeps both languages and all flows static with reduced motion", async ({ p
       }))).toBe(true);
     await expect(page.locator("[data-scroll-flow]")).toHaveCount(5);
     await expect(page.locator("[data-scroll-flow] > li[data-phase]")).toHaveCount(0);
+    await expectCompletedMarkers(page);
     const completeLabel = route === "/" ? "Completado" : "Completed";
     await expect(page.locator("#agent-flow > li").first().getByText(completeLabel, { exact: true })).toBeVisible();
     await expect(page.locator("#nomads-arch").getByText(completeLabel, { exact: true }).filter({ visible: true })).toHaveCount(3);
@@ -75,6 +87,7 @@ test.describe("without JavaScript", () => {
     await expect(page.locator("#integration-steps")).toBeVisible();
     await expect(page.locator("[data-scroll-flow] > li[data-phase]")).toHaveCount(0);
     await expect(page.locator("#agent-flow").getByText("Completed", { exact: true }).filter({ visible: true })).toHaveCount(7);
+    await expectCompletedMarkers(page);
     await expect(page.locator("#ia .section-head")).toHaveCSS("opacity", "1");
   });
 });

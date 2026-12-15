@@ -26,7 +26,7 @@ const formatTime = new Intl.DateTimeFormat(locale, {
   <ol id="nomads-task" class="evidence-timeline" data-scroll-flow>
     {nomadsTask.map((event) => (
       <li>
-        <span class:list={["node evidence-timeline__node", !("href" in event) && "node--gate"]} aria-hidden="true"></span>
+        <span class:list={["node flow-node evidence-timeline__node", !("href" in event) && "node--gate"]} aria-hidden="true"></span>
         <div class="evidence-timeline__content">
           <time class="ai-label" datetime={event.date}>{formatTime.format(new Date(event.date))}</time>
           {"href" in event ? (
