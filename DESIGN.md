@@ -15,12 +15,11 @@ Los tokens viven en `src/styles/tokens.css`. El selector de tema añade `.dark` 
 | `--surface-2` | `#ece8e0` | `#211f1b` | Diagramas y fondos secundarios |
 | `--signal` | `#ff5b2e` | `#ff6b3d` | CTA prioritario y nodos activos |
 | `--on-signal` | `#15140f` | `#0f0f0d` | Texto encima de la señal |
-| `--flow` | `#0f8b8d` | `#2bb3b5` | Nodos de Codex |
 | `--focus` | `#b23a10` | `#ff8b66` | Anillo de foco |
 
 Inter Variable es la fuente principal y usa peso 800 y tracking `-0.045em` en los titulares. Los h4 usan peso 650, tracking `-0.01em` e interlineado 1.3. JetBrains Mono Variable distingue identificadores, horas, chips y etiquetas de los diagramas. Ambas familias se sirven localmente.
 
-La retícula de puntos del hero se dibuja en un pseudoelemento detrás del contenido. La cabecera utiliza el mismo fondo en todo el ancho. Las tarjetas usan un borde fino y radios del sistema. Los nodos y sus etiquetas distinguen los roles por forma, texto y color.
+La retícula de puntos del hero se dibuja en un pseudoelemento detrás del contenido. La cabecera utiliza el mismo fondo en todo el ancho. Las tarjetas usan un borde fino y radios del sistema. La leyenda del flujo de agentes identifica cada tipo con una forma neutra y su etiqueta (círculo para Claude, cuadrado para Codex y rombo para la puerta de calidad). Los nodos repiten esas formas y su color indica el estado.
 
 ## Página y responsive
 

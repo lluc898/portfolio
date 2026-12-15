@@ -158,8 +158,6 @@ button {
   line-height: 1.4;
 }
 
-.chip--claude { border-color: var(--signal-ink); background: var(--signal-soft); color: var(--signal-ink); }
-.chip--codex { border-color: var(--flow-ink); background: var(--flow-soft); color: var(--flow-ink); }
 .chip--ok { color: var(--ok); }
 .chip--rule { border-color: var(--border-strong); }
 
@@ -202,7 +200,6 @@ button {
 .node--codex { border-radius: 2px; }
 .node--gate { border-radius: 1px; transform: rotate(45deg) scale(0.82); }
 .node--active { border-color: var(--signal-ink); background: var(--signal); }
-.node--flow { border-color: var(--flow-ink); background: var(--flow); }
 
 .flow-node {
   display: grid;
@@ -310,8 +307,7 @@ button {
   .node,
   .chip,
   .card { border: 1px solid CanvasText; }
-  .node--active,
-  .node--flow { background: CanvasText; }
+  .node--active { background: CanvasText; }
 
   .flow-node {
     forced-color-adjust: none;
