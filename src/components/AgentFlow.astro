@@ -23,8 +23,8 @@ const nodes = [
     <h3 id="agent-flow-title">{flow.title}</h3>
     <p>{flow.body}</p>
     <ul class="ai-chips">
-      <li><span class="chip chip--claude"><span class="node node--active" aria-hidden="true"></span> Claude</span></li>
-      <li><span class="chip chip--codex"><span class="node node--codex node--flow" aria-hidden="true"></span> Codex</span></li>
+      <li><span class="chip"><span class="node node--claude" aria-hidden="true"></span> Claude</span></li>
+      <li><span class="chip"><span class="node node--codex" aria-hidden="true"></span> Codex</span></li>
       <li><span class="chip"><span class="node node--gate" aria-hidden="true"></span> {flow.qualityGate}</span></li>
     </ul>
     <p id="team-rules" class="ai-label">{flow.rulesTitle}</p>
@@ -42,7 +42,7 @@ const nodes = [
             <div class="agent-flow__content">
               <div class="agent-flow__title">
                 <h4>{step.title}</h4>
-                <span class={`chip chip--${shape}`} aria-hidden={shape === "ok" ? "true" : undefined}>{chip}</span>
+                <span class:list={["chip", shape === "ok" && "chip--ok"]} aria-hidden={shape === "ok" ? "true" : undefined}>{chip}</span>
                 <span class="agent-flow__status flow-status" aria-hidden="true">
                   {Object.entries(flowStatus).map(([phase, label]) => <span data-label={phase}>{label}</span>)}
                 </span>
