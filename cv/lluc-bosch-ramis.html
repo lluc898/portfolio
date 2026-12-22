@@ -7,387 +7,167 @@
     <style>
       @page {
         size: A4;
-        margin: 0;
-      }
-
-      :root {
-        color-scheme: light;
-        font-family: Arial, Helvetica, sans-serif;
-        --ink: #111318;
-        --muted: #5d616b;
-        --line: #d9dce3;
-        --accent: #315fef;
-      }
-
-      * {
-        box-sizing: border-box;
+        margin: 12mm 16mm;
       }
 
       body {
-        margin: 0;
-        background: #e7e9ee;
-        color: var(--ink);
-        font-size: 9.1pt;
-        line-height: 1.42;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        box-sizing: border-box;
+        max-width: 210mm;
+        margin: 0 auto;
+        padding: 13mm clamp(1rem, 5vw, 16mm);
+        color: #17212b;
+        background: #fff;
+        font: 11pt/1.28 Arial, Helvetica, sans-serif;
       }
 
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .page {
-        width: 210mm;
-        min-height: 297mm;
-        margin: 12mm auto;
-        padding: 10mm 16mm 8mm;
-        background: #ffffff;
-        box-shadow: 0 8mm 22mm rgba(22, 27, 42, 0.15);
-      }
-
-      .topline {
-        width: 18mm;
-        height: 1.2mm;
-        margin-bottom: 6mm;
-        background: var(--accent);
+      header,
+      section {
+        margin-bottom: 2.8mm;
       }
 
       header {
-        border-bottom: 0.35mm solid var(--ink);
-        padding-bottom: 4.5mm;
+        border-bottom: 1px solid #87939e;
+        padding-bottom: 2.5mm;
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      ul {
+        margin: 0;
       }
 
       h1 {
-        margin: 0;
-        font-size: 27pt;
-        letter-spacing: -1.2pt;
-        line-height: 0.95;
+        font-size: 24pt;
+        line-height: 1.12;
       }
 
       .role {
-        margin: 2.6mm 0 0;
-        color: var(--accent);
-        font-size: 11pt;
-        font-weight: 700;
-        letter-spacing: 0.3pt;
-      }
-
-      .contact {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1.5mm 4mm;
-        margin-top: 3.5mm;
-        color: var(--muted);
-        font-size: 8.1pt;
-      }
-
-      .contact a::after,
-      .contact span::after {
-        margin-left: 4mm;
-        color: var(--line);
-        content: "|";
-      }
-
-      .contact :last-child::after {
-        content: "";
-      }
-
-      main {
-        padding-top: 5.5mm;
-      }
-
-      section {
-        margin-bottom: 5.5mm;
+        margin-top: 1mm;
+        margin-bottom: 2mm;
+        font-size: 13pt;
+        font-weight: bold;
       }
 
       h2 {
-        margin: 0 0 3.4mm;
-        font-size: 8pt;
-        letter-spacing: 1.1pt;
-        text-transform: uppercase;
-      }
-
-      .summary {
-        margin: 0;
-        color: #333741;
-        font-size: 9.6pt;
-        line-height: 1.55;
-      }
-
-      .job {
-        border-top: 0.35mm solid var(--ink);
-        padding-top: 3.8mm;
-      }
-
-      .job-heading {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 5mm;
-      }
-
-      .job h3 {
-        margin: 0;
+        margin-bottom: 1mm;
+        color: #173a53;
         font-size: 12pt;
-        letter-spacing: -0.2pt;
+        break-after: avoid;
       }
 
-      .date {
-        flex: 0 0 auto;
-        color: var(--muted);
-        font-family: "Courier New", Courier, monospace;
-        font-size: 7.5pt;
+      h3 {
+        font-size: 11pt;
+        break-after: avoid;
       }
 
-      .company {
-        margin: 0.8mm 0 3mm;
-        color: var(--accent);
-        font-size: 8.3pt;
-        font-weight: 700;
-      }
-
-      .job ul {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 10mm;
-        row-gap: 0.4mm;
-      }
-
-      ul {
-        margin: 0;
-        padding-left: 4.5mm;
-      }
-
-      li {
-        margin-bottom: 1.9mm;
-        padding-left: 0.8mm;
-        color: #333741;
-      }
-
-      li::marker {
-        color: var(--accent);
-      }
-
-      .skills-grid {
-        display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        border-top: 0.3mm solid var(--line);
-      }
-
-      .skill-group {
-        grid-column: span 2;
-        margin: 0;
-        padding: 3mm 5mm 3mm 0;
-      }
-
-      .skill-group:nth-child(n + 4) {
-        grid-column: span 3;
-        border-top: 0.3mm solid var(--line);
-      }
-
-      .skill-group h3,
-      .education-item h3 {
-        margin: 0 0 0.8mm;
-        font-size: 8.5pt;
-      }
-
-      .skill-group p,
-      .education-item p,
-      .language-list p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 8.1pt;
-        line-height: 1.48;
-      }
-
-      .education-item {
-        margin: 0;
-        padding-right: 6mm;
-      }
-
-      .education-item .date {
-        display: block;
-        margin-top: 0.8mm;
-      }
-
-      .education-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 6mm;
-        border-top: 0.3mm solid var(--line);
-        padding-top: 3mm;
-      }
-
-      .bottom-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10mm;
-        margin-bottom: 5mm;
-        border-top: 0.3mm solid var(--line);
-        padding-top: 3.5mm;
-      }
-
-      .bottom-grid section {
-        margin: 0;
-      }
-
-      .language-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1.2mm 5mm;
-      }
-
-      .language-list strong {
-        color: var(--ink);
-      }
-
-      .profile-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1.6mm 5mm;
-        font-size: 8.1pt;
-      }
-
-      .profile-links a {
-        color: var(--accent);
+      a {
+        color: #174e74;
         overflow-wrap: anywhere;
       }
 
+      .dates {
+        margin-bottom: 1.5mm;
+      }
+
+      ul {
+        padding-left: 5mm;
+      }
+
+      li + li,
+      .education-item + .education-item {
+        margin-top: 1mm;
+      }
+
       footer {
-        display: flex;
-        justify-content: space-between;
-        gap: 5mm;
-        border-top: 0.3mm solid var(--line);
-        padding-top: 3mm;
-        color: var(--muted);
-        font-size: 7.2pt;
+        padding-top: 2mm;
+        border-top: 1px solid #87939e;
+        font-size: 10pt;
       }
 
       @media print {
         body {
-          background: #ffffff;
+          max-width: none;
+          padding: 0;
         }
 
-        .page {
-          margin: 0;
-          box-shadow: none;
+        li,
+        .education-item {
+          break-inside: avoid;
         }
       }
     </style>
   </head>
   <body>
-    <article class="page">
-      <div class="topline" aria-hidden="true"></div>
-      <header>
-        <h1>Lluc Bosch Ramis</h1>
-        <p class="role">Software Engineer</p>
-        <div class="contact" aria-label="Datos de contacto">
-          <span>España</span>
-          <a href="tel:+34697136238">697 136 238</a>
-          <a href="mailto:lluc.bosch@gmail.com">lluc.bosch@gmail.com</a>
-          <a href="https://llucbosch.com">llucbosch.com</a>
+    <header>
+      <h1>Lluc Bosch Ramis</h1>
+      <p class="role">Software Engineer</p>
+      <p>España</p>
+      <p><a href="tel:+34697136238">697 136 238</a>, <a href="mailto:lluc.bosch@gmail.com">lluc.bosch@gmail.com</a></p>
+      <p><a href="https://llucbosch.com">llucbosch.com</a>, <a href="https://www.linkedin.com/in/lluc-bosch-ramis-80959b213/">linkedin.com/in/lluc-bosch-ramis-80959b213</a>, <a href="https://github.com/lluc898">github.com/lluc898</a></p>
+    </header>
+
+    <main>
+      <section aria-labelledby="profile-heading">
+        <h2 id="profile-heading">Perfil profesional</h2>
+        <p>Software Engineer full-stack en Dingus desde julio de 2022. Desarrollo un motor de reservas, un producto de gestión de canales e integraciones con Booking y GIATA para el sector hotelero. Trabajo con Python, Django, Flask, React y JavaScript. Uso Claude CLI y agentes de IA para desarrollar software, con revisión de código y seguridad, pruebas unitarias y validación propia del resultado.</p>
+      </section>
+
+      <section aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experiencia profesional</h2>
+        <h3>Software Engineer en Dingus (Hitt Group)</h3>
+        <p class="dates">07/2022 – Actualidad</p>
+        <ul>
+          <li>Desarrollo y mantengo un motor de reservas para el sector hotelero.</li>
+          <li>Desarrollo y mantengo un producto para la gestión de canales, hoteles e integraciones.</li>
+          <li>Implementé la sincronización entre Booking y GIATA. El flujo consulta la API oficial de Booking, transforma los datos al formato de GIATA y los envía a ese proveedor.</li>
+          <li>Diagnostico problemas y añado funcionalidades en aplicaciones web existentes, trabajando sobre el backend, el frontend y la persistencia de datos.</li>
+          <li>Uso Claude CLI desde terminal y agentes de IA para desarrollar software en ciclos de revisión de código, revisión de seguridad y pruebas unitarias. Valido el código generado o modificado con IA.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Competencias técnicas</h2>
+        <p><strong>Backend</strong> — Python y Django en el motor de reservas, Flask en gestión de canales.</p>
+        <p><strong>Frontend</strong> — React en gestión de canales. JavaScript, HTML, Jinja, CSS y Sass en reservas.</p>
+        <p><strong>Bases de datos</strong> — MySQL en el motor de reservas, MongoDB en gestión de canales.</p>
+        <p><strong>Integraciones</strong> — APIs externas, mapeo, transformación y sincronización de datos.</p>
+        <p><strong>Infraestructura y herramientas</strong> — Apache en el motor de reservas, Git y Jira.</p>
+      </section>
+
+      <section aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Proyectos</h2>
+        <h3><a href="https://github.com/lluc898/nomads">ViajerosHub</a> (proyecto personal de viajes en grupo)</h3>
+        <p>Monorepo con Next.js para web y API y una app móvil con Expo/React Native.</p>
+        <p>Defino tareas y criterios de aceptación en GitHub y configuro los controles de revisión, QA e integración continua (CI) obligatoria. Los agentes implementan el código.</p>
+        <p>Al 11/12/2026, 59 PR integradas y 32 incidencias de auditoría cerradas cada una con su PR.</p>
+      </section>
+
+      <section aria-labelledby="education-heading">
+        <h2 id="education-heading">Formación</h2>
+        <div class="education-item">
+          <h3>Certificados de profesionalidad de nivel 3</h3>
+          <p>Kaicen, 2022 – 2023</p>
+          <p>Programación de sistemas informáticos (IFCT0609)</p>
+          <p>Desarrollo de aplicaciones con tecnologías web (IFCD0210)</p>
         </div>
-      </header>
-
-      <main>
-        <section aria-labelledby="profile-heading">
-          <h2 id="profile-heading">Perfil profesional</h2>
-          <p class="summary">
-            Software Engineer con experiencia profesional desde 2022 desarrollando y evolucionando aplicaciones web para el sector hotelero. Trabajo en backend, frontend, persistencia e integraciones externas, con especial atención al contexto del producto, la mantenibilidad y la verificación de cada cambio.
-          </p>
-        </section>
-
-        <section aria-labelledby="experience-heading">
-          <h2 id="experience-heading">Experiencia profesional</h2>
-          <article class="job">
-            <div class="job-heading">
-              <h3>Software Engineer</h3>
-              <span class="date">07/2022 — Actualidad</span>
-            </div>
-            <p class="company">Dingus · Hitt Group</p>
-            <ul>
-              <li>Desarrollo y mantenimiento de un motor de reservas con Django, Python, JavaScript, HTML/Jinja, Sass, CSS, MySQL y Apache.</li>
-              <li>Desarrollo y mantenimiento de un producto para la gestión de canales, hoteles e integraciones con React, Flask y MongoDB.</li>
-              <li>Implementación de integraciones entre proveedores externos mediante flujos de consulta, transformación y envío de datos.</li>
-              <li>Diagnóstico y evolución de aplicaciones existentes, trabajando sobre backend, frontend, bases de datos y comunicación entre sistemas.</li>
-              <li>Trabajo colaborativo con Git y Jira. Desarrollo asistido por IA con Claude CLI desde terminal mediante agentes, skills, ciclos de revisión, controles de seguridad y pruebas.</li>
-            </ul>
-          </article>
-        </section>
-
-        <section aria-labelledby="skills-heading">
-          <h2 id="skills-heading">Competencias</h2>
-          <div class="skills-grid">
-            <div class="skill-group">
-              <h3>Backend</h3>
-              <p>Python · Django · Flask</p>
-            </div>
-            <div class="skill-group">
-              <h3>Frontend</h3>
-              <p>JavaScript · React · HTML · Jinja · CSS · Sass</p>
-            </div>
-            <div class="skill-group">
-              <h3>Datos e infraestructura</h3>
-              <p>MySQL · MongoDB · Apache · Git</p>
-            </div>
-            <div class="skill-group">
-              <h3>Integraciones</h3>
-              <p>APIs externas · Data mapping · Transformers · Pull/Push</p>
-            </div>
-            <div class="skill-group">
-              <h3>Desarrollo asistido por IA</h3>
-              <p>Claude CLI · Terminal · Agentes · Skills · Loops de trabajo</p>
-            </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="education-heading">
-          <h2 id="education-heading">Formación</h2>
-          <div class="education-grid">
-            <div class="education-item">
-              <h3>Técnico Superior en Desarrollo de Aplicaciones Web</h3>
-              <p>EDIB</p>
-              <span class="date">2019 — 2021</span>
-            </div>
-            <div class="education-item">
-              <h3>Certificados profesionales nivel 3</h3>
-              <p>IFCT0609 · IFCD0210 · Kaicen</p>
-              <span class="date">2022 — 2023</span>
-            </div>
-            <div class="education-item">
-              <h3>Técnico en Sistemas Microinformáticos y Redes</h3>
-              <p>Santa Mónica</p>
-              <span class="date">2017 — 2019</span>
-            </div>
-          </div>
-        </section>
-
-        <div class="bottom-grid">
-          <section aria-labelledby="languages-heading">
-            <h2 id="languages-heading">Idiomas</h2>
-            <div class="language-list">
-              <p><strong>Castellano</strong> · Nativo</p>
-              <p><strong>Catalán</strong> · Nativo</p>
-              <p><strong>Inglés</strong> · Intermedio</p>
-            </div>
-          </section>
-
-          <section aria-labelledby="links-heading">
-            <h2 id="links-heading">Perfiles</h2>
-            <div class="profile-links">
-              <a href="https://www.linkedin.com/in/lluc-bosch-ramis-80959b213/">LinkedIn</a>
-              <a href="https://github.com/lluc898">github.com/lluc898</a>
-            </div>
-          </section>
+        <div class="education-item">
+          <h3>Técnico Superior en Desarrollo de Aplicaciones Web</h3>
+          <p>EDIB, 2019 – 2021</p>
         </div>
-      </main>
+        <div class="education-item">
+          <h3>Técnico en Sistemas Microinformáticos y Redes</h3>
+          <p>Santa Mónica, 2017 – 2019</p>
+        </div>
+      </section>
 
-      <footer>
-        <span>CV actualizado · Agosto 2026</span>
-        <span>Portfolio y proyectos: llucbosch.com</span>
-      </footer>
-    </article>
+      <section aria-labelledby="languages-heading">
+        <h2 id="languages-heading">Idiomas</h2>
+        <p>Castellano nativo, catalán nativo e inglés intermedio.</p>
+      </section>
+    </main>
+
+    <footer>CV actualizado en diciembre de 2026</footer>
   </body>
 </html>
