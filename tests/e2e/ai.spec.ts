@@ -77,15 +77,6 @@ test("tracks every agent step in both directions and fills the connector as you 
     expect(firstFill).toBeGreaterThan(0);
     expect(firstFill).toBeLessThan(1);
 
-    const firstStepHeight = await steps.first().evaluate((element) => element.getBoundingClientRect().height);
-    await scrollToFlowStep(steps.first(), 12);
-    await expect.poll(async () => {
-      const progressDelta = (await connectorFill()) - firstFill;
-      return 12 / (progressDelta * firstStepHeight);
-    }).toBeCloseTo(1.78, 1);
-    await scrollToFlowStep(steps.first());
-    await expect.poll(connectorFill).toBeCloseTo(firstFill);
-
     for (const index of [1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1, 0]) {
       await scrollToFlowStep(steps.nth(index));
       await expect(flow.locator('[data-phase="completed"]')).toHaveCount(index);
@@ -104,6 +95,89 @@ test("tracks every agent step in both directions and fills the connector as you 
     expect(await flow.evaluate((element) => element.getBoundingClientRect().height)).toBe(flowHeight);
     await expect(page.getByRole("button", { name: /repetir|replay/i })).toHaveCount(0);
   }
+});
+
+for (const route of ["/", "/en"]) {
+  test(`doubles the visible scroll distance of all five flows on ${route}`, async ({ page }, testInfo) => {
+    const viewport = testInfo.project.name === "mobile"
+      ? { width: 390, height: 844 }
+      : { width: 1440, height: 900 };
+    await page.setViewportSize(viewport);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    const flows = page.locator("[data-scroll-flow]");
+    await expect(flows).toHaveCount(5);
+    await expect(flows.locator(":scope > li")).toHaveCount(24);
+    await expect(flows.locator(':scope > li[data-phase="pending"]')).toHaveCount(24);
+
+    for (const flow of await flows.all()) {
+      const result = await flow.evaluate(async (list) => {
+        const steps = [...list.querySelectorAll(":scope > li")];
+        const first = steps[0];
+        const last = steps[steps.length - 1];
+        const track = list.closest("[data-scroll-track]")!.getBoundingClientRect();
+        const bounds = list.getBoundingClientRect();
+        const firstBounds = first.getBoundingClientRect();
+        const horizontal = firstBounds.top === last.getBoundingClientRect().top;
+        const firstOffset = horizontal ? 0 : firstBounds.top - bounds.top + Math.min(14, firstBounds.height / 2);
+        // Production at 1d834a9 stretched the first-to-last span by 1.78 around its center.
+        const productionDistance = (bounds.height - firstOffset) * 1.78;
+
+        const scroll = async (top: number) => {
+          window.scrollTo({ top, behavior: "instant" });
+          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        };
+        const boundary = async (reached: () => boolean, low: number, high: number) => {
+          while (low < high) {
+            const middle = Math.floor((low + high) / 2);
+            await scroll(middle);
+            if (reached()) high = middle;
+            else low = middle + 1;
+          }
+          await scroll(low);
+          return scrollY;
+        };
+
+        const header = document.querySelector(".site-header")!;
+        const low = Math.max(0, Math.floor(track.top + scrollY - innerHeight));
+        const high = Math.ceil(track.bottom + scrollY);
+        const start = await boundary(() => first.getAttribute("data-phase") !== "pending", low, high);
+        const started = first.getAttribute("aria-current") === "step";
+        const marker = first.querySelector(".flow-node")!.getBoundingClientRect();
+        const firstVisible = marker.top >= header.getBoundingClientRect().bottom && marker.bottom <= innerHeight;
+        const end = await boundary(() => last.getAttribute("data-phase") === "completed", start, high);
+        const lastBounds = last.getBoundingClientRect();
+        const lastVisible = lastBounds.top >= header.getBoundingClientRect().bottom && lastBounds.bottom <= innerHeight;
+        const completed = steps.every((step) => step.getAttribute("data-phase") === "completed");
+        await scroll(start - 2);
+        const reset = steps.every((step) => step.getAttribute("data-phase") === "pending");
+
+        return { productionDistance, distance: end - start, started, firstVisible, lastVisible, completed, reset };
+      });
+
+      expect(result.distance / result.productionDistance).toBeGreaterThanOrEqual(2);
+      expect(result).toMatchObject({ started: true, firstVisible: true, lastVisible: true, completed: true, reset: true });
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(viewport.width);
+  });
+}
+
+test("keeps focused evidence links visible while the timeline moves", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const flow = page.locator("#portfolio-run [data-scroll-flow]");
+  await expect(flow.locator(':scope > li[data-phase="pending"]')).toHaveCount(5);
+
+  const link = flow.getByRole("link").last();
+  await link.focus();
+  await expect(link).toBeFocused();
+  await expect.poll(() => link.evaluate((element) => {
+    const { top, bottom } = element.getBoundingClientRect();
+    const header = document.querySelector(".site-header")!;
+    return top >= header.getBoundingClientRect().bottom && bottom <= innerHeight;
+  })).toBe(true);
 });
 
 test("distinguishes all three states in the evidence timelines and integration", async ({ page }) => {

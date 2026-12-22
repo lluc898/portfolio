@@ -36,29 +36,31 @@ const layers = [
 ---
 
 <figure id="nomads-arch" class="nomads-arch">
-  <ol class="nomads-arch__layers" data-scroll-flow>
-    {layers.map(({ key, nodes }) => (
-      <li class="nomads-arch__layer">
-        <span class="node flow-node nomads-arch__node" aria-hidden="true"></span>
-        <div class="nomads-arch__heading">
-          <p class="nomads-arch__label">{architecture.layers[key]}</p>
-          <span class="flow-status" aria-hidden="true">
-            {Object.entries(flowStatus).map(([phase, label]) => <span data-label={phase}>{label}</span>)}
-          </span>
-        </div>
-        <ul class="nomads-arch__nodes">
-          {nodes.map(({ key: node, path, uses }) => (
-            <li class="card">
-              <strong><code>{path}</code></strong>
-              <p>{architecture.nodes[node]}</p>
-              {uses.length > 0 && <p class="nomads-arch__uses">{architecture.uses}{" "}<span aria-hidden="true">→</span>{" "}
-                {uses.map((dependency, index) => <Fragment>{index > 0 && ", "}<code>{dependency}</code></Fragment>)}
-              </p>}
-            </li>
-          ))}
-        </ul>
-      </li>
-    ))}
-  </ol>
+  <div data-scroll-track>
+    <ol class="nomads-arch__layers" data-scroll-flow>
+      {layers.map(({ key, nodes }) => (
+        <li class="nomads-arch__layer">
+          <span class="node flow-node nomads-arch__node" aria-hidden="true"></span>
+          <div class="nomads-arch__heading">
+            <p class="nomads-arch__label">{architecture.layers[key]}</p>
+            <span class="flow-status" aria-hidden="true">
+              {Object.entries(flowStatus).map(([phase, label]) => <span data-label={phase}>{label}</span>)}
+            </span>
+          </div>
+          <ul class="nomads-arch__nodes">
+            {nodes.map(({ key: node, path, uses }) => (
+              <li class="card">
+                <strong><code>{path}</code></strong>
+                <p>{architecture.nodes[node]}</p>
+                {uses.length > 0 && <p class="nomads-arch__uses">{architecture.uses}{" "}<span aria-hidden="true">→</span>{" "}
+                  {uses.map((dependency, index) => <Fragment>{index > 0 && ", "}<code>{dependency}</code></Fragment>)}
+                </p>}
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </div>
   <figcaption><ExternalLink href={evidence.links.nomadsArchitecture} locale={locale}>{architecture.caption}</ExternalLink></figcaption>
 </figure>

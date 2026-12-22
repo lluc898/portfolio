@@ -25,18 +25,20 @@ const formatTime = new Intl.DateTimeFormat(locale, {
   </div>
   <figure id="portfolio-run" class="card ai-panel">
     <figcaption class="ai-label">{ai.meta.runTitle}</figcaption>
-    <ol class="evidence-timeline portfolio-run" data-scroll-flow>
-      {portfolioRun.map((event) => (
-        <li>
-          <span class="node flow-node evidence-timeline__node" aria-hidden="true"></span>
-          <div class="evidence-timeline__content">
-            <time class="ai-label" datetime={event.date}>{formatTime.format(new Date(event.date))}</time>
-            {"href" in event ? (
-              <p><ExternalLink href={event.href} locale={locale}>{event.kind} #{event.number}</ExternalLink> · {ai.meta.steps[event.key]}</p>
-            ) : <p class="evidence-timeline__merged">{ai.meta.steps[event.key]}</p>}
-          </div>
-        </li>
-      ))}
-    </ol>
+    <div data-scroll-track>
+      <ol class="evidence-timeline portfolio-run" data-scroll-flow>
+        {portfolioRun.map((event) => (
+          <li>
+            <span class="node flow-node evidence-timeline__node" aria-hidden="true"></span>
+            <div class="evidence-timeline__content">
+              <time class="ai-label" datetime={event.date}>{formatTime.format(new Date(event.date))}</time>
+              {"href" in event ? (
+                <p><ExternalLink href={event.href} locale={locale}>{event.kind} #{event.number}</ExternalLink> · {ai.meta.steps[event.key]}</p>
+              ) : <p class="evidence-timeline__merged">{ai.meta.steps[event.key]}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
   </figure>
 </div>
