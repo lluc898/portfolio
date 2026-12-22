@@ -42,6 +42,9 @@ test("keeps both languages and all flows static with reduced motion", async ({ p
       }))).toBe(true);
     await expect(page.locator("[data-scroll-flow]")).toHaveCount(5);
     await expect(page.locator("[data-scroll-flow] > li[data-phase]")).toHaveCount(0);
+    await expect.poll(() => page.locator("[data-scroll-track]").evaluateAll((tracks) =>
+      tracks.every((track) => getComputedStyle(track).paddingBlockEnd === "0px")
+    )).toBe(true);
     await expectCompletedMarkers(page);
     const completeLabel = route === "/" ? "Completado" : "Completed";
     await expect(page.locator("#agent-flow > li").first().getByText(completeLabel, { exact: true })).toBeVisible();
@@ -71,6 +74,7 @@ test("restores the static diagram when the system preference changes", async ({ 
   await expect(flow.locator('[data-phase="pending"]')).toHaveCount(7);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(flow.locator("[data-phase]")).toHaveCount(0);
+  await expect(flow).toHaveCSS("translate", "none");
   await expect(flow.getByText("Completado", { exact: true }).filter({ visible: true })).toHaveCount(7);
   await expectCompletedMarkers(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });

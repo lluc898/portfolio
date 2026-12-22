@@ -23,19 +23,21 @@ const formatTime = new Intl.DateTimeFormat(locale, {
     <p>{task.summary}</p>
     <p class="ai-label">{minutes} {task.stat.replace("{issue}", `#${first.number}`)}</p>
   </div>
-  <ol id="nomads-task" class="evidence-timeline" data-scroll-flow>
-    {nomadsTask.map((event) => (
-      <li>
-        <span class:list={["node flow-node evidence-timeline__node", !("href" in event) && "node--gate"]} aria-hidden="true"></span>
-        <div class="evidence-timeline__content">
-          <time class="ai-label" datetime={event.date}>{formatTime.format(new Date(event.date))}</time>
-          {"href" in event ? (
-            <p><ExternalLink class="link" href={event.href} locale={locale}>{event.kind} #{event.number}</ExternalLink> · {task.steps[event.key]}</p>
-          ) : (
-            <p><strong class="evidence-timeline__merged">CI ✓ · Merge</strong> · {task.steps[event.key].replace("{pr}", `#${event.number}`)}</p>
-          )}
-        </div>
-      </li>
-    ))}
-  </ol>
+  <div data-scroll-track>
+    <ol id="nomads-task" class="evidence-timeline" data-scroll-flow>
+      {nomadsTask.map((event) => (
+        <li>
+          <span class:list={["node flow-node evidence-timeline__node", !("href" in event) && "node--gate"]} aria-hidden="true"></span>
+          <div class="evidence-timeline__content">
+            <time class="ai-label" datetime={event.date}>{formatTime.format(new Date(event.date))}</time>
+            {"href" in event ? (
+              <p><ExternalLink class="link" href={event.href} locale={locale}>{event.kind} #{event.number}</ExternalLink> · {task.steps[event.key]}</p>
+            ) : (
+              <p><strong class="evidence-timeline__merged">CI ✓ · Merge</strong> · {task.steps[event.key].replace("{pr}", `#${event.number}`)}</p>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
 </div>
