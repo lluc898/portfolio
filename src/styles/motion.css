@@ -18,9 +18,22 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  .flow-node,
+  .flow-node::after {
+    transition-property: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .flow-node {
+    transition: background-color var(--dur-1) ease-out, border-color var(--dur-1) ease-out;
+  }
+
+  .flow-node::after {
+    transition: opacity var(--dur-1) ease-out;
+  }
+
   [data-reveal].is-entering:not(:focus-within) {
     animation: section-in var(--dur-3) var(--ease-out);
   }

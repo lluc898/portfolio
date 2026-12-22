@@ -5,6 +5,7 @@ async function expectCompletedMarkers(page: Page) {
   const markerCounts = await steps.evaluateAll((items) => items.map((item) =>
     [...item.querySelectorAll(".flow-node")].filter((marker) =>
       getComputedStyle(marker, "::after").content !== "none"
+      && getComputedStyle(marker, "::after").opacity === "1"
       && getComputedStyle(marker).outlineStyle === "none").length,
   ));
   expect(markerCounts.length).toBeGreaterThan(0);
@@ -71,6 +72,7 @@ test("restores the static diagram when the system preference changes", async ({ 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(flow.locator("[data-phase]")).toHaveCount(0);
   await expect(flow.getByText("Completado", { exact: true }).filter({ visible: true })).toHaveCount(7);
+  await expectCompletedMarkers(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(flow.locator('[data-phase="pending"]')).toHaveCount(7);
 });

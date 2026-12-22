@@ -7,12 +7,16 @@ const flows = [...document.querySelectorAll<HTMLOListElement>("[data-scroll-flow
 }));
 
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const scrollDistanceMultiplier = 1.78;
 let frame = 0;
 
 function readProgress({ list, steps }: (typeof flows)[number], readingLine: number) {
   const { top, bottom } = list.getBoundingClientRect();
-  if (readingLine < top) return steps.map(() => -1);
-  if (readingLine >= bottom) return steps.map(() => 1);
+  const center = (top + bottom) / 2;
+  // Stretch the scroll range around the list's center using its existing layout.
+  const progressLine = center + (readingLine - center) / scrollDistanceMultiplier;
+  if (progressLine < top) return steps.map(() => -1);
+  if (progressLine >= bottom) return steps.map(() => 1);
 
   const bounds = steps.map(({ element }) => element.getBoundingClientRect());
   // A horizontal row shares the available scroll distance among its steps.
@@ -24,14 +28,14 @@ function readProgress({ list, steps }: (typeof flows)[number], readingLine: numb
   return starts.map((start, index) => {
     const end = starts[index + 1] ?? bottom;
     // Negative values mark pending steps. Zero is the start of the active step.
-    if (readingLine < start) return -1;
-    return Math.min(1, (readingLine - start) / (end - start));
+    if (progressLine < start) return -1;
+    return Math.min(1, (progressLine - start) / (end - start));
   });
 }
 
 function update() {
   frame = 0;
-  const readingLine = window.innerHeight * 0.58;
+  const readingLine = window.innerHeight * 0.6;
   const progressByFlow = flows.map((flow) => readProgress(flow, readingLine));
 
   // Measure every list before writing any state or connector transforms.
