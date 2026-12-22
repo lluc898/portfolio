@@ -1,4 +1,5 @@
-import { expect, test, type Locator } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { scrollToFlowStep } from "./scroll-flow";
 
 test("explains Lluc's role and shows the seven steps in order", async ({ page }) => {
   await page.goto("/");
@@ -52,13 +53,6 @@ test("links to both examples and the audit in ES and EN", async ({ page }) => {
   }
 });
 
-async function scrollStepToReadingLine(step: Locator, offset = 0) {
-  await step.evaluate((element, distance) => {
-    const { top, height } = element.getBoundingClientRect();
-    window.scrollBy({ top: top + height / 2 - window.innerHeight * 0.58 + distance, behavior: "instant" });
-  }, offset);
-}
-
 test("tracks every agent step in both directions and fills the connector as you scroll", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   for (const { route, pending, running, completed } of [
@@ -75,7 +69,7 @@ test("tracks every agent step in both directions and fills the connector as you 
     await expect(steps.last().getByRole("heading")).toBeVisible();
     const flowHeight = await flow.evaluate((element) => element.getBoundingClientRect().height);
 
-    await scrollStepToReadingLine(steps.first());
+    await scrollToFlowStep(steps.first());
     await expect(steps.first().getByText(running, { exact: true })).toBeVisible();
     const connectorFill = () => steps.first().evaluate((element) =>
       new DOMMatrixReadOnly(getComputedStyle(element, "::after").transform).d);
@@ -83,13 +77,17 @@ test("tracks every agent step in both directions and fills the connector as you 
     expect(firstFill).toBeGreaterThan(0);
     expect(firstFill).toBeLessThan(1);
 
-    await scrollStepToReadingLine(steps.first(), 12);
-    await expect.poll(connectorFill).toBeGreaterThan(firstFill);
-    await scrollStepToReadingLine(steps.first());
+    const firstStepHeight = await steps.first().evaluate((element) => element.getBoundingClientRect().height);
+    await scrollToFlowStep(steps.first(), 12);
+    await expect.poll(async () => {
+      const progressDelta = (await connectorFill()) - firstFill;
+      return 12 / (progressDelta * firstStepHeight);
+    }).toBeCloseTo(1.78, 1);
+    await scrollToFlowStep(steps.first());
     await expect.poll(connectorFill).toBeCloseTo(firstFill);
 
     for (const index of [1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1, 0]) {
-      await scrollStepToReadingLine(steps.nth(index));
+      await scrollToFlowStep(steps.nth(index));
       await expect(flow.locator('[data-phase="completed"]')).toHaveCount(index);
       await expect(steps.nth(index)).toHaveAttribute("aria-current", "step");
       await expect(flow.locator('[data-phase="pending"]')).toHaveCount(6 - index);
@@ -116,26 +114,29 @@ test("distinguishes all three states in the evidence timelines and integration",
     const steps = page.locator(`#${id} [data-scroll-flow] > li, #${id}[data-scroll-flow] > li`);
     const step = steps.nth(1);
     const marker = step.locator(".flow-node");
-    const markerShape = () => marker.evaluate((element) => ({
-      check: getComputedStyle(element, "::after").content !== "none",
-      outline: getComputedStyle(element).outlineStyle,
-    }));
+    const markerShape = () => marker.evaluate((element) => {
+      const check = getComputedStyle(element, "::after");
+      return {
+        checkOpacity: check.content === "none" ? "0" : check.opacity,
+        outline: getComputedStyle(element).outlineStyle,
+      };
+    });
 
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await expect(step).toHaveAttribute("data-phase", "pending");
-    await expect.poll(markerShape).toEqual({ check: false, outline: "none" });
+    await expect.poll(markerShape).toEqual({ checkOpacity: "0", outline: "none" });
     const pendingBackground = await marker.evaluate((element) => getComputedStyle(element).backgroundColor);
 
     // Its midpoint also works when the three integration steps share a horizontal row.
-    await scrollStepToReadingLine(step);
+    await scrollToFlowStep(step);
     await expect(steps.first()).toHaveAttribute("data-phase", "completed");
     await expect(step).toHaveAttribute("aria-current", "step");
     await expect(steps.nth(2)).toHaveAttribute("data-phase", "pending");
-    await expect.poll(markerShape).toEqual({ check: false, outline: "solid" });
+    await expect.poll(markerShape).toEqual({ checkOpacity: "0", outline: "solid" });
 
     await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
     await expect(step).toHaveAttribute("data-phase", "completed");
-    await expect.poll(markerShape).toEqual({ check: true, outline: "none" });
+    await expect.poll(markerShape).toEqual({ checkOpacity: "1", outline: "none" });
     expect(await marker.evaluate((element) => getComputedStyle(element).backgroundColor)).not.toBe(pendingBackground);
   }
 });

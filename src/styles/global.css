@@ -235,7 +235,7 @@ button {
   background: var(--signal);
 }
 
-[data-scroll-flow] > li:is([data-phase="pending"], [data-phase="running"]) .flow-node::after { content: none; }
+[data-scroll-flow] > li:is([data-phase="pending"], [data-phase="running"]) .flow-node::after { opacity: 0; }
 
 
 .btn {

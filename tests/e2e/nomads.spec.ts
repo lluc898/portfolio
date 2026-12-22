@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { scrollToFlowStep } from "./scroll-flow";
 
 const locales = [
   { path: "/", title: "ViajerosHub · proyecto personal", notice: /Entorno de pruebas compartido/, more: /Más proyectos en GitHub/, repoRelation: "ViajerosHub (repositorio público «nomads» en GitHub)" },
@@ -43,25 +44,20 @@ test("follows the architecture layers in scroll order", async ({ page }) => {
   await expect(layers.first().getByText("Pendiente", { exact: true })).toBeVisible();
   expect(await firstConnector()).toBe(0);
 
-  const scrollToLayer = (index: number) => layers.nth(index).evaluate((element) => {
-    const { top, height } = element.getBoundingClientRect();
-    window.scrollBy({ top: top + height / 2 - window.innerHeight * 0.58, behavior: "instant" });
-  });
-
-  await scrollToLayer(0);
+  await scrollToFlowStep(layers.first());
   await expect(layers.first()).toHaveAttribute("aria-current", "step");
   const partialFill = await firstConnector();
   expect(partialFill).toBeGreaterThan(0);
   expect(partialFill).toBeLessThan(1);
 
-  await scrollToLayer(1);
+  await scrollToFlowStep(layers.nth(1));
   await expect(layers.nth(1)).toHaveAttribute("aria-current", "step");
   await expect(layers.nth(1).getByText("En curso", { exact: true })).toBeVisible();
   await expect(layers.nth(1).locator(".flow-status")).toHaveAttribute("aria-hidden", "true");
   await expect(layers.first().getByText("Completado", { exact: true })).toBeVisible();
   expect(await firstConnector()).toBe(1);
 
-  await scrollToLayer(0);
+  await scrollToFlowStep(layers.first());
   await expect(layers.first()).toHaveAttribute("aria-current", "step");
   await expect.poll(firstConnector).toBeCloseTo(partialFill);
   await expect(pending).toHaveCount(2);
