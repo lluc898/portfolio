@@ -17,13 +17,26 @@ const flows = [...document.querySelectorAll<HTMLElement>("[data-scroll-track]")]
 });
 
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const touchInput = window.matchMedia("(pointer: coarse)");
 const header = document.querySelector<HTMLElement>(".site-header");
 const scrollDistanceMultiplier = 3.6;
+const mobileToolbarAllowance = 120;
+let viewportWidth = 0;
+let viewportHeight = 0;
 let frame = 0;
 let needsMeasurement = true;
 
 function measure() {
-  const viewport = window.innerHeight;
+  const { innerWidth, innerHeight } = window;
+  // Keep the track geometry stable as mobile browser controls expand or collapse.
+  if (
+    !touchInput.matches || innerWidth !== viewportWidth
+    || Math.abs(innerHeight - viewportHeight) > mobileToolbarAllowance
+  ) {
+    viewportWidth = innerWidth;
+    viewportHeight = innerHeight;
+  }
+  const viewport = viewportHeight;
   const headerHeight = header?.getBoundingClientRect().height ?? 0;
   const visibleHeight = Math.max(0, viewport - headerHeight);
 
