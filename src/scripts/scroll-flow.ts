@@ -162,6 +162,23 @@ function scheduleMeasurement() {
 // gliding stage keeps moving during that scroll, so the element can end up off screen.
 // Once the scroll settles, move the page the least needed to show the element.
 let focusCheck = 0;
+// Keys that scroll the page on their own; Tab and Shift+Tab move focus instead.
+const scrollKeys = new Set([
+  "Home", "End", "PageUp", "PageDown", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " ",
+]);
+
+function cancelFocusCheck() {
+  cancelAnimationFrame(focusCheck);
+  focusCheck = 0;
+}
+
+const userScrollEvents = ["wheel", "touchstart", "pointerdown"] as const;
+
+// Any scroll the visitor starts wins over a pending focus adjustment.
+function cancelOnScrollKey(event: KeyboardEvent) {
+  if (scrollKeys.has(event.key)) cancelFocusCheck();
+}
+
 function keepFocusInView(event: FocusEvent) {
   const target = event.target as HTMLElement;
   const flow = flows.find(({ stage }) => stage.contains(target));
@@ -215,7 +232,9 @@ function syncMotion() {
     window.removeEventListener("resize", scheduleMeasurement);
     window.removeEventListener("pageshow", scheduleMeasurement);
     document.removeEventListener("focusin", keepFocusInView);
-    cancelAnimationFrame(focusCheck);
+    window.removeEventListener("keydown", cancelOnScrollKey, true);
+    for (const type of userScrollEvents) window.removeEventListener(type, cancelFocusCheck, true);
+    cancelFocusCheck();
     resizeObserver?.disconnect();
     cancelAnimationFrame(frame);
     frame = 0;
@@ -235,6 +254,10 @@ function syncMotion() {
     window.addEventListener("resize", scheduleMeasurement);
     window.addEventListener("pageshow", scheduleMeasurement);
     document.addEventListener("focusin", keepFocusInView);
+    window.addEventListener("keydown", cancelOnScrollKey, true);
+    for (const type of userScrollEvents) {
+      window.addEventListener(type, cancelFocusCheck, { capture: true, passive: true });
+    }
     resizeObserver?.observe(document.body);
     if (header) resizeObserver?.observe(header);
     for (const { stage } of flows) resizeObserver?.observe(stage);
