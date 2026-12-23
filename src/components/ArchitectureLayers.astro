@@ -35,8 +35,8 @@ const layers = [
 ] as const;
 ---
 
-<figure id="nomads-arch" class="nomads-arch">
-  <div data-scroll-track>
+<div data-scroll-track>
+  <figure id="nomads-arch" class="nomads-arch">
     <ol class="nomads-arch__layers" data-scroll-flow>
       {layers.map(({ key, nodes }) => (
         <li class="nomads-arch__layer">
@@ -61,6 +61,6 @@ const layers = [
         </li>
       ))}
     </ol>
-  </div>
-  <figcaption><ExternalLink href={evidence.links.nomadsArchitecture} locale={locale}>{architecture.caption}</ExternalLink></figcaption>
-</figure>
+    <figcaption><ExternalLink href={evidence.links.nomadsArchitecture} locale={locale}>{architecture.caption}</ExternalLink></figcaption>
+  </figure>
+</div>

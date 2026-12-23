@@ -195,8 +195,10 @@ button {
 [data-scroll-track] { display: flow-root; min-width: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-scroll-track] { padding-block-end: var(--flow-extra, 0px); }
-  [data-scroll-track] > [data-scroll-flow] { translate: var(--flow-offset, none); }
+  /* The reserve sits below the whole block, which stays pinned while it is consumed.
+     It is content, not padding: a sticky box never moves into its container's padding. */
+  [data-scroll-track]::after { display: block; height: var(--flow-extra, 0px); content: ""; }
+  [data-scroll-track] > :first-child { position: sticky; }
 }
 
 .flow-status {
