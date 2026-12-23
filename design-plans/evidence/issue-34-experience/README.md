@@ -33,3 +33,17 @@ Corrección de revisión (`ccd9d25`): las animaciones ligadas al scroll pasan a 
 | CLS ES / EN (máx.) | 0.013 / 0.002 | 0.013 / 0.002 |
 
 Ambas medianas quedan dentro del presupuesto de `DESIGN.md` (2214 ms ES, 2208 ms EN).
+
+Segunda corrección de revisión (`2d3ef9f`): `.nomads-browser` usa `overflow: clip` en lugar de `hidden` (que lo convertía en contenedor de scroll y fijaba el progreso de `stage-settle` en ~0.97) y `phone-depth` usa `animation-range: cover`, porque la forma larga `entry 0% exit 100%` se compilaba como `entry exit 0%`. Lighthouse aislado (servidor local sin compresión, Chrome nuevo por ejecución, bloqueo exclusivo de `portfolio-check`), tres ejecuciones alternas por build:
+
+| | Antes (`acbf93c`) | Después (`2d3ef9f`) |
+| --- | --- | --- |
+| Rendimiento ES / EN | 97–98 / 97 | 97–98 / 97–98 |
+| Accesibilidad, buenas prácticas y SEO | 100 | 100 |
+| LCP ES / EN (mediana) | 2103 / 2112 ms | 2106 / 2102 ms |
+| LCP ES / EN (rango) | 2102–2107 / 2104–2254 ms | 2102–2107 / 2102–2105 ms |
+| CLS ES / EN (máx.) | 0.013 / 0.002 | 0.013 / 0.008 |
+
+Ampliado a 28 ejecuciones por build y página (112 en total, mismo protocolo): mediana de LCP 2103 / 2104 ms antes y 2104 / 2104 ms después (ES / EN), rendimiento 97–98 y CLS ≤ 0.016 en todas. Las medianas quedan dentro del presupuesto de `DESIGN.md` (2214 ms ES, 2208 ms EN).
+
+Variación de LCP: 3 de las 112 muestras (2 antes, 1 después) dan 2254–2256 ms, por encima del objetivo de `DESIGN.md` y por debajo del umbral de 2500 ms de `check:lighthouse`. En las tres el elemento LCP es el mismo (`p.hero-redesign__lead`, texto), el FCP simulado no cambia (1954–1956 ms) y el LCP observado tampoco (176–187 ms); la diferencia es exactamente 150 ms, el `rttMs` de la simulación Lantern. Es un salto de red más en el grafo simulado según el orden en que la traza real registra fuentes, scripts y tareas alrededor del primer pintado (todo cae a ~180 ms en local), no un cambio del código: aparece en ambos builds. `check:lighthouse` hace una sola ejecución por página, así que en CI puede salir alguna muestra de ~2255 ms aunque la mediana se mantenga en ~2104 ms.
