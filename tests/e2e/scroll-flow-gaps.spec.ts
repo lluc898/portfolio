@@ -155,10 +155,12 @@ for (const route of ["/", "/en"]) {
 
       const expected = await page.evaluate((k) =>
         k === "Home" ? 0 : document.documentElement.scrollHeight - innerHeight, key);
-      await expect.poll(() => page.evaluate(() => Math.round(scrollY)), { timeout: 5_000 }).toBe(expected);
+      // ±1 px absorbs fractional page heights; a focus pull-back would move hundreds of px.
+      const offset = async () => Math.abs(await page.evaluate(() => Math.round(scrollY)) - expected);
+      await expect.poll(offset, { timeout: 5_000 }).toBeLessThanOrEqual(1);
       // Long enough for any pending adjustment to have run (it waits for the scroll to settle).
       await page.waitForTimeout(2_000);
-      expect(await page.evaluate(() => Math.round(scrollY))).toBe(expected);
+      expect(await offset()).toBeLessThanOrEqual(1);
     });
   }
 }
