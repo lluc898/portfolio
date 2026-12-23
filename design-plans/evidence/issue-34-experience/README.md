@@ -23,3 +23,13 @@ Lighthouse (`npm run check:lighthouse`, servidor local sin compresión, dos ejec
 | CLS ES / EN | 0.013 / 0.000 | 0.000 / 0.002 |
 | HTML `/` (CSS inline) | 104 245 B (52 047 B) · 25 424 B gzip | 113 209 B (59 765 B) · 27 550 B gzip |
 | JS de la página | 5874 B · 2308 B gzip | 8016 B · 2924 B gzip |
+
+Corrección de revisión (`ccd9d25`): las animaciones ligadas al scroll pasan a longhands porque la minificación las fusionaba en un shorthand `animation: … view()` que los navegadores descartan. Lighthouse aislado, tres ejecuciones alternas por build:
+
+| | Antes (`a2fe7d3`) | Después (`ccd9d25`) |
+| --- | --- | --- |
+| Rendimiento ES / EN | 97–98 / 97–98 | 97–98 / 97–98 |
+| LCP ES / EN (mediana) | 2104 / 2103 ms | 2104 / 2103 ms |
+| CLS ES / EN (máx.) | 0.013 / 0.002 | 0.013 / 0.002 |
+
+Ambas medianas quedan dentro del presupuesto de `DESIGN.md` (2214 ms ES, 2208 ms EN).
