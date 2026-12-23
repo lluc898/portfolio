@@ -9,6 +9,7 @@ import SiteFooter from "./SiteFooter.astro";
 import { Image } from "astro:assets";
 import profilePortrait from "../assets/profile/lluc-bosch-ramis.webp";
 import { copy } from "../i18n/copy";
+import "../styles/hero.css";
 
 interface Props {
   locale?: "es" | "en";
@@ -17,6 +18,13 @@ interface Props {
 const { locale = "es" } = Astro.props;
 const isEnglish = locale === "en";
 const hero = copy[locale].hero;
+// The last line keeps its full stop as a separate, decorative signal dot.
+const titleLines = hero.title.map((line, index) => (index === hero.title.length - 1 ? line.replace(/\.$/, "") : line).split(" "));
+// Decorative connectors drawn behind the portrait (viewBox units, right-anchored).
+const traces = [
+  { d: "M1440 96 H1262 Q1240 96 1240 118 V176", end: [1240, 176] },
+  { d: "M1440 690 H1318 Q1296 690 1296 668 V600", end: [1296, 600] },
+];
 
 ---
 
@@ -24,20 +32,39 @@ const hero = copy[locale].hero;
   <Header locale={locale} />
 
   <main id="contenido">
-    <section id="inicio" class="hero-redesign" aria-labelledby="hero-title">
+    <section id="inicio" class="hero-redesign" aria-labelledby="hero-title" data-signal-field>
+      <div class="hero-field" aria-hidden="true">
+        <span class="hero-field__grid"></span>
+        <span class="hero-field__grid hero-field__grid--lit"></span>
+        <svg class="hero-field__traces" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMin slice" focusable="false">
+          {traces.map((trace, index) => (
+            <g style={`--trace: ${index}`}>
+              <path class="hero-field__trace" d={trace.d} pathLength="1"></path>
+              <path class="hero-field__trace hero-field__trace--signal" d={trace.d} pathLength="1"></path>
+              <circle class="hero-field__terminal" cx={trace.end[0]} cy={trace.end[1]} r="4.5"></circle>
+            </g>
+          ))}
+        </svg>
+      </div>
       <div class="hero-redesign__inner shell">
         <div class="hero-redesign__eyebrow"><span aria-hidden="true"></span>{hero.eyebrow}</div>
         <h1 id="hero-title" class="hero-redesign__title">
-          <span class="hero-redesign__title-line">{hero.title[0]}</span>
-          <span class="hero-redesign__title-line">{hero.title[1].slice(0, -1)}<span class="hero-redesign__title-dot" aria-hidden="true">.</span></span>
+          {titleLines.map((words, line) => (
+            <span class="hero-redesign__title-line">
+              {words.map((word, index) => (
+                <>{index > 0 && " "}<span class="hero-word" style={`--word: ${line * 2 + index}`}>{word}</span></>
+              ))}
+              {line === titleLines.length - 1 && <span class="hero-redesign__title-dot" aria-hidden="true">.</span>}
+            </span>
+          ))}
         </h1>
         <p class="hero-redesign__lead">{hero.lead}</p>
         <div class="hero-redesign__actions">
-          <a class="btn btn--signal" href="#ia">
+          <a class="btn btn--signal" href="#ia" data-magnetic>
             {hero.ctaPrimary}
             <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4"></path></svg>
           </a>
-          <a class="btn btn--primary" href="/cv-lluc-bosch-ramis.pdf" download>
+          <a class="btn btn--primary" href="/cv-lluc-bosch-ramis.pdf" download data-magnetic>
             {hero.ctaCv}
             <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5v9m-3.5-3 3.5 3.5L12.5 8.5M3 15.5h12"></path></svg>
           </a>
@@ -48,18 +75,20 @@ const hero = copy[locale].hero;
           <a href="https://www.linkedin.com/in/lluc-bosch-ramis-80959b213/" target="_blank" rel="noopener noreferrer">LinkedIn ↗<span class="sr-only">{isEnglish ? " (opens in a new tab)" : " (se abre en una pestaña nueva)"}</span></a>
           <a href="https://github.com/lluc898" target="_blank" rel="noopener noreferrer">GitHub ↗<span class="sr-only">{isEnglish ? " (opens in a new tab)" : " (se abre en una pestaña nueva)"}</span></a>
         </div>
-        <figure class="hero-redesign__portrait">
-          <Image
-            src={profilePortrait}
-            alt={hero.portraitAlt}
-            widths={[160, 288, 432, 576]}
-            sizes="(min-width: 64rem) 18rem, 72px"
-            format="webp"
-            quality={82}
-            loading="eager"
-            fetchpriority="high"
-            class="hero-redesign__portrait-img"
-          />
+        <figure class="hero-redesign__portrait" data-tilt>
+          <div class="hero-redesign__portrait-frame">
+            <Image
+              src={profilePortrait}
+              alt={hero.portraitAlt}
+              widths={[160, 288, 432, 576]}
+              sizes="(min-width: 64rem) 19rem, 80px"
+              format="webp"
+              quality={82}
+              loading="eager"
+              fetchpriority="high"
+              class="hero-redesign__portrait-img"
+            />
+          </div>
           <span class="hero-redesign__portrait-node" aria-hidden="true"></span>
           <figcaption>{hero.roleLine}</figcaption>
         </figure>

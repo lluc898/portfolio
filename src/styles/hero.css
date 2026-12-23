@@ -1,0 +1,417 @@
+/*
+ * Hero: "live signal" composition.
+ * Content is legible from the first frame; every motion below only moves
+ * decorative layers or uses transforms, and is gated by prefers-reduced-motion.
+ */
+
+.hero-redesign {
+  --mx: 3.5rem;
+  --my: 7rem;
+  --lit-radius: 10rem;
+  position: relative;
+  isolation: isolate;
+  padding-bottom: var(--space-6);
+}
+
+/* Interactive dot field: a neutral grid plus a signal-coloured copy lit around the pointer. */
+.hero-field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-field__grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1.2px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 76%);
+}
+
+.hero-field__grid--lit {
+  background-image: radial-gradient(circle, var(--grid-lit) 1.3px, transparent 1.6px);
+  mask-image: radial-gradient(circle var(--lit-radius, 15rem) at var(--mx) var(--my), #000, transparent);
+  opacity: 0.45;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+
+[data-signal-field][data-lit] .hero-field__grid--lit { opacity: 1; }
+
+.hero-field__traces {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-field__trace {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.hero-field__trace--signal {
+  stroke: var(--signal);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  opacity: 0.7;
+}
+
+.hero-field__terminal {
+  fill: var(--signal);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+
+.hero-redesign__inner {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  padding-block: var(--space-6) var(--space-3);
+}
+
+.hero-redesign__inner,
+.hero-proof {
+  width: min(100% - 2 * var(--gutter), 76rem);
+}
+
+.hero-redesign__eyebrow {
+  grid-column: 2 / -1;
+  grid-row: 1;
+  display: flex;
+  min-height: 80px;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-family: "JetBrains Mono Variable", ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-redesign__eyebrow > span {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.hero-redesign__title {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: 0;
+  color: var(--ink);
+  font-family: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(2.75rem, 1.2rem + 7.4vw, 8.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.hero-redesign__title-line { display: block; white-space: nowrap; }
+.hero-word { display: inline-block; }
+.hero-redesign__title-dot { display: inline-block; color: var(--signal-ink); }
+
+.hero-redesign__lead {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  max-width: 54ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+  font-weight: 450;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.hero-redesign__actions {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.hero-redesign__actions .btn { width: 100%; }
+.hero-redesign__actions svg { width: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; transition: transform var(--dur-2) var(--ease-out); }
+
+.hero-redesign__experience {
+  grid-column: 1 / -1;
+  grid-row: 5;
+  display: inline-flex;
+  min-height: 32px;
+  width: fit-content;
+  align-items: center;
+  font-weight: 600;
+}
+
+.hero-redesign__links {
+  grid-column: 1 / -1;
+  grid-row: 6;
+  display: flex;
+  min-height: 44px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-4);
+}
+
+.hero-redesign__links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--ink);
+  font-size: 0.875rem;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.2em;
+}
+
+.hero-redesign__links a:hover { text-decoration-color: var(--signal-ink); }
+
+/* Portrait: a framed card that tilts towards the pointer on desktop. */
+.hero-redesign__portrait {
+  --tilt-x: 0;
+  --tilt-y: 0;
+  position: relative;
+  grid-column: 1 / 2;
+  grid-row: 1;
+  width: 80px;
+  height: 80px;
+  align-self: center;
+  margin: 0;
+  transform: perspective(900px) rotateX(calc(var(--tilt-y) * -5deg)) rotateY(calc(var(--tilt-x) * 6deg));
+  transform-style: preserve-3d;
+  transition: transform 600ms var(--ease-out);
+}
+
+.hero-redesign__portrait-frame {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: #fff;
+}
+
+.hero-redesign__portrait-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  transform: translate3d(calc(var(--tilt-x) * -6px), calc(var(--tilt-y) * -6px), 0) scale(1.04);
+  transition: transform 600ms var(--ease-out);
+}
+
+.hero-redesign__portrait figcaption { display: none; }
+
+.hero-redesign__portrait-node {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+/* Proof band: four evidence points on one connector, like the agent flow below. */
+.hero-proof-band { position: relative; }
+
+.hero-proof {
+  position: relative;
+  display: grid;
+  gap: var(--space-3) var(--space-4);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: 0;
+}
+
+.hero-proof > div {
+  position: relative;
+  min-width: 0;
+  padding-block: var(--space-4) var(--space-2);
+}
+
+.hero-proof > div::before,
+.hero-proof > div::after {
+  position: absolute;
+  top: 0;
+  content: "";
+}
+
+/* Each point owns a segment of the connector and a node at its start. */
+.hero-proof > div::before {
+  right: calc(-1 * var(--space-4));
+  left: 0;
+  height: 1px;
+  background: var(--border-strong);
+  transform-origin: left;
+}
+
+.hero-proof > div::after {
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--signal-ink);
+  border-radius: 50%;
+  background: var(--signal);
+  translate: 0 -4px;
+}
+
+.hero-proof > div:nth-child(2n)::before { right: 0; }
+
+.hero-proof__role { display: none; }
+.hero-proof dt { color: var(--muted); font-family: "JetBrains Mono Variable", ui-monospace, monospace; font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.hero-proof dd { margin: var(--space-2) 0 0; color: var(--ink); font-size: 0.875rem; font-weight: 600; }
+.hero-proof small { display: block; margin-top: 2px; color: var(--muted); font-size: 0.75rem; line-height: 1.5; }
+
+@media (min-width: 48rem) {
+  .hero-redesign__actions { display: flex; align-items: center; }
+  .hero-redesign__actions .btn { width: auto; }
+  .hero-proof { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hero-proof > div:nth-child(2n)::before { right: calc(-1 * var(--space-4)); }
+  .hero-proof > div:last-child::before { right: 0; }
+  .hero-proof__role { display: inline; }
+}
+
+@media (min-width: 64rem) {
+  .hero-redesign { --mx: 82%; --my: 45%; --lit-radius: 19rem; padding-bottom: var(--space-6); }
+  .hero-field__traces { display: block; }
+
+  .hero-redesign__inner {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-5);
+    padding-top: var(--space-8);
+  }
+
+  .hero-redesign__eyebrow { grid-column: 1 / 9; grid-row: 1; min-height: auto; }
+  .hero-redesign__title { grid-column: 1 / 10; grid-row: 2; }
+  /* Asymmetric, editorial offset for the surname. */
+  .hero-redesign__title-line + .hero-redesign__title-line { padding-left: 0.62em; }
+  .hero-redesign__lead { grid-column: 1 / 9; grid-row: 3; }
+  .hero-redesign__actions { grid-column: 1 / 9; grid-row: 4; }
+  .hero-redesign__experience { grid-column: 1 / 9; grid-row: 5; }
+  .hero-redesign__links { grid-column: 1 / 9; grid-row: 6; }
+
+  .hero-redesign__portrait {
+    grid-column: 9 / 13;
+    grid-row: 1 / 7;
+    width: min(100%, 19rem);
+    height: auto;
+    aspect-ratio: 4 / 5;
+    justify-self: end;
+  }
+
+  .hero-redesign__portrait-frame { border-radius: var(--radius-xl); }
+
+  .hero-redesign__portrait figcaption {
+    position: absolute;
+    right: var(--space-3);
+    bottom: var(--space-3);
+    left: var(--space-3);
+    display: block;
+    border: 1px solid rgb(21 20 15 / 12%);
+    border-radius: var(--radius-s);
+    padding: 8px;
+    background: rgb(255 255 255 / 92%);
+    color: #15140f;
+    font-family: "JetBrains Mono Variable", ui-monospace, monospace;
+    font-size: 0.6875rem;
+    text-align: center;
+    transform: translateZ(28px);
+  }
+
+  .hero-redesign__portrait-node { top: var(--space-4); right: var(--space-4); width: 12px; height: 12px; border: 1px solid var(--signal-ink); transform: translateZ(40px); }
+  .hero-proof > div { padding-block: var(--space-5) var(--space-3); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Kinetic name: words rise into place; they stay opaque so the LCP paints on the first frame. */
+  .hero-word {
+    animation: hero-word-rise 900ms var(--ease-out-expo) both;
+    animation-delay: calc(60ms + var(--word) * 70ms);
+  }
+
+  .hero-redesign__title-dot { animation: hero-dot-drop 700ms var(--ease-spring) 420ms both; }
+
+  .hero-redesign__eyebrow > span { animation: signal-ping 1.4s var(--ease-out) 900ms 2; }
+
+  .hero-field__grid { animation: field-open 1.4s var(--ease-out-expo) both; }
+
+  .hero-field__trace--signal {
+    animation: trace-draw 1.6s var(--ease-out-expo) both;
+    animation-delay: calc(500ms + var(--trace) * 180ms);
+  }
+
+  .hero-field__terminal {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: terminal-on 500ms var(--ease-spring) both;
+    animation-delay: calc(1500ms + var(--trace) * 180ms);
+  }
+
+  /* The connector of the proof band fills point by point. */
+  .hero-proof > div::before {
+    animation: connector-fill 700ms var(--ease-out) both;
+    animation-delay: calc(700ms + var(--point, 0) * 140ms);
+  }
+
+  .hero-proof > div::after {
+    animation: node-on 420ms var(--ease-spring) both;
+    animation-delay: calc(760ms + var(--point, 0) * 140ms);
+  }
+
+  .hero-proof > div:nth-child(2) { --point: 1; }
+  .hero-proof > div:nth-child(3) { --point: 2; }
+  .hero-proof > div:nth-child(4) { --point: 3; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hero-redesign__actions .btn--signal:is(:hover, :focus-visible) svg { transform: translateX(4px); }
+    .hero-redesign__actions [download]:is(:hover, :focus-visible) svg { transform: translateY(3px); }
+  }
+
+  /* Depth on the way out: background, text and portrait leave at different speeds. */
+  @supports (animation-timeline: scroll()) {
+    .hero-field {
+      animation-name: depth-slow;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    .hero-redesign__portrait {
+      animation-name: depth-fast;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+
+  @keyframes hero-word-rise { from { transform: translateY(0.32em); } }
+  @keyframes hero-dot-drop { from { transform: translateY(-0.6em) scale(0.2); } }
+  @keyframes signal-ping { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--signal) 22%, transparent); } }
+  @keyframes field-open { from { opacity: 0; transform: scale(1.04); } }
+  @keyframes trace-draw { from { stroke-dashoffset: 1; } }
+  @keyframes terminal-on { from { transform: scale(0); } }
+  @keyframes connector-fill { from { transform: scaleX(0); } }
+  @keyframes node-on { from { transform: scale(0); } }
+  @keyframes depth-slow { to { translate: 0 18vh; } }
+  @keyframes depth-fast { to { translate: 0 -7vh; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-redesign__portrait,
+  .hero-redesign__portrait-img { transform: none; transition: none; }
+}
+
+@media (forced-colors: active) {
+  .hero-field { display: none; }
+  .hero-proof > div::before { background: CanvasText; }
+}

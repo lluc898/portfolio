@@ -45,7 +45,9 @@
 
 .nomads-browser {
   width: 100%;
-  overflow: hidden;
+  /* clip, not hidden: a hidden box is a scroll container, and the view() timeline of the
+     screenshot inside would track this static box instead of the page scroll. */
+  overflow: clip;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-l);
   background: var(--surface);

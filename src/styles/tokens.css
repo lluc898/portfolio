@@ -16,6 +16,8 @@
   --focus: #b23a10;
   --header: rgb(246 244 239 / 86%);
   --grid-dot: rgb(21 20 15 / 10%);
+  --grid-lit: rgb(232 74 30 / 55%);
+  --spotlight: rgb(255 91 46 / 7%);
   --shadow-hover: 0 1px 2px rgb(21 20 15 / 6%), 0 12px 28px -14px rgb(21 20 15 / 22%);
 
   --space-1: 0.25rem;
@@ -54,6 +56,8 @@
   --focus: #ff8b66;
   --header: rgb(15 15 13 / 86%);
   --grid-dot: rgb(243 241 234 / 9%);
+  --grid-lit: rgb(255 107 61 / 60%);
+  --spotlight: rgb(255 107 61 / 9%);
   --shadow-hover: 0 0 0 1px var(--border-strong);
 }
 

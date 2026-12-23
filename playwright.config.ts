@@ -1,4 +1,24 @@
-import { defineConfig, devices } from "@playwright/test";
+import { defineConfig, devices, type Project } from "@playwright/test";
+
+// Scroll-driven motion is checked in every engine that ships it. Firefox still keeps it behind a pref.
+// Opt-in (PLAYWRIGHT_ALL_ENGINES=1, set in CI) because WebKit needs system libraries most dev machines lack.
+const scrollTimelineEngines: Project[] = process.env.PLAYWRIGHT_ALL_ENGINES
+  ? [
+      {
+        name: "firefox",
+        testMatch: /scroll-timeline\.spec\.ts/,
+        use: {
+          ...devices["Desktop Firefox"],
+          launchOptions: { firefoxUserPrefs: { "layout.css.scroll-driven-animations.enabled": true } },
+        },
+      },
+      {
+        name: "webkit",
+        testMatch: /scroll-timeline\.spec\.ts/,
+        use: { ...devices["Desktop Safari"] },
+      },
+    ]
+  : [];
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -21,6 +41,7 @@ export default defineConfig({
       name: "mobile",
       use: { ...devices["Pixel 7"] },
     },
+    ...scrollTimelineEngines,
   ],
   webServer: {
     command: "node scripts/serve-dist.mjs",
