@@ -19,7 +19,12 @@ const flows = [...document.querySelectorAll<HTMLElement>("[data-scroll-track]")]
     start: 0,
     distance: 0,
     extra: 0,
-    pin: 0,
+    listTop: 0,
+    // Sticky offsets: a stage that fits keeps pinHigh; a taller one glides down to pinLow.
+    pinHigh: 0,
+    pinLow: 0,
+    pin: Number.NaN,
+    readingLine: 0,
   };
 });
 
@@ -66,15 +71,25 @@ function measure() {
     // Both offsets are relative to the stage, so a pinned stage does not change them.
     const listTop = top - stageBounds.top;
     const listBottom = listTop + height;
-    // Pin below the header. A stage taller than the view keeps its whole list in view
-    // or, if that is not possible either, keeps its bottom edge on the viewport bottom.
-    flow.pin = headerHeight + Math.min(
-      stageGap,
-      Math.max(visibleHeight - stageBounds.height, visibleHeight - listBottom - stageGap),
+    // A stage that fits pins below the header. A taller one always covers the visible area
+    // while pinned: it glides from its top edge under the header to its bottom edge on the
+    // viewport bottom, following the active step, unless its whole list already fits.
+    const fits = stageBounds.height <= visibleHeight;
+    flow.pinHigh = headerHeight + (fits ? Math.min(stageGap, visibleHeight - stageBounds.height) : 0);
+    flow.pinLow = fits || listBottom + stageGap <= visibleHeight
+      ? flow.pinHigh
+      : headerHeight + visibleHeight - stageBounds.height;
+    flow.listTop = listTop;
+    // A gliding stage holds the active point on this line, low enough that the node of
+    // even the tallest step stays below the header until the next step takes over.
+    const tallestStep = Math.max(...flow.starts.map((start, index) => (flow.starts[index + 1] ?? height) - start));
+    flow.readingLine = Math.min(
+      viewport - stageGap,
+      headerHeight + Math.max(visibleHeight / 2, tallestStep + stageGap),
     );
     // The first step starts before the stage pins, while the page still moves it.
     const entryLine = Math.max(
-      flow.pin + listTop + first,
+      flow.pinHigh + listTop + first,
       Math.min(viewport * 0.6 + (distance - span) / 2, viewport - Math.min(48, visibleHeight / 4)),
     );
     const visibleBottom = headerHeight + Math.min(bounds[last].height + 16, visibleHeight);
@@ -86,9 +101,9 @@ function measure() {
     flow.extra = Math.max(0, distance - (entryLine + span - visibleBottom));
   }
 
-  for (const { track, stage, extra, pin } of flows) {
-    track.style.setProperty("--flow-extra", `${extra}px`);
-    stage.style.setProperty("--flow-pin", `${pin}px`);
+  for (const flow of flows) {
+    flow.track.style.setProperty("--flow-extra", `${flow.extra}px`);
+    flow.pin = Number.NaN;
   }
   needsMeasurement = false;
 }
@@ -100,9 +115,15 @@ function update() {
 
   // Read every track before updating step states and connector transforms.
   flows.forEach((flow, flowIndex) => {
-    const { steps, starts, height } = flow;
+    const { stage, steps, starts, height, listTop, pinHigh, pinLow, readingLine } = flow;
     const traveled = distances[flowIndex];
     const point = starts[0] + traveled / scrollDistanceMultiplier;
+    // Keep the active point on the reading line while the band allows it.
+    const pin = Math.round(Math.min(pinHigh, Math.max(pinLow, readingLine - listTop - point)));
+    if (pin !== flow.pin) {
+      flow.pin = pin;
+      stage.style.top = `${pin}px`;
+    }
     steps.forEach((step, index) => {
       const start = starts[index];
       const end = starts[index + 1] ?? height;
@@ -141,7 +162,8 @@ function syncMotion() {
     frame = 0;
     for (const flow of flows) {
       flow.track.style.removeProperty("--flow-extra");
-      flow.stage.style.removeProperty("--flow-pin");
+      flow.stage.style.removeProperty("top");
+      flow.pin = Number.NaN;
       for (const step of flow.steps) {
         step.progress = Number.NaN;
         delete step.element.dataset.phase;
