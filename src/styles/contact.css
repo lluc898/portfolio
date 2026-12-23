@@ -14,10 +14,36 @@
 .dark .on-ink { --contact-panel: var(--surface-2); }
 
 .contact-panel {
+  --mx: 88%;
+  --my: 18%;
+  position: relative;
+  isolation: isolate;
   display: grid;
   gap: var(--space-3);
+  overflow: hidden;
   border-radius: var(--radius-xl);
   padding: clamp(1.25rem, 6vw, 4rem);
+}
+
+/* The signal lands here: the hero's lit dot field, on ink. */
+.contact-panel__field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle, rgb(255 107 61 / 55%) 1.3px, transparent 1.6px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(circle 18rem at var(--mx) var(--my), #000, transparent);
+  opacity: 0.6;
+  pointer-events: none;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+
+.contact-panel[data-lit] .contact-panel__field { opacity: 1; }
+
+.contact-panel .section-head h2 { font-size: clamp(2.75rem, 1.4rem + 6vw, 6.5rem); }
+
+@media (forced-colors: active) {
+  .contact-panel__field { display: none; }
 }
 
 .contact-panel__address, .contact-panel__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
