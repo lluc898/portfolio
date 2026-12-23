@@ -98,6 +98,45 @@ for (const route of ["/", "/en"]) {
     await page.setViewportSize({ width: 360, height: 640 });
     await expectFilledFlows(page, route);
   });
+
+  // A landscape phone lays the Booking → GIATA steps out as one row inside a block
+  // taller than the view: the gliding block must keep that row below the header.
+  test(`keeps flow blocks filled on a landscape phone on ${route}`, async ({ page, isMobile }) => {
+    test.skip(!isMobile, "Only phones have landscape blocks taller than the view.");
+    await page.setViewportSize({ width: 800, height: 430 });
+    await expectFilledFlows(page, route);
+  });
+
+  test(`keeps keyboard focus visible inside a gliding block on ${route}`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    const isInView = () => page.evaluate(() => {
+      const { top, bottom } = document.activeElement!.getBoundingClientRect();
+      return top >= document.querySelector(".site-header")!.getBoundingClientRect().bottom && bottom <= innerHeight;
+    });
+
+    // "Arquitectura · README" sits before the architecture block; its source link is at the bottom.
+    const readme = page.getByRole("link", { name: route === "/" ? /^Arquitectura · README/ : /^Architecture · README/ });
+    const source = page.locator("#nomads-arch figcaption a");
+    await readme.focus();
+    await page.keyboard.press("Tab");
+    await expect(source).toBeFocused();
+    await expect.poll(isInView, { timeout: 5_000 }).toBe(true);
+    // Scrolling must have settled with the link still in view.
+    await page.waitForTimeout(500);
+    expect(await isInView()).toBe(true);
+
+    await page.keyboard.press("Tab");
+    await expect(source).not.toBeFocused();
+    await page.keyboard.press("Shift+Tab");
+    await expect(source).toBeFocused();
+    await expect.poll(isInView, { timeout: 5_000 }).toBe(true);
+    await page.keyboard.press("Shift+Tab");
+    await expect(readme).toBeFocused();
+    await expect.poll(isInView, { timeout: 5_000 }).toBe(true);
+  });
 }
 
 test("pins a flow block only while motion is allowed", async ({ page }) => {
