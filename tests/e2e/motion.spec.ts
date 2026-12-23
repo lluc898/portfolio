@@ -43,7 +43,7 @@ test("keeps both languages and all flows static with reduced motion", async ({ p
     await expect(page.locator("[data-scroll-flow]")).toHaveCount(5);
     await expect(page.locator("[data-scroll-flow] > li[data-phase]")).toHaveCount(0);
     await expect.poll(() => page.locator("[data-scroll-track]").evaluateAll((tracks) =>
-      tracks.every((track) => getComputedStyle(track).paddingBlockEnd === "0px")
+      tracks.every((track) => track.getBoundingClientRect().height === track.firstElementChild!.getBoundingClientRect().height)
     )).toBe(true);
     await expectCompletedMarkers(page);
     const completeLabel = route === "/" ? "Completado" : "Completed";
