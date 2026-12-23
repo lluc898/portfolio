@@ -32,8 +32,8 @@ const nodes = [
       {flow.rules.map((rule) => <li class="chip chip--rule">{rule}</li>)}
     </ul>
   </div>
-  <div class="card ai-panel">
-    <div data-scroll-track>
+  <div data-scroll-track>
+    <div class="card ai-panel">
       <ol id="agent-flow" class="agent-flow" aria-labelledby="agent-flow-title" data-scroll-flow>
         {nodes.map(({ key, chip, shape }) => {
           const step = flow.steps[key];

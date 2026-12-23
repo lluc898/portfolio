@@ -52,15 +52,15 @@ const technologyGroups = [
         </ul>
       </article>
 
-      <article id="caso-integraciones" class="card integration" aria-labelledby="integration-title">
-        <header class="integration__header">
-          <p class="experience-label">{integration.label} · Booking → GIATA</p>
-          <p class="experience-label">{integration.type}</p>
-          <h3 id="integration-title">{integration.title}</h3>
-          <p>{integration.intro}</p>
-        </header>
+      <div data-scroll-track>
+        <article id="caso-integraciones" class="card integration" aria-labelledby="integration-title">
+          <header class="integration__header">
+            <p class="experience-label">{integration.label} · Booking → GIATA</p>
+            <p class="experience-label">{integration.type}</p>
+            <h3 id="integration-title">{integration.title}</h3>
+            <p>{integration.intro}</p>
+          </header>
 
-        <div data-scroll-track>
           <ol id="integration-steps" class="integration__steps" aria-label={integration.flowLabel} data-scroll-flow>
             {integration.flow.map(({ title, body }, index) => (
               <li>
@@ -73,17 +73,17 @@ const technologyGroups = [
               </li>
             ))}
           </ol>
-        </div>
 
-        <dl class="integration__evidence">
-          {integration.evidence.map(({ title, body }) => <div><dt>{title}</dt><dd>{body}</dd></div>)}
-        </dl>
+          <dl class="integration__evidence">
+            {integration.evidence.map(({ title, body }) => <div><dt>{title}</dt><dd>{body}</dd></div>)}
+          </dl>
 
-        <ul class="experience-chips" aria-label={integration.concepts}>
-          {[integration.apiIntegration, "Data mapping", "Transformers", "Pull / Push"].map((item) => <li class="chip">{item}</li>)}
-        </ul>
-        <p class="integration__note">{integration.confidentiality}</p>
-      </article>
+          <ul class="experience-chips" aria-label={integration.concepts}>
+            {[integration.apiIntegration, "Data mapping", "Transformers", "Pull / Push"].map((item) => <li class="chip">{item}</li>)}
+          </ul>
+          <p class="integration__note">{integration.confidentiality}</p>
+        </article>
+      </div>
 
       <div class="professional-experience__code">
         <span class="node node--active" aria-hidden="true"></span>

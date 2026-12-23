@@ -23,9 +23,9 @@ const formatTime = new Intl.DateTimeFormat(locale, {
       {links.map((link) => <li><ExternalLink href={evidence.links[link]} locale={locale}>{ai.meta.links[link]}</ExternalLink></li>)}
     </ul>
   </div>
-  <figure id="portfolio-run" class="card ai-panel">
-    <figcaption class="ai-label">{ai.meta.runTitle}</figcaption>
-    <div data-scroll-track>
+  <div data-scroll-track>
+    <figure id="portfolio-run" class="card ai-panel">
+      <figcaption class="ai-label">{ai.meta.runTitle}</figcaption>
       <ol class="evidence-timeline portfolio-run" data-scroll-flow>
         {portfolioRun.map((event) => (
           <li>
@@ -39,6 +39,6 @@ const formatTime = new Intl.DateTimeFormat(locale, {
           </li>
         ))}
       </ol>
-    </div>
-  </figure>
+    </figure>
+  </div>
 </div>
