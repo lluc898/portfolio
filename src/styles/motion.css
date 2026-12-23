@@ -100,7 +100,8 @@
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: view();
-      animation-range: entry 0% exit 100%;
+      /* `cover` = entry 0% to exit 100%; the minifier rewrites the long form as `entry exit 0%`. */
+      animation-range: cover;
     }
 
     .contact-panel {

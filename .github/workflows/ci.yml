@@ -41,11 +41,14 @@ jobs:
       - name: Validate HTML and accessibility
         run: npm run check:a11y
 
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox webkit
 
       - name: Test recruiter journeys
         run: npm run test:e2e
+        env:
+          # Adds Firefox and WebKit runs of the scroll-driven motion suite.
+          PLAYWRIGHT_ALL_ENGINES: "1"
 
       - name: Enforce Lighthouse budgets
         run: npm run check:lighthouse
