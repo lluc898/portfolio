@@ -137,6 +137,30 @@ for (const route of ["/", "/en"]) {
     await expect(readme).toBeFocused();
     await expect.poll(isInView, { timeout: 5_000 }).toBe(true);
   });
+
+  // Home or End pressed while the focus scroll is still running must win over the pending
+  // focus adjustment, which would otherwise pull the page back to the link afterwards.
+  for (const key of ["Home", "End"] as const) {
+    test(`lets ${key} interrupt the focus adjustment in a gliding block on ${route}`, async ({ page }) => {
+      await page.setViewportSize({ width: 360, height: 640 });
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.goto(route);
+      await page.evaluate(() => document.fonts.ready);
+      const readme = page.getByRole("link", { name: route === "/" ? /^Arquitectura · README/ : /^Architecture · README/ });
+      await readme.focus();
+      await page.keyboard.press("Tab");
+      await expect(page.locator("#nomads-arch figcaption a")).toBeFocused();
+      await page.waitForTimeout(150);
+      await page.keyboard.press(key);
+
+      const expected = await page.evaluate((k) =>
+        k === "Home" ? 0 : document.documentElement.scrollHeight - innerHeight, key);
+      await expect.poll(() => page.evaluate(() => Math.round(scrollY)), { timeout: 5_000 }).toBe(expected);
+      // Long enough for any pending adjustment to have run (it waits for the scroll to settle).
+      await page.waitForTimeout(2_000);
+      expect(await page.evaluate(() => Math.round(scrollY))).toBe(expected);
+    });
+  }
 }
 
 test("pins a flow block only while motion is allowed", async ({ page }) => {
