@@ -25,6 +25,8 @@ const flows = [...document.querySelectorAll<HTMLElement>("[data-scroll-track]")]
     pinLow: 0,
     pin: Number.NaN,
     readingLine: 0,
+    // Sticky offset that centres a horizontal row in the view; NaN for vertical lists.
+    rowPin: Number.NaN,
   };
 });
 
@@ -80,6 +82,9 @@ function measure() {
       ? flow.pinHigh
       : headerHeight + visibleHeight - stageBounds.height;
     flow.listTop = listTop;
+    // Every node of a horizontal row shares one line, so a gliding stage keeps the row
+    // itself in view instead of following the progress point down the list height.
+    flow.rowPin = horizontal ? headerHeight + (visibleHeight - height) / 2 - listTop : Number.NaN;
     // A gliding stage holds the active point on this line, low enough that the node of
     // even the tallest step stays below the header until the next step takes over.
     const tallestStep = Math.max(...flow.starts.map((start, index) => (flow.starts[index + 1] ?? height) - start));
@@ -115,11 +120,12 @@ function update() {
 
   // Read every track before updating step states and connector transforms.
   flows.forEach((flow, flowIndex) => {
-    const { stage, steps, starts, height, listTop, pinHigh, pinLow, readingLine } = flow;
+    const { stage, steps, starts, height, listTop, pinHigh, pinLow, readingLine, rowPin } = flow;
     const traveled = distances[flowIndex];
     const point = starts[0] + traveled / scrollDistanceMultiplier;
-    // Keep the active point on the reading line while the band allows it.
-    const pin = Math.round(Math.min(pinHigh, Math.max(pinLow, readingLine - listTop - point)));
+    // Keep the active point (or the whole row) on the reading line while the band allows it.
+    const target = Number.isNaN(rowPin) ? readingLine - listTop - point : rowPin;
+    const pin = Math.round(Math.min(pinHigh, Math.max(pinLow, target)));
     if (pin !== flow.pin) {
       flow.pin = pin;
       stage.style.top = `${pin}px`;
@@ -152,11 +158,64 @@ function scheduleMeasurement() {
   schedule();
 }
 
+// The browser scrolls a focused element into view where it is when focus arrives, but a
+// gliding stage keeps moving during that scroll, so the element can end up off screen.
+// Once the scroll settles, move the page the least needed to show the element.
+let focusCheck = 0;
+function keepFocusInView(event: FocusEvent) {
+  const target = event.target as HTMLElement;
+  const flow = flows.find(({ stage }) => stage.contains(target));
+  if (!flow?.extra) return;
+  cancelAnimationFrame(focusCheck);
+  let lastY = Number.NaN;
+  let stillFrames = 0;
+  let frames = 0;
+
+  const check = () => {
+    if (motion.matches || document.activeElement !== target) return;
+    stillFrames = window.scrollY === lastY ? stillFrames + 1 : 0;
+    lastY = window.scrollY;
+    if (stillFrames < 2 && ++frames < 90) {
+      focusCheck = requestAnimationFrame(check);
+      return;
+    }
+
+    const margin = 16;
+    const top = () => (header?.getBoundingClientRect().bottom ?? 0) + margin;
+    const bottom = () => window.innerHeight - margin;
+    const placeAt = (y: number) => {
+      window.scrollTo({ top: y, behavior: "instant" });
+      update();
+      return target.getBoundingClientRect();
+    };
+    const start = window.scrollY;
+    const bounds = target.getBoundingClientRect();
+    const below = bounds.bottom > bottom();
+    if (!below && bounds.top >= top()) return;
+
+    // The element only moves up as the page scrolls down, so search the nearest position.
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    let low = below ? start : 0;
+    let high = below ? max : start;
+    while (high - low > 1) {
+      const middle = Math.round((low + high) / 2);
+      const rect = placeAt(middle);
+      if (below ? rect.bottom <= bottom() : rect.top >= top()) {
+        if (below) high = middle; else low = middle;
+      } else if (below) low = middle; else high = middle;
+    }
+    placeAt(below ? high : low);
+  };
+  focusCheck = requestAnimationFrame(check);
+}
+
 function syncMotion() {
   if (motion.matches) {
     window.removeEventListener("scroll", schedule);
     window.removeEventListener("resize", scheduleMeasurement);
     window.removeEventListener("pageshow", scheduleMeasurement);
+    document.removeEventListener("focusin", keepFocusInView);
+    cancelAnimationFrame(focusCheck);
     resizeObserver?.disconnect();
     cancelAnimationFrame(frame);
     frame = 0;
@@ -175,6 +234,7 @@ function syncMotion() {
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", scheduleMeasurement);
     window.addEventListener("pageshow", scheduleMeasurement);
+    document.addEventListener("focusin", keepFocusInView);
     resizeObserver?.observe(document.body);
     if (header) resizeObserver?.observe(header);
     for (const { stage } of flows) resizeObserver?.observe(stage);
