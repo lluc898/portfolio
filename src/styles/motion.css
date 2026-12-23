@@ -75,28 +75,38 @@
 
   @keyframes menu-item { from { opacity: 0.4; transform: translateX(-0.75rem); } }
 
-  /* Scroll-linked reveals: plain scroll position drives them, in both directions. */
+  /* Scroll-linked reveals: plain scroll position drives them, in both directions.
+     Longhands only: with the `animation` shorthand plus `animation-timeline`, the CSS
+     minifier folds both into one shorthand that browsers discard (tests/e2e/scroll-timeline.spec.ts). */
   @supports (animation-timeline: view()) {
     .nomads-stage {
-      animation: stage-open linear both;
+      animation-name: stage-open;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 0% cover 40%;
     }
 
     .nomads-browser img {
-      animation: stage-settle linear both;
+      animation-name: stage-settle;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 0% cover 50%;
     }
 
     .nomads-phone {
-      animation: phone-depth linear both;
+      animation-name: phone-depth;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 0% exit 100%;
     }
 
     .contact-panel {
-      animation: panel-open linear both;
+      animation-name: panel-open;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 0% cover 35%;
     }

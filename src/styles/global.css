@@ -541,7 +541,9 @@ button {
 @supports (animation-timeline: scroll(root)) {
   @media (prefers-reduced-motion: no-preference) {
     .reading-progress span {
-      animation: reading-progress linear both;
+      animation-name: reading-progress;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: scroll(root);
     }
   }

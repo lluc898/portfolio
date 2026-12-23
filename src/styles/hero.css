@@ -378,13 +378,17 @@
   /* Depth on the way out: background, text and portrait leave at different speeds. */
   @supports (animation-timeline: scroll()) {
     .hero-field {
-      animation: depth-slow linear both;
+      animation-name: depth-slow;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: scroll(root);
       animation-range: 0 100vh;
     }
 
     .hero-redesign__portrait {
-      animation: depth-fast linear both;
+      animation-name: depth-fast;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: scroll(root);
       animation-range: 0 100vh;
     }
