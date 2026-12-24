@@ -1,32 +1,23 @@
-// The track wraps the whole block (its first child, the stage). Any extra scroll distance is
-// reserved below the stage, outside its background, and the stage stays pinned while the
-// steps advance, so the block is never shown with an empty area inside it.
-const flows = [...document.querySelectorAll<HTMLElement>("[data-scroll-track]")].map((track) => {
+// A stage includes the flows and the surrounding content that scrolls with them.
+const tracks = [...document.querySelectorAll<HTMLElement>("[data-scroll-track]")].map((track) => {
   const stage = track.firstElementChild as HTMLElement;
-  const list = stage.matches("[data-scroll-flow]")
-    ? stage as HTMLOListElement
-    : stage.querySelector<HTMLOListElement>("[data-scroll-flow]")!;
   return {
     track,
     stage,
-    list,
-    steps: [...list.querySelectorAll<HTMLLIElement>(":scope > li")].map((element) => ({
-      element,
-      progress: Number.NaN,
+    flows: [...stage.querySelectorAll<HTMLOListElement>("[data-scroll-flow]")].map((list) => ({
+      list,
+      steps: [...list.querySelectorAll<HTMLLIElement>(":scope > li")].map((element) => ({
+        element,
+        progress: Number.NaN,
+      })),
+      starts: [] as number[],
+      height: 0,
+      start: 0,
+      distance: 0,
+      extra: 0,
     })),
-    starts: [] as number[],
-    height: 0,
-    start: 0,
-    distance: 0,
     extra: 0,
-    listTop: 0,
-    // Sticky offsets: a stage that fits keeps pinHigh; a taller one glides down to pinLow.
-    pinHigh: 0,
-    pinLow: 0,
     pin: Number.NaN,
-    readingLine: 0,
-    // Sticky offset that centres a horizontal row in the view; NaN for vertical lists.
-    rowPin: Number.NaN,
   };
 });
 
@@ -35,7 +26,6 @@ const touchInput = window.matchMedia("(pointer: coarse)");
 const header = document.querySelector<HTMLElement>(".site-header");
 const scrollDistanceMultiplier = 3.6;
 const mobileToolbarAllowance = 120;
-// Gap between the header and a pinned stage; matches the sticky asides (top: 6rem).
 const stageGap = 24;
 let viewportWidth = 0;
 let viewportHeight = 0;
@@ -56,59 +46,59 @@ function measure() {
   const headerHeight = header?.getBoundingClientRect().height ?? 0;
   const visibleHeight = Math.max(0, viewport - headerHeight);
 
-  for (const flow of flows) {
-    const stageBounds = flow.stage.getBoundingClientRect();
-    const { top, height } = flow.list.getBoundingClientRect();
-    const last = flow.steps.length - 1;
-    const bounds = flow.steps.map(({ element }) => element.getBoundingClientRect());
-    // A horizontal row shares the available scroll distance among its steps.
-    const horizontal = last > 0 && bounds[0].top === bounds[last].top;
-    flow.starts = bounds.map((rect, index) => horizontal
-      ? index * height / bounds.length
-      : rect.top - top + Math.min(14, rect.height / 2));
+  for (const scene of tracks) {
+    const stage = scene.stage.getBoundingClientRect();
+    const lists = scene.flows.map((flow) => {
+      const { top, height } = flow.list.getBoundingClientRect();
+      const bounds = flow.steps.map(({ element }) => element.getBoundingClientRect());
+      const last = bounds.length - 1;
+      const horizontal = last > 0 && bounds[0].top === bounds[last].top;
+      flow.height = height;
+      flow.starts = bounds.map((rect, index) => horizontal
+        ? index * height / bounds.length
+        : rect.top - top + Math.min(14, rect.height / 2));
+      const tallestStep = horizontal ? height : Math.max(...flow.starts.map((start, index) =>
+        (flow.starts[index + 1] ?? height) - start));
+      const firstMarker = flow.steps[0].element.querySelector(".flow-node")!.getBoundingClientRect();
+      return {
+        flow,
+        first: top - stage.top + flow.starts[0],
+        last: top - stage.top + height,
+        minLine: headerHeight + tallestStep + stageGap,
+        maxLine: viewport - Math.max(stageGap, firstMarker.bottom - top - flow.starts[0] + 4),
+      };
+    });
 
-    const first = flow.starts[0];
-    const span = height - first;
-    const distance = span * scrollDistanceMultiplier;
-    // Both offsets are relative to the stage, so a pinned stage does not change them.
-    const listTop = top - stageBounds.top;
-    const listBottom = listTop + height;
-    // A stage that fits pins below the header. A taller one always covers the visible area
-    // while pinned: it glides from its top edge under the header to its bottom edge on the
-    // viewport bottom, following the active step, unless its whole list already fits.
-    const fits = stageBounds.height <= visibleHeight;
-    flow.pinHigh = headerHeight + (fits ? Math.min(stageGap, visibleHeight - stageBounds.height) : 0);
-    flow.pinLow = fits || listBottom + stageGap <= visibleHeight
-      ? flow.pinHigh
-      : headerHeight + visibleHeight - stageBounds.height;
-    flow.listTop = listTop;
-    // Every node of a horizontal row shares one line, so a gliding stage keeps the row
-    // itself in view instead of following the progress point down the list height.
-    flow.rowPin = horizontal ? headerHeight + (visibleHeight - height) / 2 - listTop : Number.NaN;
-    // A gliding stage holds the active point on this line, low enough that the node of
-    // even the tallest step stays below the header until the next step takes over.
-    const tallestStep = Math.max(...flow.starts.map((start, index) => (flow.starts[index + 1] ?? height) - start));
-    flow.readingLine = Math.min(
-      viewport - stageGap,
-      headerHeight + Math.max(visibleHeight / 2, tallestStep + stageGap),
+    // The lists share a reading line so their scroll ranges follow the same order as the content.
+    const readingLine = Math.min(
+      lists[0].first + headerHeight,
+      ...lists.map(({ maxLine }) => maxLine),
+      Math.max(headerHeight + visibleHeight / 2, ...lists.map(({ minLine }) => minLine)),
     );
-    // The first step starts before the stage pins, while the page still moves it.
-    const entryLine = Math.max(
-      flow.pinHigh + listTop + first,
-      Math.min(viewport * 0.6 + (distance - span) / 2, viewport - Math.min(48, visibleHeight / 4)),
-    );
-    const visibleBottom = headerHeight + Math.min(bounds[last].height + 16, visibleHeight);
 
-    flow.height = height;
-    flow.start = listTop + first - entryLine;
-    flow.distance = distance;
-    // Reserve only the distance that cannot fit while the first and last steps are visible.
-    flow.extra = Math.max(0, distance - (entryLine + span - visibleBottom));
+    let extra = 0;
+    for (const [index, { flow, first, last, minLine, maxLine }] of lists.entries()) {
+      const start = first - readingLine;
+      const end = last - readingLine;
+      const span = flow.height - flow.starts[0];
+      flow.distance = Math.ceil(span * scrollDistanceMultiplier);
+      // Reuse free space before and after the list, up to the neighbouring range or stage edge.
+      const previous = lists[index - 1];
+      const next = lists[index + 1];
+      const roomBefore = previous ? (first - previous.last) / 2 : start + headerHeight;
+      const roomAfter = next ? (next.first - last) / 2 : stage.height - viewport - end;
+      const extraDistance = flow.distance - span;
+      const earlier = Math.max(0, Math.min(maxLine - readingLine, roomBefore, extraDistance));
+      const later = Math.max(0, Math.min(readingLine - minLine, roomAfter, extraDistance - earlier));
+      flow.start = start - earlier + extra;
+      flow.extra = extraDistance - earlier - later;
+      extra += flow.extra;
+    }
+    scene.extra = extra;
   }
 
-  for (const flow of flows) {
-    flow.track.style.setProperty("--flow-extra", `${flow.extra}px`);
-    flow.pin = Number.NaN;
+  for (const { track, extra } of tracks) {
+    track.style.setProperty("--flow-extra", `${extra}px`);
   }
   needsMeasurement = false;
 }
@@ -116,36 +106,37 @@ function measure() {
 function update() {
   frame = 0;
   if (needsMeasurement) measure();
-  const distances = flows.map(({ track, start }) => -track.getBoundingClientRect().top - start);
+  const tops = tracks.map(({ track }) => track.getBoundingClientRect().top);
 
-  // Read every track before updating step states and connector transforms.
-  flows.forEach((flow, flowIndex) => {
-    const { stage, steps, starts, height, listTop, pinHigh, pinLow, readingLine, rowPin } = flow;
-    const traveled = distances[flowIndex];
-    const point = starts[0] + traveled / scrollDistanceMultiplier;
-    // Keep the active point (or the whole row) on the reading line while the band allows it.
-    const target = Number.isNaN(rowPin) ? readingLine - listTop - point : rowPin;
-    const pin = Math.round(Math.min(pinHigh, Math.max(pinLow, target)));
-    if (pin !== flow.pin) {
-      flow.pin = pin;
-      stage.style.top = `${pin}px`;
+  tracks.forEach((scene, trackIndex) => {
+    const top = tops[trackIndex];
+    let offset = 0;
+    for (const { steps, starts, height, start, distance, extra } of scene.flows) {
+      const traveled = -top - start;
+      offset += extra * Math.min(1, Math.max(0, traveled / distance));
+      const point = traveled >= distance ? height : starts[0] + (height - starts[0]) * traveled / distance;
+      steps.forEach((step, index) => {
+        const start = starts[index];
+        const end = starts[index + 1] ?? height;
+        const progress = point < start ? -1 : Math.min(1, (point - start) / (end - start));
+        if (step.progress === progress) return;
+        step.progress = progress;
+
+        const phase = progress < 0 ? "pending" : progress < 1 ? "running" : "completed";
+        if (step.element.dataset.phase !== phase) {
+          step.element.dataset.phase = phase;
+          if (phase === "running") step.element.setAttribute("aria-current", "step");
+          else step.element.removeAttribute("aria-current");
+        }
+        step.element.style.setProperty("--progress", String(Math.max(0, progress)));
+      });
     }
-    steps.forEach((step, index) => {
-      const start = starts[index];
-      const end = starts[index + 1] ?? height;
-      // Negative values mark pending steps. Zero is the start of the active step.
-      const progress = point < start ? -1 : Math.min(1, (point - start) / (end - start));
-      if (step.progress === progress) return;
-      step.progress = progress;
-
-      const phase = progress < 0 ? "pending" : progress < 1 ? "running" : "completed";
-      if (step.element.dataset.phase !== phase) {
-        step.element.dataset.phase = phase;
-        if (phase === "running") step.element.setAttribute("aria-current", "step");
-        else step.element.removeAttribute("aria-current");
-      }
-      step.element.style.setProperty("--progress", String(Math.max(0, progress)));
-    });
+    // Move the entire section at the flow's pace. Its following content covers the reserve.
+    const pin = top + offset;
+    if (pin !== scene.pin) {
+      scene.pin = pin;
+      scene.stage.style.top = `${pin}px`;
+    }
   });
 }
 
@@ -181,8 +172,8 @@ function cancelOnScrollKey(event: KeyboardEvent) {
 
 function keepFocusInView(event: FocusEvent) {
   const target = event.target as HTMLElement;
-  const flow = flows.find(({ stage }) => stage.contains(target));
-  if (!flow?.extra) return;
+  const scene = tracks.find(({ stage }) => stage.contains(target));
+  if (!scene?.extra) return;
   cancelAnimationFrame(focusCheck);
   let lastY = Number.NaN;
   let stillFrames = 0;
@@ -238,15 +229,17 @@ function syncMotion() {
     resizeObserver?.disconnect();
     cancelAnimationFrame(frame);
     frame = 0;
-    for (const flow of flows) {
-      flow.track.style.removeProperty("--flow-extra");
-      flow.stage.style.removeProperty("top");
-      flow.pin = Number.NaN;
-      for (const step of flow.steps) {
-        step.progress = Number.NaN;
-        delete step.element.dataset.phase;
-        step.element.removeAttribute("aria-current");
-        step.element.style.removeProperty("--progress");
+    for (const scene of tracks) {
+      scene.track.style.removeProperty("--flow-extra");
+      scene.stage.style.removeProperty("top");
+      scene.pin = Number.NaN;
+      for (const { steps } of scene.flows) {
+        for (const step of steps) {
+          step.progress = Number.NaN;
+          delete step.element.dataset.phase;
+          step.element.removeAttribute("aria-current");
+          step.element.style.removeProperty("--progress");
+        }
       }
     }
   } else {
@@ -260,16 +253,16 @@ function syncMotion() {
     }
     resizeObserver?.observe(document.body);
     if (header) resizeObserver?.observe(header);
-    for (const { stage } of flows) resizeObserver?.observe(stage);
+    for (const { stage } of tracks) resizeObserver?.observe(stage);
     scheduleMeasurement();
   }
 }
 
-const resizeObserver = flows.length && "ResizeObserver" in window
+const resizeObserver = tracks.length && "ResizeObserver" in window
   ? new ResizeObserver(scheduleMeasurement)
   : undefined;
 
-if (flows.length) {
+if (tracks.length) {
   syncMotion();
   motion.addEventListener("change", syncMotion);
 }

@@ -16,29 +16,33 @@ const { ai } = copy[locale];
 ---
 
 <section id="ia" class="foundation-section shell ai-section" aria-labelledby="ai-title">
-  <header class="section-head" data-reveal>
-    <p class="section-head__label">{ai.label}</p>
-    <h2 id="ai-title">{ai.title}</h2>
-    <p class="ai-intro">{ai.intro}</p>
-  </header>
+  <div data-scroll-track>
+    <div>
+      <header class="section-head" data-reveal>
+        <p class="section-head__label">{ai.label}</p>
+        <h2 id="ai-title">{ai.title}</h2>
+        <p class="ai-intro">{ai.intro}</p>
+      </header>
 
-  <div id="ai-roles" class="ai-block">
-    <h3>{ai.roles.title}</h3>
-    <div class="ai-pair">
-      {ai.roles.groups.map(({ label, items }) => (
-        <div class="card">
-          <p class="ai-label">{label}</p>
-          <ul class="ai-list">{items.map((item) => <li>{item}</li>)}</ul>
+      <div id="ai-roles" class="ai-block">
+        <h3>{ai.roles.title}</h3>
+        <div class="ai-pair">
+          {ai.roles.groups.map(({ label, items }) => (
+            <div class="card">
+              <p class="ai-label">{label}</p>
+              <ul class="ai-list">{items.map((item) => <li>{item}</li>)}</ul>
+            </div>
+          ))}
         </div>
-      ))}
+      </div>
+
+      <AgentFlow locale={locale} />
+      <RunCard locale={locale} />
+      <TaskTimeline locale={locale} />
+      <CapabilityGrid locale={locale} />
+      <SkillSpec locale={locale} />
+
+      <p class="ai-closing">{ai.closing} <a class="link" href="#experiencia">{ai.experience}</a></p>
     </div>
   </div>
-
-  <AgentFlow locale={locale} />
-  <RunCard locale={locale} />
-  <TaskTimeline locale={locale} />
-  <CapabilityGrid locale={locale} />
-  <SkillSpec locale={locale} />
-
-  <p class="ai-closing">{ai.closing} <a class="link" href="#experiencia">{ai.experience}</a></p>
 </section>

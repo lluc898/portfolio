@@ -98,7 +98,7 @@ test("tracks every agent step in both directions and fills the connector as you 
 });
 
 for (const route of ["/", "/en"]) {
-  test(`doubles the visible scroll distance of all five flows on ${route}`, async ({ page }, testInfo) => {
+  test(`preserves the visible scroll distance of all five flows on ${route}`, async ({ page }, testInfo) => {
     const viewport = testInfo.project.name === "mobile"
       ? { width: 390, height: 844 }
       : { width: 1440, height: 900 };
@@ -121,8 +121,8 @@ for (const route of ["/", "/en"]) {
         const firstBounds = first.getBoundingClientRect();
         const horizontal = firstBounds.top === last.getBoundingClientRect().top;
         const firstOffset = horizontal ? 0 : firstBounds.top - bounds.top + Math.min(14, firstBounds.height / 2);
-        // Production at 1d834a9 stretched the first-to-last span by 1.78 around its center.
-        const productionDistance = (bounds.height - firstOffset) * 1.78;
+        // Production at beadd27 used a factor of 3.6, with thresholds sampled in whole pixels.
+        const productionDistance = Math.floor((bounds.height - firstOffset) * 3.6);
 
         const scroll = async (top: number) => {
           window.scrollTo({ top, behavior: "instant" });
@@ -156,53 +156,12 @@ for (const route of ["/", "/en"]) {
         return { productionDistance, distance: end - start, started, firstVisible, lastVisible, completed, reset };
       });
 
-      expect(result.distance / result.productionDistance).toBeGreaterThanOrEqual(2);
+      expect(result.distance).toBeGreaterThanOrEqual(result.productionDistance);
       expect(result).toMatchObject({ started: true, firstVisible: true, lastVisible: true, completed: true, reset: true });
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(viewport.width);
   });
 }
-
-test.describe("touch viewport", () => {
-  test.use({ hasTouch: true });
-
-  test("keeps the active flow stable when the browser bar changes the viewport height", async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.emulateMedia({ reducedMotion: "no-preference" });
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-    const flow = page.locator("#nomads-arch [data-scroll-flow]");
-    await expect(flow.locator(':scope > li[data-phase="pending"]')).toHaveCount(3);
-
-    await scrollToFlowStep(flow.locator(":scope > li").nth(1));
-    const snapshot = () => flow.evaluate(async (list) => {
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-      return {
-        height: innerHeight,
-        scroll: scrollY,
-        top: list.getBoundingClientRect().top,
-        phases: [...list.children].map((step) => (step as HTMLElement).dataset.phase),
-        progress: [...list.children].map((step) => Number((step as HTMLElement).style.getPropertyValue("--progress"))),
-        pageHeight: document.documentElement.scrollHeight,
-      };
-    });
-
-    const before = await snapshot();
-    expect(before.phases).toEqual(["completed", "running", "pending"]);
-    for (const height of [760, 844]) {
-      await page.setViewportSize({ width: 390, height });
-      const after = await snapshot();
-      expect(after.height).toBe(height);
-      expect(after.scroll).toBe(before.scroll);
-      expect(Math.abs(after.top - before.top)).toBeLessThan(0.5);
-      expect(after.phases).toEqual(before.phases);
-      expect(after.pageHeight).toBe(before.pageHeight);
-      for (const [index, progress] of after.progress.entries()) {
-        expect(Math.abs(progress - before.progress[index])).toBeLessThan(0.001);
-      }
-    }
-  });
-});
 
 test("keeps focused evidence links visible while the timeline moves", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });

@@ -32,27 +32,27 @@ const technologyGroups = [
       </dl>
     </section>
 
-    <div class="professional-experience__details">
-      <article class="card career" aria-labelledby="career-title">
-        <header class="career__header">
-          <span class="node node--active" aria-hidden="true"></span>
-          <div>
-            <p class="experience-label">{role.period} · Dingus</p>
-            <h3 id="career-title">Software Engineer</h3>
-          </div>
-        </header>
-        {role.paragraphs.map((text) => <p>{text}</p>)}
-        <ul class="experience-grid career__responsibilities" aria-label={role.areas}>
-          {role.responsibilities.map(({ title, body }, index) => (
-            <li>
-              <span class="experience-label" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-              <div><h4>{title}</h4><p>{body}</p></div>
-            </li>
-          ))}
-        </ul>
-      </article>
+    <div data-scroll-track>
+      <div class="professional-experience__details">
+        <article class="card career" aria-labelledby="career-title">
+          <header class="career__header">
+            <span class="node node--active" aria-hidden="true"></span>
+            <div>
+              <p class="experience-label">{role.period} · Dingus</p>
+              <h3 id="career-title">Software Engineer</h3>
+            </div>
+          </header>
+          {role.paragraphs.map((text) => <p>{text}</p>)}
+          <ul class="experience-grid career__responsibilities" aria-label={role.areas}>
+            {role.responsibilities.map(({ title, body }, index) => (
+              <li>
+                <span class="experience-label" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <div><h4>{title}</h4><p>{body}</p></div>
+              </li>
+            ))}
+          </ul>
+        </article>
 
-      <div data-scroll-track>
         <article id="caso-integraciones" class="card integration" aria-labelledby="integration-title">
           <header class="integration__header">
             <p class="experience-label">{integration.label} · Booking → GIATA</p>
@@ -83,28 +83,28 @@ const technologyGroups = [
           </ul>
           <p class="integration__note">{integration.confidentiality}</p>
         </article>
-      </div>
 
-      <div class="professional-experience__code">
-        <span class="node node--active" aria-hidden="true"></span>
-        <div>
-          <p>{experience.ownCode}</p>
+        <div class="professional-experience__code">
+          <span class="node node--active" aria-hidden="true"></span>
+          <div>
+            <p>{experience.ownCode}</p>
+          </div>
         </div>
-      </div>
 
-      <section id="stack" class="professional-experience__stack" aria-labelledby="stack-title">
-        <h3 id="stack-title">Stack</h3>
-        <div class="experience-grid">
-          {technologyGroups.map(({ title, entries }) => (
-            <div class="stack-technology">
-              <h4>{title}</h4>
-              <ul class="experience-chips">
-                {entries.map((entry) => <li class="chip">{entry}</li>)}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
+        <section id="stack" class="professional-experience__stack" aria-labelledby="stack-title">
+          <h3 id="stack-title">Stack</h3>
+          <div class="experience-grid">
+            {technologyGroups.map(({ title, entries }) => (
+              <div class="stack-technology">
+                <h4>{title}</h4>
+                <ul class="experience-chips">
+                  {entries.map((entry) => <li class="chip">{entry}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
   </div>
 </section>
