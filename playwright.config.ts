@@ -14,7 +14,7 @@ const scrollTimelineEngines: Project[] = process.env.PLAYWRIGHT_ALL_ENGINES
       },
       {
         name: "webkit",
-        testMatch: /scroll-timeline\.spec\.ts/,
+        testMatch: /scroll-(?:timeline|flow-resize)\.spec\.ts/,
         use: { ...devices["Desktop Safari"] },
       },
     ]

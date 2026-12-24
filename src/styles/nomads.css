@@ -81,7 +81,7 @@
 }
 
 .nomads-pair { display: grid; gap: var(--space-4); }
-.nomads-stage + .nomads-pair, .nomads-block, .nomads-callout { margin-top: var(--space-7); }
+.nomads-stage + [data-scroll-track], .nomads-block, .nomads-callout { margin-top: var(--space-7); }
 .nomads-pair .card { display: grid; align-content: start; gap: var(--space-2); }
 .nomads-pair .card > p, .nomads-block__intro > p { max-width: 68ch; color: var(--muted); }
 
@@ -176,7 +176,7 @@
 
 @media (max-width: 47.99rem) {
   .nomads-intro, .nomads-pair, .nomads-block { gap: var(--space-2); }
-  .nomads-stage + .nomads-pair, .nomads-block, .nomads-callout { margin-top: var(--space-4); }
+  .nomads-stage + [data-scroll-track], .nomads-block, .nomads-callout { margin-top: var(--space-4); }
   .nomads-arch__layers { --layer-gap: var(--space-1); }
   .nomads-arch__layer { grid-template-columns: 4.25rem minmax(0, 1fr); gap: var(--space-2); }
   .nomads-arch__heading { grid-column: 1; grid-row: 1; }

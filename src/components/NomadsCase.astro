@@ -52,68 +52,72 @@ const stack = ["Next.js", "React", "TypeScript", "Expo / React Native", "Postgre
     <figcaption><ExternalLink href={links.nomadsScreenshots} locale={locale}>{nomads.images.caption}</ExternalLink></figcaption>
   </figure>
 
-  <div class="nomads-pair">
-    <div class="card">
-      <h3>{nomads.problem.title}</h3>
-      <p>{nomads.problem.body}</p>
-    </div>
-    <div class="card">
-      <h3>{nomads.product.title}</h3>
-      <ul class="nomads-list">
-        {nomads.product.features.map((feature) => <li>{feature.replace("{languages}", String(nomadsFacts.languages))}</li>)}
-      </ul>
-    </div>
-  </div>
+  <div data-scroll-track>
+    <div>
+      <div class="nomads-pair">
+        <div class="card">
+          <h3>{nomads.problem.title}</h3>
+          <p>{nomads.problem.body}</p>
+        </div>
+        <div class="card">
+          <h3>{nomads.product.title}</h3>
+          <ul class="nomads-list">
+            {nomads.product.features.map((feature) => <li>{feature.replace("{languages}", String(nomadsFacts.languages))}</li>)}
+          </ul>
+        </div>
+      </div>
 
-  <div class="nomads-block">
-    <div class="nomads-block__intro">
-      <h3>{nomads.architecture.title}</h3>
-      <p>{nomads.architecture.body} <ExternalLink href={links.nomadsArchitecture} locale={locale}>{nomads.architecture.readme}</ExternalLink>.</p>
-    </div>
+      <div class="nomads-block">
+        <div class="nomads-block__intro">
+          <h3>{nomads.architecture.title}</h3>
+          <p>{nomads.architecture.body} <ExternalLink href={links.nomadsArchitecture} locale={locale}>{nomads.architecture.readme}</ExternalLink>.</p>
+        </div>
 
-    <ArchitectureLayers locale={locale} />
+        <ArchitectureLayers locale={locale} />
 
-    <div class="nomads-pair">
-      <div class="card">
-        <h4>{nomads.contracts.title}</h4>
-        <p>{nomads.contracts.before}<code>packages/shared</code>{nomads.contracts.after} <ExternalLink href={links.nomadsContractsPr} locale={locale}>{nomads.contracts.link.replace("{pr}", String(nomadsFacts.contractsPr))}</ExternalLink>.
+        <div class="nomads-pair">
+          <div class="card">
+            <h4>{nomads.contracts.title}</h4>
+            <p>{nomads.contracts.before}<code>packages/shared</code>{nomads.contracts.after} <ExternalLink href={links.nomadsContractsPr} locale={locale}>{nomads.contracts.link.replace("{pr}", String(nomadsFacts.contractsPr))}</ExternalLink>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nomads-block">
+        <h3>{nomads.quality.title}</h3>
+        <div class="nomads-pair">
+          <div class="card">
+            <h4>{nomads.quality.ci}</h4>
+            <p>{nomads.quality.ciBody}</p>
+            <p><ExternalLink href={links.nomadsCi} locale={locale}>{nomads.quality.ciLink}</ExternalLink></p>
+            <p><ExternalLink href={links.nomadsTesting} locale={locale}>{nomads.quality.deployReadme}</ExternalLink>{" · "}
+              <ExternalLink href={links.nomadsDeployPr} locale={locale}>{deployLinkText}</ExternalLink>
+            </p>
+          </div>
+          <div class="card nomads-audits">
+            <p class="nomads-audits__count" data-audit-count>{counts.nomadsAuditIssuesClosed}</p>
+            <p>{nomads.quality.audit}</p>
+            <p><ExternalLink href={links.nomadsAudits} locale={locale}>{nomads.quality.auditLink}</ExternalLink></p>
+          </div>
+        </div>
+        <p class="nomads-totals">
+          <ExternalLink href={links.nomadsPrs} locale={locale}>{counts.nomadsMergedPrs}{" "}{nomads.quality.merged}</ExternalLink>
+          {" · "}{counts.nomadsClosedIssues}{" "}{nomads.quality.closed}
+          {" · "}{nomads.quality.counted}{" "}<time datetime={countedAt}>{countedAt}</time>
         </p>
+        <ul class="nomads-chips" aria-label="Stack">
+          {stack.map((technology) => <li class="chip">{technology}</li>)}
+        </ul>
       </div>
+
+      <div class="nomads-callout">
+        <h3>{nomads.team.title}</h3>
+        <p>{nomads.team.body}</p>
+        <a class="link" href="#ia">{nomads.team.link}</a>
+      </div>
+
+      <p class="nomads-more"><ExternalLink href={links.githubProfile} locale={locale}>{nomads.more}</ExternalLink></p>
     </div>
   </div>
-
-  <div class="nomads-block">
-    <h3>{nomads.quality.title}</h3>
-    <div class="nomads-pair">
-      <div class="card">
-        <h4>{nomads.quality.ci}</h4>
-        <p>{nomads.quality.ciBody}</p>
-        <p><ExternalLink href={links.nomadsCi} locale={locale}>{nomads.quality.ciLink}</ExternalLink></p>
-        <p><ExternalLink href={links.nomadsTesting} locale={locale}>{nomads.quality.deployReadme}</ExternalLink>{" · "}
-          <ExternalLink href={links.nomadsDeployPr} locale={locale}>{deployLinkText}</ExternalLink>
-        </p>
-      </div>
-      <div class="card nomads-audits">
-        <p class="nomads-audits__count" data-audit-count>{counts.nomadsAuditIssuesClosed}</p>
-        <p>{nomads.quality.audit}</p>
-        <p><ExternalLink href={links.nomadsAudits} locale={locale}>{nomads.quality.auditLink}</ExternalLink></p>
-      </div>
-    </div>
-    <p class="nomads-totals">
-      <ExternalLink href={links.nomadsPrs} locale={locale}>{counts.nomadsMergedPrs}{" "}{nomads.quality.merged}</ExternalLink>
-      {" · "}{counts.nomadsClosedIssues}{" "}{nomads.quality.closed}
-      {" · "}{nomads.quality.counted}{" "}<time datetime={countedAt}>{countedAt}</time>
-    </p>
-    <ul class="nomads-chips" aria-label="Stack">
-      {stack.map((technology) => <li class="chip">{technology}</li>)}
-    </ul>
-  </div>
-
-  <div class="nomads-callout">
-    <h3>{nomads.team.title}</h3>
-    <p>{nomads.team.body}</p>
-    <a class="link" href="#ia">{nomads.team.link}</a>
-  </div>
-
-  <p class="nomads-more"><ExternalLink href={links.githubProfile} locale={locale}>{nomads.more}</ExternalLink></p>
 </article>

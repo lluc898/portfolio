@@ -32,29 +32,27 @@ const nodes = [
       {flow.rules.map((rule) => <li class="chip chip--rule">{rule}</li>)}
     </ul>
   </div>
-  <div data-scroll-track>
-    <div class="card ai-panel">
-      <ol id="agent-flow" class="agent-flow" aria-labelledby="agent-flow-title" data-scroll-flow>
-        {nodes.map(({ key, chip, shape }) => {
-          const step = flow.steps[key];
-          return (
-            <li>
-              <span class={`node flow-node agent-flow__node node--${shape}`} aria-hidden="true"></span>
-              <div class="agent-flow__content">
-                <div class="agent-flow__title">
-                  <h4>{step.title}</h4>
-                  <span class:list={["chip", shape === "ok" && "chip--ok"]} aria-hidden={shape === "ok" ? "true" : undefined}>{chip}</span>
-                  <span class="agent-flow__status flow-status" aria-hidden="true">
-                    {Object.entries(flowStatus).map(([phase, label]) => <span data-label={phase}>{label}</span>)}
-                  </span>
-                </div>
-                <p>{step.body}</p>
-                {"loop" in step && <p class="agent-flow__loop-text"><span aria-hidden="true">↩ </span>{step.loop}</p>}
+  <div class="card ai-panel">
+    <ol id="agent-flow" class="agent-flow" aria-labelledby="agent-flow-title" data-scroll-flow>
+      {nodes.map(({ key, chip, shape }) => {
+        const step = flow.steps[key];
+        return (
+          <li>
+            <span class={`node flow-node agent-flow__node node--${shape}`} aria-hidden="true"></span>
+            <div class="agent-flow__content">
+              <div class="agent-flow__title">
+                <h4>{step.title}</h4>
+                <span class:list={["chip", shape === "ok" && "chip--ok"]} aria-hidden={shape === "ok" ? "true" : undefined}>{chip}</span>
+                <span class="agent-flow__status flow-status" aria-hidden="true">
+                  {Object.entries(flowStatus).map(([phase, label]) => <span data-label={phase}>{label}</span>)}
+                </span>
               </div>
-            </li>
-          );
-        })}
-      </ol>
-    </div>
+              <p>{step.body}</p>
+              {"loop" in step && <p class="agent-flow__loop-text"><span aria-hidden="true">↩ </span>{step.loop}</p>}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
   </div>
 </div>

@@ -193,10 +193,10 @@ button {
 [data-scroll-flow] > li::marker { font-size: 0; }
 
 [data-scroll-track] { display: flow-root; min-width: 0; }
+:where([data-scroll-track] > :first-child) { display: flow-root; }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* The reserve sits below the whole block, which stays pinned while it is consumed.
-     It is content, not padding: a sticky box never moves into its container's padding. */
+  /* The section moves through the reserve with the content around each flow. */
   [data-scroll-track]::after { display: block; height: var(--flow-extra, 0px); content: ""; }
   [data-scroll-track] > :first-child { position: sticky; }
 }
